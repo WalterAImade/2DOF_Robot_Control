@@ -13,15 +13,24 @@ fl = @(t) fullfile(root, 'data', 'lab', [t '.mat']);
 mdl = 'CNC_MPC';
 T  = struct();                            % tags of the saved runs, by label
 
-%% 1. Design: set horizons and weights in scripts/mpc/prepare_mpc.m, then run this section
-run(fullfile(root, 'scripts', 'mpc', 'prepare_mpc.m'))
+%% 1. Settings of THIS run (edit here, see the run sheet), then design
+% mpc_set = changes from the baseline B0 of prepare_mpc.m, applied after its defaults:
+%   ''                          B0
+%   'w.r = 300;'                'w.ql = 1e7;'          'kf.sig_d = 0.1;'
+%   'N = 25;'                   'N = 100; Nu = 40;'    'Nd = 0;'          'fc_on = 1;'
+%   'shape = ''fermo'';'        (disturbance run, with d_amp_3165 = 0.5 below)
+mpc_set    = '';
+run_label  = 'mpc_B0';
+fc_on      = 0;                          % friction compensator off unless mpc_set turns it on
+d_amp_3165 = 0; d_amp_3166 = 0; d_time = 5;
+
+run(fullfile(root, 'scripts', 'control', 'mpc', 'prepare_mpc.m'))
 load_system(mdl);                           % setup does not open CNC_MPC
 set_param(mdl, 'StopTime', num2str(traj.t(end)));
 set_param(mdl, 'ExtModeTrigDuration', num2str(ceil(traj.t(end)/0.002) + 1000));   % buffer = whole run
+fprintf('Run %s: %s\n', run_label, mpc_set);
 
-%% 2. Switches and label of the test (edit here)
-d_amp_3165 = 0; d_amp_3166 = 0;
-run_label = 'mpc_final';
+%% 2. (settings are now in section 1)
 
 %% 3. Build (after every change of sections 1 or 2)
 qc_build_model(mdl)
