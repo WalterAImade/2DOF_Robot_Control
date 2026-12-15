@@ -33,10 +33,13 @@ desktop.ini
 
 # ---- pp design ----
 scripts/control/pole_placement/docs/
-data/sim/
 
 # ---- QUARC build folder used by setup.m / start.m ----
 build/
 
 # ---- report figures (scripts and output, local only) ----
 report_figures/
+
+# ---- unwanted data, lab is kept ----
+data/lqg/
+data/sim/
