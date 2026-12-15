@@ -13,13 +13,12 @@ Run `setup` first (`run scripts/setup` from `matlab/`, or open it and press Run;
 | `control/` | one folder or script per controller (table below) |
 | `setup_tools/` | helpers of `setup.m` / `start.m` (design runner, model check, sequence) and the save of a run: `run_and_save.m`, `salvaprove.m` (in `data/sim` or `data/lab`), `run_and_save_deferred.m` (called by the model callbacks at the stop, never by hand) |
 | [`plot/`](plot/README.md) | `plot_runs`, `validate_controllers`, `compare_controllers`: errors, voltages, margins of saved runs, same figures for several controllers |
-| `report_figures/` | scripts of the report figures (local only, not tracked by git) |
 
 ## Controllers
 
 | controller | where | README |
 |---|---|---|
-| PID + feedforward | `control/pid/` (`pid_tune.m`, `pid_robot_tests.m`) | – |
+| PID + feedforward | `control/pid/` | – |
 | Pole placement + observer | `control/pole_placement/` | [README](control/pole_placement/README.md) |
 | LQG | `control/lqg/` | [README](control/lqg/README.md) |
 | MPC | `control/mpc/` | – |

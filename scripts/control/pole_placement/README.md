@@ -10,12 +10,10 @@ identified motor model; the speed comes from a Luenberger observer. Same code fo
 |---|---|
 | `pole_place.m` | **the design**: from `wn`, `zeta`, `ifac`, observer poles to the gains in the workspace, with the requirement table (PM, Ms, wc, chatter, slowest pole, peak voltage) |
 | `pp_robot_tests.m` | **test session**, sim or robot, one section at a time: list of tests, design, build/connect/start, save, analysis (KPIs against a parameter, voltage zoom) |
-| `pp_robot_tests_backup.m` | the same session with every tuning choice already filled in |
 | `pp_tune.m`, `pp_tune_analyze.m` | sweeps in simulation and their analysis (table, figures, ranking) |
-| `pp_optimize.m` | numerical search, used only as a check of the hand tuning |
+| `pp_optimize.m` | numerical search, can be used only as a check of the hand tuning |
 | `tools/` | GUIs: `move_poles` (poles by hand), `slide_params` (sliders on the parameters) |
-| `utils/` | functions used by the scripts above (`pp_core` gains and checks, `pp_test_design` design of a test, metrics, ...) |
-| `docs/` | lab sheets and reports of the tuning |
+| `utils/` | functions used by the scripts above |
 
 ## Parameters
 
