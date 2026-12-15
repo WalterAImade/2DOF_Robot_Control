@@ -3,7 +3,7 @@
 % mpc_step, friction_ff) on a "realistic" plant: *_plant gains, input delay Td,
 % static + Coulomb friction (Stribeck), encoder quantization, optional step disturbance.
 % Run prepare_mpc.m first (it leaves everything needed in the workspace).
-% Set ff.scale = 0 before running to compare without friction feedforward.
+% Set ff.on = 0 before running to compare without friction compensation.
 
 if ~exist('Fq', 'var') || ~exist('REF_qd', 'var')
     error('Run prepare_mpc.m first.');
@@ -58,7 +58,7 @@ e_cont = zeros(1, numel(mov));
 for j = 1:numel(mov), e_cont(j) = min(vecnorm(Pref - P(:, mov(j)))); end
 e_track = vecnorm(P(:, mov) - Pref(:, mov));
 rest = nT-500:nT;
-fprintf('\n--- MPC closed loop (%s, ff.scale = %.2f) ---\n', ref.shape, ff.scale);
+fprintf('\n--- MPC closed loop (%s, ff.on = %d) ---\n', ref.shape, ff.on);
 fprintf('contour error : RMS %.3f mm, max %.3f mm\n', 1e3*sqrt(mean(e_cont.^2)), 1e3*max(e_cont));
 fprintf('tracking error: RMS %.3f mm, max %.3f mm\n', 1e3*sqrt(mean(e_track.^2)), 1e3*max(e_track));
 fprintf('input chatter std(du) %.3f V, at rest peak-to-peak %.3f V, |u| max %.2f V\n', ...

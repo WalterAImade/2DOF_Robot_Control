@@ -32,7 +32,8 @@ if ~any(strcmp(shape, {'triangle', 'square', 'circle'}))   % path of genera_trai
     assert(abs(g.Ts - Ts) < 1e-12, 'generate_trajectory: genera_traiettoria uses Ts = %g s', g.Ts);
     traj.t = g.t(:).';  traj.p = [g.x(:).'; g.y(:).'];  traj.pd = [g.vx(:).'; g.vy(:).'];  traj.pdd = [g.ax(:).'; g.ay(:).'];
     v = vecnorm(traj.pd);  ok = find(v > 1e-6);  tg = traj.pd ./ max(v, eps);
-    last = ok(1);                                   % where the pen stops: tangent of the last motion
+    if isempty(ok), tg(:,1) = [1; 0]; last = 1;     % path that never moves (e.g. 'fermo'): any tangent
+    else, last = ok(1); end                         % where the pen stops: tangent of the last motion
     for k = 1:numel(v), if v(k) > 1e-6, last = k; else, tg(:,k) = tg(:,last); end, end
     traj.tg = tg;  traj.nr = [-tg(2,:); tg(1,:)];  traj.seg = zeros(size(traj.t));
     traj.shape = shape;  traj.Ts = Ts;  traj.opts = opts;
