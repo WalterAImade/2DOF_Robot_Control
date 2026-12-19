@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or build on this work, please cite it as below."
+type: software
+title: "2DOF Robot Control - Coupled MIMO System"
+abstract: "Modelling, identification and control (PID + feedforward, pole placement + Luenberg observer, LQG, KF, MPC) of the Quanser 2 DOF robot, a coupled MIMO four-bar linkage, in simulation and on the real robot."
+authors:
+  - family-names: "Serraino"
+    given-names: "Riccardo"
+  - family-names: "Livi"
+    given-names: "Giuliano"
+  - family-names: "Castelli"
+    given-names: "Enrico"
+  - family-names: "Giovanelli"
+    given-names: "Matteo"
+date-released: 2026-12-15
+repository-code: "https://github.com/WalterAImade/2DOF_Robot_Control"
+license: MIT
