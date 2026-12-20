@@ -43,3 +43,4 @@ report_figures/
 # ---- unwanted data, lab is kept ----
 data/lqg/
 data/sim/
+data/lab/pole_placement/analysis*

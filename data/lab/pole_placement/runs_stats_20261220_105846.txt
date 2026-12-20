@@ -1,0 +1,129 @@
+RUNS_STATS   20-Dec-2026 10:58:46
+runs saved by run_and_save, path prova_finale, analysis after t_skip = 0 s, 5 runs
+MODEL from the saved gains, loop with delay Td = 4.5 ms; peak voltage = measured max|u|
+
+REQUIREMENTS
+  peak voltage [V]       <= 6
+  phase margin [deg]     >= 60
+  Ms [-]                 <= 1.6
+  chatter [V]            <= 0.25
+  slowest pole [rad/s]   >= 10
+  crossover wc [rad/s]   <= 40
+  gain margin [dB]       >= 6
+  * = requirement not met
+
+==== 01  T08 lab   (wn 20 rad/s, zeta 1.5, lambda = 0.25 x zeta*wn = 7.5 rad/s, observer 220x = [220 220] rad/s)
+    type PP, controller poles [7.5 7.6 52.4] rad/s
+    requirement            limit      motor 3165 motor 3166
+    peak voltage [V]       <= 6           6.000      6.000 
+    phase margin [deg]     >= 60         74.429     74.255 
+    Ms [-]                 <= 1.6         1.289      1.293 
+    chatter [V]            <= 0.25        0.156      0.168 
+    slowest pole [rad/s]   >= 10          7.500*     7.500*
+    crossover wc [rad/s]   <= 40         24.149     24.554 
+    gain margin [dB]       >= 6          15.803     15.702 
+    result: NOT met: slowest pole
+    run file(s): C:\Users\ricca\Desktop\aclab\matlab\data\lab\pole_placement\CNC_pp_obs_T08_20261214_160406.mat
+    errors all     : con RMS 0.704 max 6.659 | tip RMS 0.974 max 8.253 mm | joint NaN / NaN deg | HF 0.069 V
+    errors level 1 : con RMS 0.217 max 0.802 | tip RMS 0.320 max 0.942 mm   (speeds [0.267 0.286 0.286 0.2])
+    errors level 2 : con RMS 0.405 max 1.462 | tip RMS 0.585 max 1.860 mm   (speeds [0.526 0.571 0.571 0.4])
+    errors level 3 : con RMS 0.759 max 2.613 | tip RMS 1.093 max 4.320 mm   (speeds [0.8 0.87 0.87 0.606])
+    errors level 4 : con RMS 0.947 max 2.996 | tip RMS 1.479 max 5.717 mm   (speeds [1.05 1.11 1.11 0.8])
+    errors level 5 : con RMS 1.328 max 6.659 | tip RMS 2.236 max 8.253 mm   (speeds [1.33 1.43 1.43 1])
+    errors shape square  : con RMS 0.621 max 2.838 | tip RMS 0.939 max 5.449 mm | u max 6.00 V | HF 0.087 V
+    errors shape rhombus : con RMS 0.715 max 4.393 | tip RMS 0.987 max 5.619 mm | u max 5.27 V | HF 0.085 V
+    errors shape circle  : con RMS 0.548 max 3.264 | tip RMS 0.717 max 4.036 mm | u max 6.00 V | HF 0.065 V
+    errors shape eight   : con RMS 0.619 max 6.659 | tip RMS 1.168 max 8.253 mm | u max 6.00 V | HF 0.072 V
+
+==== 02  T09 lab   (wn 26 rad/s, zeta 1.5, lambda = 0.25 x zeta*wn = 9.8 rad/s, observer 220x = [220 220] rad/s)
+    type PP, controller poles [9.7 9.9 68.1] rad/s
+    requirement            limit      motor 3165 motor 3166
+    peak voltage [V]       <= 6           6.000      6.000 
+    phase margin [deg]     >= 60         66.688     66.332 
+    Ms [-]                 <= 1.6         1.412      1.416 
+    chatter [V]            <= 0.25        0.230      0.246 
+    slowest pole [rad/s]   >= 10          9.750*     9.750*
+    crossover wc [rad/s]   <= 40         34.962     35.379 
+    gain margin [dB]       >= 6          13.211     13.135 
+    result: NOT met: slowest pole
+    run file(s): C:\Users\ricca\Desktop\aclab\matlab\data\lab\pole_placement\CNC_pp_obs_T09_20261214_160544.mat
+    errors all     : con RMS 0.561 max 7.049 | tip RMS 0.823 max 7.825 mm | joint NaN / NaN deg | HF 0.101 V
+    errors level 1 : con RMS 0.166 max 0.729 | tip RMS 0.242 max 0.792 mm   (speeds [0.267 0.286 0.286 0.2])
+    errors level 2 : con RMS 0.298 max 1.069 | tip RMS 0.456 max 1.307 mm   (speeds [0.526 0.571 0.571 0.4])
+    errors level 3 : con RMS 0.645 max 2.324 | tip RMS 0.913 max 3.664 mm   (speeds [0.8 0.87 0.87 0.606])
+    errors level 4 : con RMS 0.865 max 3.150 | tip RMS 1.297 max 5.288 mm   (speeds [1.05 1.11 1.11 0.8])
+    errors level 5 : con RMS 1.312 max 7.049 | tip RMS 2.180 max 7.825 mm   (speeds [1.33 1.43 1.43 1])
+    errors shape square  : con RMS 0.548 max 2.741 | tip RMS 0.889 max 5.165 mm | u max 6.00 V | HF 0.121 V
+    errors shape rhombus : con RMS 0.646 max 3.586 | tip RMS 0.839 max 4.560 mm | u max 5.67 V | HF 0.128 V
+    errors shape circle  : con RMS 0.474 max 3.092 | tip RMS 0.641 max 3.675 mm | u max 6.00 V | HF 0.099 V
+    errors shape eight   : con RMS 0.592 max 7.049 | tip RMS 1.064 max 7.825 mm | u max 6.00 V | HF 0.106 V
+
+==== 03  T10 lab   (wn 28 rad/s, zeta 1.5, lambda = 0.25 x zeta*wn = 10.5 rad/s, observer 220x = [220 220] rad/s)
+    type PP, controller poles [10.5 10.7 73.3] rad/s
+    requirement            limit      motor 3165 motor 3166
+    peak voltage [V]       <= 6           6.000      6.000 
+    phase margin [deg]     >= 60         64.168     63.798 
+    Ms [-]                 <= 1.6         1.452      1.457 
+    chatter [V]            <= 0.25        0.255*     0.272*
+    slowest pole [rad/s]   >= 10         10.500     10.500 
+    crossover wc [rad/s]   <= 40         38.237     38.647 
+    gain margin [dB]       >= 6          12.563     12.493 
+    result: NOT met: chatter
+    run file(s): C:\Users\ricca\Desktop\aclab\matlab\data\lab\pole_placement\CNC_pp_obs_T10_20261214_163618.mat
+    errors all     : con RMS 0.559 max 7.808 | tip RMS 0.831 max 8.454 mm | joint NaN / NaN deg | HF 0.105 V
+    errors level 1 : con RMS 0.171 max 0.663 | tip RMS 0.236 max 0.808 mm   (speeds [0.267 0.286 0.286 0.2])
+    errors level 2 : con RMS 0.295 max 1.071 | tip RMS 0.439 max 1.247 mm   (speeds [0.526 0.571 0.571 0.4])
+    errors level 3 : con RMS 0.629 max 2.448 | tip RMS 0.887 max 3.550 mm   (speeds [0.8 0.87 0.87 0.606])
+    errors level 4 : con RMS 0.860 max 3.284 | tip RMS 1.284 max 5.429 mm   (speeds [1.05 1.11 1.11 0.8])
+    errors level 5 : con RMS 1.397 max 7.808 | tip RMS 2.320 max 8.454 mm   (speeds [1.33 1.43 1.43 1])
+    errors shape square  : con RMS 0.533 max 2.669 | tip RMS 0.863 max 4.961 mm | u max 6.00 V | HF 0.124 V
+    errors shape rhombus : con RMS 0.633 max 3.604 | tip RMS 0.807 max 4.173 mm | u max 5.87 V | HF 0.127 V
+    errors shape circle  : con RMS 0.504 max 3.596 | tip RMS 0.690 max 4.352 mm | u max 6.00 V | HF 0.107 V
+    errors shape eight   : con RMS 0.637 max 7.808 | tip RMS 1.132 max 8.454 mm | u max 6.00 V | HF 0.110 V
+
+==== 04  T11 lab   (wn 30 rad/s, zeta 1.5, lambda = 0.25 x zeta*wn = 11.2 rad/s, observer 220x = [220 220] rad/s)
+    type PP, controller poles [11.3 11.5 78.5] rad/s
+    requirement            limit      motor 3165 motor 3166
+    peak voltage [V]       <= 6           6.000      6.000 
+    phase margin [deg]     >= 60         61.781     61.408 
+    Ms [-]                 <= 1.6         1.492      1.498 
+    chatter [V]            <= 0.25        0.279*     0.298*
+    slowest pole [rad/s]   >= 10         11.250     11.250 
+    crossover wc [rad/s]   <= 40         41.353*    41.754*
+    gain margin [dB]       >= 6          11.987     11.921 
+    result: NOT met: chatter, crossover wc
+    run file(s): C:\Users\ricca\Desktop\aclab\matlab\data\lab\pole_placement\CNC_pp_obs_T11_20261214_163142.mat
+    errors all     : con RMS 0.461 max 5.552 | tip RMS 0.657 max 5.749 mm | joint NaN / NaN deg | HF 0.120 V
+    errors level 1 : con RMS 0.148 max 0.594 | tip RMS 0.218 max 0.750 mm   (speeds [0.267 0.286 0.286 0.2])
+    errors level 2 : con RMS 0.253 max 0.954 | tip RMS 0.401 max 1.193 mm   (speeds [0.526 0.571 0.571 0.4])
+    errors level 3 : con RMS 0.527 max 1.932 | tip RMS 0.757 max 2.692 mm   (speeds [0.8 0.87 0.87 0.606])
+    errors level 4 : con RMS 0.725 max 2.667 | tip RMS 1.061 max 3.813 mm   (speeds [1.05 1.11 1.11 0.8])
+    errors level 5 : con RMS 1.080 max 5.552 | tip RMS 1.671 max 5.749 mm   (speeds [1.33 1.43 1.43 1])
+    errors shape square  : con RMS 0.472 max 2.264 | tip RMS 0.756 max 4.213 mm | u max 6.00 V | HF 0.142 V
+    errors shape rhombus : con RMS 0.585 max 3.142 | tip RMS 0.743 max 3.979 mm | u max 6.00 V | HF 0.155 V
+    errors shape circle  : con RMS 0.302 max 1.789 | tip RMS 0.436 max 2.480 mm | u max 6.00 V | HF 0.118 V
+    errors shape eight   : con RMS 0.487 max 5.552 | tip RMS 0.808 max 5.749 mm | u max 6.00 V | HF 0.126 V
+
+==== 05  T12 lab   (wn 38 rad/s, zeta 1.5, lambda = 0.25 x zeta*wn = 14.2 rad/s, observer 220x = [220 220] rad/s)
+    type PP, controller poles [14.3 14.5 99.5] rad/s
+    requirement            limit      motor 3165 motor 3166
+    peak voltage [V]       <= 6           6.000      6.000 
+    phase margin [deg]     >= 60         53.599*    53.249*
+    Ms [-]                 <= 1.6         1.653*     1.660*
+    chatter [V]            <= 0.25        0.376*     0.401*
+    slowest pole [rad/s]   >= 10         14.250     14.250 
+    crossover wc [rad/s]   <= 40         52.459*    52.826*
+    gain margin [dB]       >= 6          10.186     10.132 
+    result: NOT met: phase margin, Ms, chatter, crossover wc
+    run file(s): C:\Users\ricca\Desktop\aclab\matlab\data\lab\pole_placement\CNC_pp_obs_T12_20261214_163332.mat
+    errors all     : con RMS 0.410 max 5.976 | tip RMS 0.599 max 6.067 mm | joint NaN / NaN deg | HF 0.157 V
+    errors level 1 : con RMS 0.125 max 0.550 | tip RMS 0.176 max 0.683 mm   (speeds [0.267 0.286 0.286 0.2])
+    errors level 2 : con RMS 0.197 max 0.641 | tip RMS 0.315 max 1.141 mm   (speeds [0.526 0.571 0.571 0.4])
+    errors level 3 : con RMS 0.458 max 1.763 | tip RMS 0.662 max 2.502 mm   (speeds [0.8 0.87 0.87 0.606])
+    errors level 4 : con RMS 0.668 max 2.879 | tip RMS 0.979 max 3.813 mm   (speeds [1.05 1.11 1.11 0.8])
+    errors level 5 : con RMS 1.083 max 5.976 | tip RMS 1.658 max 6.067 mm   (speeds [1.33 1.43 1.43 1])
+    errors shape square  : con RMS 0.387 max 2.021 | tip RMS 0.627 max 3.622 mm | u max 6.00 V | HF 0.180 V
+    errors shape rhombus : con RMS 0.537 max 3.105 | tip RMS 0.665 max 3.338 mm | u max 6.00 V | HF 0.195 V
+    errors shape circle  : con RMS 0.304 max 2.170 | tip RMS 0.445 max 2.302 mm | u max 6.00 V | HF 0.156 V
+    errors shape eight   : con RMS 0.495 max 5.976 | tip RMS 0.813 max 6.067 mm | u max 6.00 V | HF 0.168 V
+
