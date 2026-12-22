@@ -14,13 +14,13 @@ function file = salvaprove(model, label)
 %
 % Comparing controllers on the robot:
 %   1) design script: pid_tune / pole_place / setup.m (LQG), same trajectory for all (or just: setup + start)
-%   2) build + run CNC_<controller>.slx     3) salvaprove('CNC_<controller>')
+%   2) build + run CNC_<controller>.mdl     3) salvaprove('CNC_<controller>')
 %   4) repeat 1-3 for the other controllers 5) list the files in validate_controllers.m
 
 if nargin < 1 || isempty(model)
     model = open_model();
 end
-[~, model] = fileparts(char(model));       % accepts also 'CNC_LQG.slx'
+[~, model] = fileparts(char(model));       % accepts also 'CNC_LQG.mdl'
 if nargin < 2, label = ''; end
 
 tag  = run_and_save(model);
@@ -73,6 +73,7 @@ end
 function t = controller_type(model)
 % type to write in validate_controllers, from the model name
 if contains(model, 'LQG', 'IgnoreCase', true),     t = 'LQG';
+elseif contains(model, 'MPC', 'IgnoreCase', true), t = 'MPC';
 elseif contains(model, 'pp', 'IgnoreCase', true),  t = 'PP';
 else,                                              t = 'PID';
 end

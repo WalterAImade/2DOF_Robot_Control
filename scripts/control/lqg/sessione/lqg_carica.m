@@ -3,7 +3,7 @@ function lqg_carica(id, ff_on, silenzioso)
 %   lqg_carica('A1', 0)   carica data/lqg/config/kf_A1.mat, ff_on = 0, run_label = 'A1_noFF'
 %   lqg_carica('A1', 1)   ... ff_on = 1, run_label = 'A1_FF'
 %   lqg_carica('A1')      come lqg_carica('A1', 1)
-%   lqg_carica(..., true) senza il promemoria finale (usato da lqg_sessione)
+%   lqg_carica(..., true) senza il promemoria finale (usato da lqg_robot_tests)
 %   lqg_carica('lab')     torna a data/lqg/kf_lab.mat (configurazione di setup), senza cambiare ff_on
 %
 %   Scrive nel base workspace: kf3165, kf3166, klqg3165, klqg3166, ff_on, run_label.

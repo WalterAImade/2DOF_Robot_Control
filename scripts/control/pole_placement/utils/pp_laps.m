@@ -17,7 +17,7 @@ function E = pp_laps(sig, traj_id)   % traj_id: struct of genera_traiettoria or 
 %   Splitting the error shows which of the two a parameter changes.
 %
 % HOW THE LEVELS ARE FOUND
-%   The path answers the query traj_select(-1 - i, traj_id) with level i of the whole run:
+%   traj_levels gives level i of the whole run:
 %   x = speed, y = start time, vx = end time, vy = shape code. Levels of the same shape are
 %   consecutive, so the position inside its shape (1, 2, 3, ...) is the speed index.
 

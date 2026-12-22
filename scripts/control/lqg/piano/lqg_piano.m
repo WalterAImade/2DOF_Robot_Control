@@ -1,5 +1,5 @@
 function P = lqg_piano()
-%LQG_PIANO  Configurazioni del piano prove LQG (Piano_prove_LQG.pdf), in un solo posto.
+%LQG_PIANO  Configurazioni del piano prove LQG, in un solo posto.
 %   P = lqg_piano()   struct array, una riga per configurazione:
 %     P(i).id          'A1', 'C6', 'E3', ...
 %     P(i).serie       'A', 'B', 'C', 'D', 'E'

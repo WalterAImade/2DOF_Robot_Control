@@ -1,5 +1,5 @@
 %% START - runs the three models of setup one after the other and compares them
-% USE IT ONLY IN SIMULATION (setup answered s: Model_*.slx). On the robot every test is run by
+% USE IT ONLY IN SIMULATION (setup answered s: Model_*.mdl). On the robot every test is run by
 % hand with the *_robot_tests.m script of each controller (control/pid, pole_placement, lqg,
 % mpc): build, connect, start and save one test at a time.
 % Run setup first (same MATLAB session), then start. The runs go to data/sim/comparisons/.

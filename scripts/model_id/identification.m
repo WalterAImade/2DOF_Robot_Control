@@ -1,7 +1,7 @@
 %% IDENTIFICATION - grey-box model theta/V = K/(s*(tau*s + 1)) from multisine data
 % Estimates K and tau on one experiment and validates them on another one
 % (same harmonics, different random phases) in time and frequency domain.
-% Requires data/multisine_design.mat (run multisine_design.m once).
+% Requires data/id/multisine_design.mat (run multisine_design.m once).
 clear; clc; close all;
 here = fileparts(mfilename('fullpath'));          % scripts/model_id: paths work from any folder
 run(fullfile(here, '..', 'parameters.m'));      % datasheet values (Rm, kt, km, Kg, eta, Jeq, beta_eq)

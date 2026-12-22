@@ -1,5 +1,5 @@
 %% PID DESIGN + WORKSPACE LOADER
-% Run before Model_pid_ff.slx / CNC_pid_ff.slx (setup.m runs it). No 'clear': trajectory and
+% Run before Model_pid_ff.mdl / CNC_pid_ff.mdl (setup.m runs it). No 'clear': trajectory and
 % test switches already in the workspace are kept.
 % Controller of the Simulink PID block: C(s) = Kp + Ki/s + Kd*N*s/(s + N)
 clc; close all
@@ -7,7 +7,7 @@ here = fileparts(mfilename('fullpath'));
 run(fullfile(here, '..', '..', 'parameters.m'));         % identified k, tau, delay, w_id
 
 %% 1. Specifications (same for both motors)
-wc  = 30;       % crossover [rad/s], at most w_id(2): above it the model was not identified
+wc  = 40;       % crossover [rad/s], at most w_id(2): above it the model was not identified
 pm  = 60;       % phase margin [deg], delay included
 n_N = 5;        % derivative filter N = n_N*wc [rad/s]
 n_I = 5;        % integral zero Ki/Kp = wc/n_I [rad/s]

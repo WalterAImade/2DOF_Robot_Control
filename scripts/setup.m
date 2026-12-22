@@ -1,12 +1,12 @@
 %% SETUP - prepares the three bench models (or the three simulation models) for the same run
-% It asks first: robot (CNC_*.slx) or simulation (Model_*.slx)  (setup_cfg.mode below).
-%   CNC_pid_ff.slx   PID + feedforward                (scripts/control/pid/pid_tune.m)
-%   CNC_pp_obs.slx   pole placement + Luenberger      (scripts/control/pole_placement/pole_place.m)
-%   CNC_LQG.slx      Kalman filter + LQR (LQG)        (data/lqg/kf_lab.mat, datiKFProcessing.m)
+% It asks first: robot (CNC_*.mdl) or simulation (Model_*.mdl)  (setup_cfg.mode below).
+%   CNC_pid_ff.mdl   PID + feedforward                (scripts/control/pid/pid_tune.m)
+%   CNC_pp_obs.mdl   pole placement + Luenberger      (scripts/control/pole_placement/pole_place.m)
+%   CNC_LQG.mdl      Kalman filter + LQR (LQG)        (scripts/control/lqg/lqg_design.m)
 %
 % Run it once: from the repository root  run scripts/setup  (or open it and press Run). The
 % *_robot_tests.m scripts of the controllers call it in their section 0. Then:
-%   start                      SIMULATION ONLY: runs the three Model_*.slx one after the other,
+%   start                      SIMULATION ONLY: runs the three Model_*.mdl one after the other,
 %                              saves the runs in data/sim/comparisons/<date>_<trajectory>/ and
 %                              plots them
 % or on the robot: the *_robot_tests.m script of each controller (one test at a time).
@@ -17,7 +17,7 @@
 %      "clear": run here they do not clear each other)
 %   3) the trajectory chosen below, the same for all the models: traj (struct) and
 %      traj_ref = [t x y vx vy ax ay], read by the From Workspace block "traj_ref"
-%   4) the models are only CHECKED, no block is changed and no .slx is saved
+%   4) the models are only CHECKED, no block is changed and no .mdl is saved
 %      (scripts/setup_tools/prepare_cnc_model.m): From Workspace traj_ref present, switches on
 %      the trajectory, rate limiters fast enough. "!!" lines = to fix by hand in Simulink.
 %      Set in memory only: Stop time, External mode buffer, single simulation output off.
@@ -25,7 +25,7 @@
 %      emptied): every controller uses the identified k_xxxx_load / tau_xxxx_load, so one value
 %      is enough. To change a design during the session, run only its script (e.g. pid_tune):
 %      no need to run setup again. The Model_* simulate the motor with k/tau_xxxx_plant,
-%      delay and Coulomb friction (parameters.m).
+%      and the input delay, without Coulomb friction (parameters.m, section 6).
 %   6) goes to build/, where QUARC writes the generated code
 %
 % After a run done by hand: salvaprove('CNC_xxx') (data/lab/, scripts/setup_tools/) or, for the
@@ -51,7 +51,7 @@ setup_cfg.test         = struct( ...      % test switches, the same for every mo
 
 %% ===== Robot or simulation =====
 if strcmpi(setup_cfg.mode, 'ask')
-    setup_ans = strtrim(input('Run on the robot (CNC_*.slx) or in simulation (Model_*.slx)? [c/s]: ', 's'));
+    setup_ans = strtrim(input('Run on the robot (CNC_*.mdl) or in simulation (Model_*.mdl)? [c/s]: ', 's'));
     if ~isempty(setup_ans) && any(lower(setup_ans(1)) == 'sm')
         setup_cfg.mode = 'sim';
     else
@@ -68,12 +68,18 @@ fprintf('Mode %s: %s\n', upper(setup_cfg.mode), strjoin(setup_cfg.models, ', '))
 
 %% ===== 1) Paths =====
 setup_root = fileparts(fileparts(mfilename('fullpath')));       % repository root (setup is in scripts/)
-addpath(fullfile(setup_root, 'slx'));
+addpath(fullfile(setup_root, 'models'));
 addpath(fullfile(setup_root, 'scripts'));                       % setup, start, parameters
 addpath(genpath(fullfile(setup_root, 'scripts', 'trajectory')));
 addpath(genpath(fullfile(setup_root, 'scripts', 'control')));   % pid, pole placement, lqg, mpc
-addpath(fullfile(setup_root, 'scripts', 'plot'));               % validate_controllers, plotter, compare_controllers
+addpath(fullfile(setup_root, 'scripts', 'plot'));               % validate_controllers, compare_controllers
 addpath(fullfile(setup_root, 'scripts', 'setup_tools'));        % run_and_save(_deferred), salvaprove, cnc_sequence
+
+addpath(fullfile(setup_root, 'scripts', 'model_id'));           % FK_classic, J_classic
+for setup_f = {'sim', 'lab', 'lqg'}                             % folders of the results
+    if ~isfolder(fullfile(setup_root, 'data', setup_f{1})), mkdir(fullfile(setup_root, 'data', setup_f{1})); end
+end
+write_link_step(fullfile(setup_root, 'scripts', 'link.step'));  % CAD of the links (Model_*)
 
 %% ===== 2) Designs =====
 % (the design scripts print their tables and then setup prints a summary at the end)
@@ -81,10 +87,10 @@ setup_des = struct();
 setup_des.CNC_pid_ff = run_design(fullfile(setup_root, 'scripts', 'control', 'pid', 'pid_tune.m'));
 setup_des.CNC_pp_obs = run_design(fullfile(setup_root, 'scripts', 'control', 'pole_placement', 'pole_place.m'));
 
-% LQG = parameters + PID gains (CNC_LQG.slx has the PID side loop too) + Kalman/LQR
+% LQG = parameters + PID gains (CNC_LQG.mdl has the PID side loop too) + Kalman/LQR
 setup_des.CNC_LQG = setup_des.CNC_pid_ff;
 setup_kf_path = fullfile(setup_root, 'data', 'lqg', setup_cfg.kf_file);
-assert(isfile(setup_kf_path), 'File %s not found: run datiKFProcessing.m', setup_kf_path);
+if ~isfile(setup_kf_path), lqg_design(setup_kf_path); end
 setup_kf = load(setup_kf_path, 'kf3165', 'kf3166', 'klqg3165', 'klqg3166');
 for setup_f = fieldnames(setup_kf).'
     setup_des.CNC_LQG.(setup_f{1}) = setup_kf.(setup_f{1});
@@ -96,7 +102,7 @@ setup_des.Model_pid_ff = setup_des.CNC_pid_ff;
 setup_des.Model_pp_obs = setup_des.CNC_pp_obs;
 setup_des.Model_LQG    = setup_des.CNC_LQG;
 
-% traj_id (= 7, set by pole_place) is kept for every model: a traj_select block left in a
+% traj_id (= 7, set by pole_place) is kept for every model: a block reading traj_id left in a
 % model (even unconnected) needs it to compile. run_and_save appends it to the file names.
 % The test switches stay out of the model workspaces: only in the base workspace, so they can be
 % changed from the command window (e.g. ff_on = 0) before a run.
@@ -123,7 +129,7 @@ setup_report = struct();
 for setup_i = 1:numel(setup_cfg.models)
     setup_m = setup_cfg.models{setup_i};
     fprintf('\n=== %s ===\n', setup_m);
-    load_system(fullfile(setup_root, 'slx', [setup_m '.slx']));
+    load_system(fullfile(setup_root, 'models', [setup_m '.mdl']));
     setup_rep = prepare_cnc_model(setup_m, traj);
     fprintf('  %s\n', setup_rep{:});
     clear(get_param(setup_m, 'ModelWorkspace'));   % values only from the base workspace

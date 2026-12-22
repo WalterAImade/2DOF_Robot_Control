@@ -1,9 +1,9 @@
 function rep = prepare_cnc_model(model, traj, opt)
-%PREPARE_CNC_MODEL  Checks a bench model (CNC_*.slx) before a run. It does NOT change blocks.
+%PREPARE_CNC_MODEL  Checks a bench model (CNC_*.mdl) before a run. It does NOT change blocks.
 %   rep = prepare_cnc_model(model, traj, opt)
 %   Called by setup.m. The blocks are added and wired by hand; this function only CHECKS them
 %   and prints what is missing. The only things it sets are run settings, in memory (the
-%   .slx file is never saved here):
+%   .mdl file is never saved here):
 %     Stop time = trajectory length, External mode buffer = whole run,
 %     single simulation output off (To Workspace variables straight to the base workspace).
 %

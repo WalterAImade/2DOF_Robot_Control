@@ -1,5 +1,5 @@
 %% SALVA_DATI_KF: dati per stimare il Kalman (lancialo SUBITO dopo la prova di raccolta dati)
-% Prova: CNC_LQG.slx con setup_cfg.trajectory = 'raccolta_dati' in setup.m (121.7 s) e i blocchi
+% Prova: CNC_LQG.mdl con setup_cfg.trajectory = 'raccolta_dati' in setup.m (121.7 s) e i blocchi
 % "Data Identification" (To Workspace dati_3165 / dati_3166, Mux [tempo, u, theta]) attivi.
 % Cerca in 'out' (o direttamente in workspace) le due registrazioni e salva ogni motore che si e'
 % mosso in data/lqg/dati_lab_3165.mat / dati_lab_3166.mat (variabili t, u, theta).

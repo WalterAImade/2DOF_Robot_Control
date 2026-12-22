@@ -6,7 +6,7 @@ function [m, sig] = pp_metrics(file, t_skip, f_hf)
 %   m = [joint RMS 3165 [deg], joint RMS 3166 [deg], tip RMS [mm], tip max [mm],
 %        contour RMS [mm], contour max [mm], HF voltage [V]]      (NaN = not computable)
 %   sig = signals after t_skip, for plots: .t [s], .tip and .con [mm], .u1 and .u2 [V]
-% Used by pp_tune_analyze.m and pp_optimize.m, so both measure the errors in the same way.
+% Used by pp_tune.m and pp_tune_analyze.m, so both measure the errors in the same way.
 % Same definitions as scripts/plot/validate_controllers.m:
 %   joint error   r - theta, after t_skip
 %   tip tracking  distance between the actual and the desired tip AT THE SAME INSTANT

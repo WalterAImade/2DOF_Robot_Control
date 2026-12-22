@@ -7,13 +7,9 @@
 %   step 4  T18-T20  ifac            0.05 / 0.20 / 0.30 (+ T10 = 0.25), around zeta 1.5 (as run
 %                                    on the robot), wn re-solved on the robot
 % COMPLEX PAIR (simulation only, section 1C + SC): K01-K06, zeta < 1, same crossover as step 2.
-% ORDER IN SIMULATION: 0 -> 1 -> 1b -> S (all real-pole tests) -> 1C -> SC (complex pair)
+% ORDER IN SIMULATION: 0 -> 1 -> S (all real-pole tests) -> 1C -> SC (complex pair)
 %                      -> 6a (KPIs of every step, sim and lab, saved) -> 6b (error vs speed).
 % ROBOT: pp_mode = 'robot', sections 0, 1, then for every test 2, 3, 4, 4a, 5.
-% REMOVE FF: on the robot (14 Dec) the "REMOVE FF" sum of the observer input was '+|-'
-% (wrong: the friction compensation is counted twice in the observer input instead of being
-% removed, see section 1b). Section 1b sets the model the same way, so that the model runs
-% can be compared with the robot runs.
 
 %% 0. Start of the session (once)
 pp_mode = 'sim';                          % 'sim' = Model_pp_obs, 'robot' = CNC_pp_obs
@@ -29,7 +25,7 @@ else
     % setup.m also prepares the LQG model and stops without data/lqg/kf_lab.mat: here only
     % what pole placement needs (same steps as setup.m for one model)
     fprintf('data/lqg/kf_lab.mat not found: setup.m skipped, %s only.\n', pp_mdl);
-    addpath(fullfile(pp_root, 'slx'));
+    addpath(fullfile(pp_root, 'models'));
     addpath(genpath(fullfile(pp_root, 'scripts', 'trajectory')));
     addpath(genpath(fullfile(pp_root, 'scripts', 'control')));
     addpath(fullfile(pp_root, 'scripts', 'plot'));
@@ -99,7 +95,6 @@ disp(T)
 
 %% S. SIMULATION ONLY: every real-pole test of section 1, one after the other (~15 s each)
 % Same switches as the robot runs: ff_on 1, fc_on 1, lead T_ff 4.5 ms, no disturbance.
-% Run 1b before: REMOVE FF as on the robot.
 assert(strcmp(pp_mode, 'sim'), 'Section S is for pp_mode = ''sim''.');
 for pp_k = 1:numel(pp_tests)
     pp_cur = pp_tests(pp_k);

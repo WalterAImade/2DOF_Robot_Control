@@ -10,8 +10,7 @@
 %                or the observer poles given directly in rad/s (des.obs_pole)
 % TWO WAYS to give the poles (section 1):
 %   mode = 'params' : wn, zeta, ifac (+ obs_factor) -> the poles above, same on both motors
-%   mode = 'poles'  : the 3 controller poles directly, one set PER MOTOR (e.g. copied from
-%                     design A / design B / explore_poles); the observer still follows
+%   mode = 'poles'  : the 3 controller poles directly, one set PER MOTOR; the observer still follows
 %                     obs_factor x fastest pole of each motor
 % The requirements are only CHECKED (table, * = not met): the poles stay as written here.
 % Gains, checks and Simulink variables are computed by pp_core.m, the same function used by
@@ -46,11 +45,11 @@ p_3166 = [-15.4, -37.4, -13.2];
 
 % design parameters: copy them from the design chosen by pp_tune_analyze
 % (label wn<wn> z<zeta> i<ifac> obs<obs_factor>, e.g. wn20 z1.2 i0.7 obs3)
-des.wn     = 27.9;               % [rad/s] speed of the pair: higher = less error, more noise
-des.zeta   = 1.5;                % [-]     damping of the pair (> 1: two real poles)
+des.wn     = 29.86;              % [rad/s] speed of the pair: higher = less error, more noise
+des.zeta   = 1.35;               % [-]     damping of the pair (> 1: two real poles)
 des.ifac   = 0.25;               % [-]     integral pole = ifac x zeta*wn (same as pp_tune)
 des.obs_factor = [2.5; 2.5];     % [-]     observer poles = obs_factor x fastest controller pole
-des.obs_pole   = [200; 200];     % [rad/s] observer poles given directly (label ...p200 of
+des.obs_pole   = [220; 220];     % [rad/s] observer poles given directly (label ...p200 of
                                  %         pp_tune); [] = use obs_factor
 
 % pp_robot_tests.m: the test chosen there (struct pp_des) replaces the values above.
@@ -102,7 +101,7 @@ end
 [res, ctrl] = pp_core([k_3165_load, k_3166_load], [tau_3165_load, tau_3166_load], des, cfg);
 mots = {'3165', '3166'};
 
-% CNC_pp_obs.slx still contains an unused PID side loop (PID -> model -> scope) that reads
+% CNC_pp_obs.mdl still contains an unused PID side loop (PID -> model -> scope) that reads
 % kp/ki/kd_xxxx: zero gains only let the model compile. Delete that loop and these lines can go.
 for i = 1:2
     assignin('base', ['kp_' mots{i}], 0);
@@ -184,7 +183,7 @@ fprintf('\nSimulink variables written. Run the model.\n');
 
 %% ---------------- local functions ----------------
 function [wn, zeta, ifac, lambda] = pattern(p)
-% 3 poles -> pp_tune parameters (same rule as tools/../utils/pp_pattern.m):
+% 3 poles -> pp_tune parameters (pair, integral pole):
 %   complex pair + real pole : wn = |p_pair|, zeta = -Re/|p|, lambda = |real pole|
 %   three real poles         : lambda = slowest, pair -a, -b: wn = sqrt(a b), zeta = (a+b)/(2 wn)
 p = p(:);   isc = abs(imag(p)) > 1e-9;

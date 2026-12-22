@@ -42,7 +42,7 @@ addpath(fullfile(this, 'utils'), fullfile(this, '..', '..', 'trajectory'), ...
 data_dir = fullfile(this, '..', '..', '..', 'data');               % .../data (sim, lab)
 
 %% 1. Settings (the only lines to change)
-study_file = 'pp_tune_ff2.txt';
+study_file = '';            % '' = newest report
 pick       = [];            % lead 4.5/6/7.5 ms x scale 0.5/0.75
 x_param    = 'design';
 time_plot  = false;    % true: errors and voltages along the run, from the .mat files (if present)
@@ -53,7 +53,7 @@ time_zoom  = [];       % with time_plot: extra figure "Voltages zoom" (every sam
 t_skip     = 0;    % [s]  used only to recompute errors of old reports / the time plot
 f_hf       = 20;     % [Hz] same
 
-% settings given from the command window (pp_robot_session.txt): they replace the lines
+% settings given from the command window: they replace the lines
 % above, e.g.  an_over = struct('study_file', '', 'x_param', 'pobs', 'time_plot', true);
 if exist('an_over', 'var') && isstruct(an_over)
     f = fieldnames(an_over);
@@ -66,7 +66,7 @@ rep_file = find_report(study_file, data_dir);
 rep_dir  = fileparts(rep_file);
 txt = splitlines(fileread(rep_file));
 tok = regexp(strjoin(txt, newline), 'path ptraj = (\d+)', 'tokens', 'once');
-if ~isempty(tok), ptraj = str2double(tok{1});                 % old reports: traj_select path
+if ~isempty(tok), ptraj = genera_traiettoria('prova_finale', 'verifica', false);   % old reports
 else
     tok = regexp(strjoin(txt, newline), 'path (\w+),', 'tokens', 'once');
     evalc('ptraj = genera_traiettoria(tok{1});');            % path of genera_traiettoria

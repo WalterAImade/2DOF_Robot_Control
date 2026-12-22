@@ -48,7 +48,7 @@ kf.sig_y = (2*pi/4096)/sqrt(12);   % [rad] encoder quantization noise
 % Constraints
 umax = Vmax;            % |u| <= 6 V (same as the Saturation blocks)
 
-% Sign between voltage and kinematic angle (checked on Model_MPC.slx):
+% Sign between voltage and kinematic angle (checked on Model_MPC.mdl):
 % motor model = k/(tau s+1) -> 1/s -> -180/pi (encoder deg), and the FK uses
 % encoder deg * pi/180 directly  ->  V > 0 gives a negative kinematic angle.
 sgn = [-1, -1];         % [3165 (phi), 3166 (theta)]

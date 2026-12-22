@@ -9,10 +9,10 @@ function R = plot_runs(runs, traj_id, t_skip, opt)
 %     'CNC_pp_obs_B0_20261201_160000_7.mat',   'PP',   'B0 robot',  [28 1.5 0.25 2.5]
 %     'CNC_pid_ff_wc40_20261201_150000_7.mat', 'PID',  'PID robot', []
 %   };
-%   plot_runs(runs)                    % benchmark path (traj_id = 7), analysis from 1.5 s
-%   plot_runs(runs, 7, 2.0)            % other start of the analysis
-%   R = plot_runs(runs, 7, 1.5, struct('write', false))   % no stats file
-%   plot_runs(runs, 7, 0, struct('zoom', 'auto'))   % + voltages zoom (ringing), or [t0 t1]
+%   plot_runs(runs)                    % benchmark path (prova_finale), analysis from 1.5 s
+%   plot_runs(runs, [], 2.0)           % other start of the analysis
+%   R = plot_runs(runs, [], 1.5, struct('write', false))   % no stats file
+%   plot_runs(runs, [], 0, struct('zoom', 'auto'))   % + voltages zoom (ringing), or [t0 t1]
 % runs: same rows as validate_controllers.m ({file, type, label}); the 4th column is optional:
 %   the design parameters, used only as x axis by pp_tune_analyze (the margins are always
 %   computed from the gains saved in the file). Old 2-column lists {file, label} also work.
@@ -39,7 +39,7 @@ def = struct('write', true, 'zoom', [], 'Td', 0.001 + 0.0035, 'Ts', 0.002, 'N_pi
 fn = fieldnames(def);
 for i = 1:numel(fn), if ~isfield(opt, fn{i}), opt.(fn{i}) = def.(fn{i}); end, end
 here = fileparts(mfilename('fullpath'));                        % .../scripts/plot
-addpath(fullfile(here, '..', 'trajectory'), ...                 % traj_select.m
+addpath(fullfile(here, '..', 'trajectory'), ...                 % traj_levels.m
         fullfile(here, '..', 'control', 'pole_placement', 'utils'));   % pp_laps.m
 data = fullfile(here, '..', '..', 'data');
 Vmax = opt.lim(1);
@@ -364,16 +364,9 @@ end
 
 function [S, lev_t0] = shape_windows(traj_id)
 % Time window of every shape and start of every speed level, asked to the path itself:
-% traj_select(-1 - i, id) = [speed, start, end, shape code] of level i (paths with levels).
 names = {'square', 'circle', 'rhombus', 'eight'};          % shape codes of traj_sequence.m
 S = struct('name', {}, 't0', {}, 't1', {});  lev_t0 = [];
 Lv = traj_levels(traj_id);  nLev = numel(Lv);
-if nLev == 0
-    [~, t_lap, ~, ~, t_end] = traj_select(-1, traj_id);                                                % one shape, one speed
-    single = {'square', 'square', 'circle', 'triangle', 'star', 'rhombus', 'sequence', 'eight'};
-    S(1) = struct('name', single{min(traj_id, end)}, 't0', t_lap, 't1', t_end);
-    return
-end
 for i = 1:nLev
     t0 = Lv(i).t0;  t1 = Lv(i).t1;  code = Lv(i).code;
     lev_t0(end+1) = t0; %#ok<AGROW>
@@ -441,6 +434,6 @@ p = x(max(1, min(numel(x), round(q/100*numel(x)))));
 end
 
 function n = path_name(tr)
-% name of the path: genera_traiettoria struct or traj_id of traj_select
-if isstruct(tr), n = tr.nome; else, n = sprintf('traj_id = %d', tr); end
+% name of the path (struct of genera_traiettoria)
+n = tr.nome;
 end

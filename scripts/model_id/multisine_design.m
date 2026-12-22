@@ -1,6 +1,6 @@
 %% PERIODIC MULTISINE DESIGN (frequencies on FFT bins)
-% Creates the ms struct and saves it to data/multisine_design.mat
-% (also loaded by the InitFcn callback of the Simulink models).
+% Creates the ms struct and saves it to data/id/multisine_design.mat
+% (read by identification.m).
 % In Simulink, use a SINGLE Sine Wave block with vector parameters:
 %   Amplitude = ms.A   Frequency = ms.w   Phase = ms.phi   Sample time = ms.Ts
 % followed by a Sum of Elements block. Changing n_sin here does not require
@@ -52,13 +52,13 @@ fprintf('peak |u| = %.2f V, mean over one period = %.1e V\n', ...
         max(abs(u)), mean(u(1:round(ms.Tp/ms.Ts))))
 fprintf('Simulink stop time = %g s\n', ms.StopTime)
 
-ms_file = fullfile(fileparts(mfilename('fullpath')), '..', '..', 'data', 'multisine_design.mat');
+ms_file = fullfile(fileparts(mfilename('fullpath')), '..', '..', 'data', 'id', 'multisine_design.mat');
 save(ms_file, '-struct', 'ms');     % fields saved as variables (Tp, k, ...)
 
 % Remove temporaries: only ms stays in the workspace
 clear dw w_target k i ki t u n_sin w_min w_max ms_file
 
 % In the model: Configuration Parameters > Stop time = ms.StopTime
-% Model callback (Model Properties > Callbacks > InitFcn), run from slx/:
-%   ms = load('..\data\multisine_design.mat');
+% Model callback (Model Properties > Callbacks > InitFcn), run from models/:
+%   ms = load('..\data\id\multisine_design.mat');
 

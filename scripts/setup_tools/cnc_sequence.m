@@ -109,7 +109,7 @@ try
                 st = set_phase(st, 'simulate');
             end
 
-        case 'simulate'                           % Model_*.slx: normal simulation
+        case 'simulate'                           % Model_*.mdl: normal simulation
             fprintf('[%s] simulation ...\n', m);
             tag = run_and_save(m, true);
             st  = store_run(st, m, tag);

@@ -1,6 +1,6 @@
 %% VALIDATE CONTROLLERS - compare saved Simulink / hardware runs
 % Workflow:
-%   1) run the design script (pid.m or pole_placement.m)
+%   1) run the design script (pid_tune.m, pole_place.m, ...)
 %   2) run the Simulink model (simulation or CNC): the StopFcn callback calls
 %      run_and_save, which saves <model>_<yyyymmdd>_<HHMMSS>.mat in
 %      data/sim (simulation) or data/lab (bench run)
@@ -17,7 +17,7 @@
 %   (the model k/tau_load, the simulated plant k/tau_plant and the loop delay Td_fric + Ts_ctrl/2
 %    are read from parameters.m, so every run is analysed on the same model)
 %
-% LQG runs (CNC_LQG.slx: Kalman filter [theta, omega, d] + LQR + feedforward) do not need
+% LQG runs (CNC_LQG.mdl: Kalman filter [theta, omega, d] + LQR + feedforward) do not need
 % r_xxxx / y_xxxx: if they are missing they are rebuilt from the LQG signals (model
 % coordinates, theta_model = -theta_encoder, rad):
 %   thmis_xxxx           measured angle            -> y = -thmis*180/pi           [deg]
@@ -42,10 +42,10 @@ if ~exist('runs', 'var')
 runs = {
 %  file: name only (searched in data/sim and data/lab), 'sim/...', 'lab/...' or full path
 %  file                                       type    label
-%  type = 'PID', 'PP' or 'LQG' (used to rebuild the loop); label = any text for the legend
-   'Model_pp_obs_20261124_191227_7.mat',    'PP',  'PP+FF obs[3;3] model '
-  % 'CNC_pp_obs_square_44_1.mat',    'PP',  'PP+FF obs[4;4] real'
-  % 'CNC_LQG_20261123_160000.mat',   'LQG', 'LQG real'      % example LQG bench run
+%  type = 'PID', 'PP', 'LQG' or 'MPC' (used to rebuild the loop); label = any text for the legend
+   'lab/pid/CNC_pid_ff_wc40_FF_fc_new_20261130_172412_7.mat',    'PID', 'PID+FF+fc wc 40'
+   'lab/pole_placement/CNC_pp_obs_T16_20261214_164220.mat',      'PP',  'PP+FF+fc T16'
+   'lab/lqg/LAB_A4_FF.mat',                                      'LQG', 'LQG+FF A4'
 };
 end
 

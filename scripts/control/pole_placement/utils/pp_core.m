@@ -17,8 +17,8 @@ function [res, ctrl] = pp_core(k_m, tau_m, des, cfg)
 %         [peak voltage on a step of R deg; phase margin; Ms; chatter; slowest pole]
 %         (the callers add the crossover wc as 6th row)
 %   ctrl  ctrl(i).Cy (y -> u), .Cr (r -> u), .A, .B, .p_obs  for motor i (loop checks)
-% It also writes in the base workspace every controller variable read by Model_pp_obs.slx
-% and CNC_pp_obs.slx.
+% It also writes in the base workspace every controller variable read by Model_pp_obs.mdl
+% and CNC_pp_obs.mdl.
 %
 % THEORY
 %   model (encoder degrees): theta' = omega, omega' = -omega/tau + (b/tau)*u, b = -k*180/pi

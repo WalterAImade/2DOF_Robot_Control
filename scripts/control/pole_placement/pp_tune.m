@@ -42,11 +42,11 @@ clear; clc; close all
 this        = fileparts(mfilename('fullpath'));          % .../pole_placement
 scripts_dir = fullfile(this, '..', '..');                % .../scripts
 run(fullfile(scripts_dir, 'parameters.m'));              % motor models, limits, simulated plant
-slx_dir     = fullfile(scripts_dir, '..', 'slx');
+slx_dir     = fullfile(scripts_dir, '..', 'models');
 addpath(this, fullfile(this, 'utils'), scripts_dir, slx_dir, fullfile(scripts_dir, 'trajectory'));   % utils: pp_core
 
 %% 1. Settings (the only lines to change)
-model_name = 'Model_pp_obs';               % simulation model in slx/
+model_name = 'Model_pp_obs';               % simulation model in models/
 path_name  = 'prova_finale';                 % path of genera_traiettoria.m (traj_ref read by the model)
 path_time  = true;                         % true : Stop Time = length of the path
                                            % false: keep the Stop Time saved in the model
@@ -82,7 +82,6 @@ lim = [6;   % [V]     peak voltage on the test step: 80 % of Vmax = 6 V
        0;    % [rad/s] slowest pole: integral errors gone in ~4/10 = 0.4 s
        40;    % [rad/s] crossover wc: below it the model is reliable and noise is low
        6];    % [dB]    gain margin, with the delay (Ms <= 1.6 already gives GM >= 8.5 dB)
-% keep these limits equal to utils/pp_setup.m (used by design A, design B, explore/tune)
 
 %% 2. Designs, model, stop time
 lab    = {'peak voltage [V]', 'phase margin [deg]', 'Ms [-]', 'chatter [V]', 'slowest pole [rad/s]', ...
@@ -112,7 +111,7 @@ ff_varies = numel(unique(opts(:, 6))) > 1 || numel(unique(opts(:, 7))) > 1 || an
 nO = size(opts, 1);
 data_sim = fullfile(scripts_dir, '..', 'data', 'sim');     % run files and report
 if ~isfolder(data_sim), mkdir(data_sim); end
-load_system(fullfile(slx_dir, [model_name '.slx']));
+load_system(fullfile(slx_dir, [model_name '.mdl']));
 evalc('ptraj = genera_traiettoria(path_name);');   % the path (struct), as traj in setup.m
 assignin('base', 'traj_ref', ptraj.dati);  assignin('base', 'traj', ptraj);
 if path_time

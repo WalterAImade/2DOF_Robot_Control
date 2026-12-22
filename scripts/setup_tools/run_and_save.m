@@ -3,7 +3,7 @@ function fname = run_and_save(model, do_run)
 % and saves every To Workspace signal as  <signal>_<model>_<yyyymmdd>_<HHMMSS>_traj<id>
 % both in the base workspace and in <repo>/data/sim/<model>_<yyyymmdd>_<HHMMSS>_traj<id>.mat
 % (simulation) or <repo>/data/lab/... (QUARC model in external mode = bench run).
-% <id> = traj_id of the base workspace, the path the model ran (traj_select.m numbers);
+% <id> = traj_id of the base workspace, the path the model ran;
 % without traj_id the name ends after the time, as before.
 %
 %   run_and_save('Model_pp_obs')          simulation: runs sim() and saves
@@ -26,7 +26,7 @@ function fname = run_and_save(model, do_run)
 
     % char(): a "string" input (double quotes) would turn [model '_' stamp] into a string
     % ARRAY of 3 pieces, and a struct field name must be one piece of text
-    [~, model] = fileparts(char(model));    % accepts also 'Model_pp_obs.slx'
+    [~, model] = fileparts(char(model));    % accepts also 'Model_pp_obs.mdl'
     load_system(model);
 
     is_real = strcmpi(get_param(model, 'SimulationMode'), 'external');
