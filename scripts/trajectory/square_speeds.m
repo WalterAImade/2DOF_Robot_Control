@@ -13,7 +13,7 @@ function [x, y, vx, vy, ax, ay] = square_speeds(t)
 % Every side is a quintic (zero speed and acceleration at the corners): no steps.
 % Outputs: position [m], velocity [m/s], acceleration [m/s^2] of the tip.
 %
-% SPEEDS: run check_trajectory.m with traj = @square_gen_smooth (speed = 1); it prints
+% SPEEDS: run check_trajectory.m with traj = @square_single (speed = 1); it prints
 % the speeds that give 2, 3, 4, 5, 6 V of feedforward. Paste them below.
 %
 % QUERY (t < 0, never used by Simulink, only by check_trajectory.m)

@@ -1,5 +1,5 @@
 function [x, y, vx, vy, ax, ay] = triangle_single(t)
-% TRIANGLE_GEN_SMOOTH  Equilateral triangle for the tip C, for a MATLAB Function block.
+% TRIANGLE_SINGLE  Equilateral triangle for the tip C, for a MATLAB Function block.
 %   1. t < t_app          : straight line from home to the first vertex (no step)
 %   2. t < t_app + t_wait : stop at the first vertex
 %   3. then               : laps through the 3 vertices, each side with a quintic

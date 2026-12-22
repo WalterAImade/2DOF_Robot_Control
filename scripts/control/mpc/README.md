@@ -58,7 +58,7 @@ mpc_sim_check              % quick check without Simulink
 On the robot use `mpc_robot_tests.m`. The saved runs are in [`data/lab/mpc/`](../../../data/README.md).
 
 > [!WARNING]
-> Not everything here is aligned with `prepare_mpc.m` yet: `friction_ff.m` and the blocks
-> `kalman_step` (4 states, no delay) and `friction_ff` inside `Model_MPC.slx` and `CNC_MPC.slx` are
-> older versions, so the models and `mpc_sim_check.m` do not run with the current design. The aligned
-> versions are in the `submit` branch.
+> The blocks `kalman_step` (4 states, no delay) and `friction_ff` inside `Model_MPC.slx` and
+> `CNC_MPC.slx` are older versions of the files of this folder, so the models do not run with the
+> current `prepare_mpc.m`. The aligned models are in the `submit` branch. `mpc_sim_check.m` uses the
+> files directly and is not affected.

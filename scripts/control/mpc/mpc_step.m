@@ -2,7 +2,7 @@ function [u, qp_it, time_to_complete] = mpc_step(Qw, Eyw, xhat, dhat, u_prev, Fq
 %#codegen
 % MATLAB Function block: LTV MPC on contour / lag error, one QP per sample.
 % Inputs (signals):
-%   xhat   [4x1]  state estimate [phi; dphi; theta; dtheta]        (kalman_step)
+%   xhat   [(4+2Nd)x1]  [phi; dphi; theta; dtheta; delayed inputs] (kalman_step)
 %   dhat   [2x1]  input-disturbance estimate [V]                   (kalman_step)
 %   Qw     [2xN]  window of q_ref,{k+j} [rad]                         (refWindow)
 %   Eyw    [4xN]  window of Ey_{k+j} = [n'; t'] * J  (column-major)  (refWindow)

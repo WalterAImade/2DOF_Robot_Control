@@ -1,5 +1,5 @@
 function [x, y, vx, vy, ax, ay] = circle_single(t)
-% CIRCLE_GEN_SMOOTH  Circle for the tip C, for a MATLAB Function block.
+% CIRCLE_SINGLE  Circle for the tip C, for a MATLAB Function block.
 %   1. t < t_app          : straight line from home to the start point (no step)
 %   2. t < t_app + t_wait : stop at the start point
 %   3. then               : laps; the angle follows a quintic time law over each lap

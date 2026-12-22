@@ -25,7 +25,7 @@
 %      emptied): every controller uses the identified k_xxxx_load / tau_xxxx_load, so one value
 %      is enough. To change a design during the session, run only its script (e.g. pid_tune):
 %      no need to run setup again. The Model_* simulate the motor with k/tau_xxxx_plant,
-%      delay and Coulomb friction (parameters.m).
+%      and the input delay, without Coulomb friction (parameters.m, section 6).
 %   6) goes to build/, where QUARC writes the generated code
 %
 % After a run done by hand: salvaprove('CNC_xxx') (data/lab/, scripts/setup_tools/) or, for the

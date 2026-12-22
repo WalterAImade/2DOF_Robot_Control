@@ -1,14 +1,15 @@
 %% MPC TESTS ON THE ROBOT - run one section at a time (Ctrl+Enter)
-% Same procedure as control/pid_robot_tests.m. Tests (one change at a time):
-%   0  weights of prepare_mpc.m (qc, ql, r), friction feedforward on   'mpc_final'
-%   1  weights changed in prepare_mpc.m (e.g. qc / 10)                 'mpc_qc1e7' ...
-%   2  disturbance 0.5 V (section 7, setup the still path in prepare_mpc too)  'dist_mpc'
+% Same procedure as control/pid/pid_robot_tests.m. Tests (one change at a time):
+%   0  baseline B0 of prepare_mpc.m (mpc_set = '')                     'mpc_B0'
+%   1  one setting changed with mpc_set (section 1)                    'mpc_r300' ...
+%   2  disturbance 0.5 V, still path (mpc_set = 'shape = ''fermo'';')   'dist_mpc'
 % The path is built by prepare_mpc.m with shape = 'prova_finale' (genera_traiettoria).
 
 %% 0. Start of the session (once)
+addpath(fullfile(fileparts(matlab.desktop.editor.getActiveFilename), '..', '..'));   % scripts/ (setup.m)
 setup                                     % answer c (paths, parameters, test switches)
 d_amp_3165 = 0; d_amp_3166 = 0; run_label = '';
-root = fileparts(which('setup'));
+root = setup_info.root;                   % repository root (written by setup)
 fl = @(t) fullfile(root, 'data', 'lab', [t '.mat']);
 mdl = 'CNC_MPC';
 T  = struct();                            % tags of the saved runs, by label
@@ -46,7 +47,7 @@ T.(matlab.lang.makeValidName(run_label)) = run_and_save(mdl);
 disp(T)
 
 %% 6. Analysis: edit the runs to compare (labels = run_label)
-R = {fl(T.mpc_final), 'MPC', 'mpc_final'
-     fl(T.mpc_qc1e7), 'MPC', 'mpc_qc1e7'};
+R = {fl(T.mpc_B0),   'MPC', 'mpc_B0'
+     fl(T.mpc_r300), 'MPC', 'mpc_r300'};
 compare_controllers(R(:,1)')              % per lap against the speed
 runs = R;  validate_controllers           % frequency + summary (clears runs)

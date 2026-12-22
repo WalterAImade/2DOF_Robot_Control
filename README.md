@@ -10,7 +10,8 @@ The two motors are coupled through the linkage, so the system is MIMO.
 </p>
 
 We built a **Simulink model of the machine** (Simscape Multibody linkage from the CAD, driven
-by the identified motor models with friction and delay) to test every controller **offline** and
+by a linear motor model with input delay, whose parameters differ on purpose from those used in
+the controllers) to test every controller **offline** and
 check how it works in simulation before running it on the real robot with **QUARC**.
 
 ## Workflow
@@ -29,15 +30,15 @@ flowchart LR
 |---|---|---|
 | 1 | Motor model, identification, kinematics, singularities, friction | [model_id/README](scripts/model_id/README.md) |
 | 2 | Paths, joint-limit check, speed levels | [trajectory/README](scripts/trajectory/README.md) |
-| 3 | Controllers: PID + feedforward, pole placement + observer, ... | [scripts/README](scripts/README.md#controllers) |
+| 3 | Controllers | [PID](scripts/control/pid/README.md), [pole placement](scripts/control/pole_placement/README.md), [LQG](scripts/control/lqg/README.md), [MPC](scripts/control/mpc/README.md) |
 | 4 | Simulation, then the real robot | `slx/` (below) |
-| 5 | Saving and comparing runs | [plot/README](scripts/plot/README.md) |
+| 5 | Saving and comparing runs | [plot/README](scripts/plot/README.md), [data/README](data/README.md) |
 
 Start from the [scripts README](scripts/README.md) for the overall workflow.
 
 ## Session: setup, then simulation or robot
 
-Both scripts are in `scripts/`. From `matlab/`:
+Both scripts are in `scripts/`. From the repository root:
 
 ```matlab
 run scripts/setup   % asks: robot (CNC_*) or simulation (Model_*); runs the designs, writes traj_ref, checks the models
@@ -59,8 +60,9 @@ start               % SIMULATION ONLY: runs pid_ff -> pp_obs -> LQG in a row, sa
 ## Repository structure
 
 ```text
-matlab/
-├── data/              id/ identification, sim/ simulation runs, lab/ robot runs
+2DOF_Robot_Control/
+├── data/              id/ identification, lab/ robot runs, lqg/ Kalman filter and gains,
+│                      sim/ simulation runs (not committed)
 ├── docs/img/          README images
 ├── scripts/           setup.m, start.m (simulation only), parameters.m,
 │                      model_id/, trajectory/, plot/, setup_tools/,
@@ -78,7 +80,8 @@ matlab/
 
 > [!NOTE]
 > `Model_*.slx` load the linkage geometry from `scripts/link.step` (path set by `PostLoadFcn`).
-> `CNC_pid_ff.slx` needs `data/multisine_design.mat`: run `scripts/model_id/multisine_design.m` once if missing.
+> `setup` reads the Kalman filter and LQR gains from `data/lqg/kf_lab.mat`
+> ([LQG README](scripts/control/lqg/README.md#data)).
 
 ## Authors
 

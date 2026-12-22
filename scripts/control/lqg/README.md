@@ -22,17 +22,38 @@ written by `setup.m` with `genera_traiettoria` (`scripts/trajectory/`).
 
 | file | what it does |
 |---|---|
-| `datiKFProcessing.m` | Kalman (Q by log-likelihood, R, `fattore_Rn`) + LQR (Bryson) for both motors -> `data/lqg/kf_lab.mat` |
-| `KF.m` | log-likelihood scan of Q, called by `datiKFProcessing.m` |
-| `salva_dati_kf.m` | after a run with the trajectory `raccolta_dati` ("Data Identification" blocks active): `data/lqg/dati_lab_XXXX.mat` |
+| `lqg_robot_tests.m` | **test session** (robot or simulation), one section at a time: goes through the test plan by itself |
+| `piano/` | `lqg_piano` (table of the configurations A1-E5), `lqg_genera_config` (writes `data/lqg/config/kf_<ID>.mat`) |
+| `sessione/` | `lqg_coda` (ordered list of the tests), `lqg_carica` (loads a configuration), `lqg_salva` (saves the run in `data/lqg/prove/LAB` or `SIM`), `lqg_mostra` (quick figure and indices) |
+| `kalman/datiKFProcessing.m` | Kalman (Q by log-likelihood, R, `fattore_Rn`) + LQR (Bryson) for both motors -> `data/lqg/kf_lab.mat` |
+| `kalman/KF.m` | log-likelihood scan of Q, called by `datiKFProcessing.m` |
+| `kalman/salva_dati_kf.m` | after a run with the trajectory `raccolta_dati` ("Data Identification" blocks active): `data/lqg/dati_lab_XXXX.mat` |
 | `lqg_root.m` | root of the repository (paths) |
-| `analysis/salva_prova.m` | saves the run just done (all the signals + Kalman/LQR + trajectory phases) in `data/lqg/prove/` |
 | `analysis/analizza_prova.m` | all the LQG plots of one run: XY, tracking/contour error, observer, voltage split (LQR theta / omega / d / ff), noise spectrum, indices per lap |
 | `analysis/leggi_segnale.m` | reads a To Workspace signal in any format |
 
-Data in `data/lqg/`: `kf_lab.mat` (filters and gains in use: R x20 / x10, `theta_max` 10 deg),
-`dati_lab_3165.mat` / `dati_lab_3166.mat` (bench data of the Kalman filter),
-`stime_kf_motoreXXXX.mat` (estimates on those data), `prove/` (LQG runs saved by `salva_prova`).
+## Test plan
+
+One parameter per series (`piano/lqg_piano.m`), around the baseline A4:
+
+| series | what changes |
+|---|---|
+| A | `theta_max` of the LQR, with the observer slowed down or sped up along with it |
+| B | `omega_max` of the LQR |
+| C | `theta_max` of the LQR, same observer |
+| D | `fattore_Rn`: speed of the observer |
+| E | pole of the disturbance estimate; also run with a 0.5 V step (`_dist`) |
+
+## Data
+
+In `data/lqg/`, committed ([data README](../../../data/README.md)):
+
+- `kf_lab.mat`: filters and gains in use (R x20 / x10, `theta_max` 10 deg), read by `setup.m`;
+- `dati_lab_3165.mat`, `dati_lab_3166.mat`: bench data of the Kalman filter, read by `datiKFProcessing`.
+
+Written there by the scripts, not committed: `stime_kf_motoreXXXX.mat` (estimates on the bench data),
+`config/` (gains of the test plan), `prove/LAB` and `prove/SIM` (runs saved by `lqg_salva`). The robot
+runs of 14 Dec 2026 are in `data/lab/lqg/`.
 
 ## Workflow
 
@@ -40,7 +61,7 @@ Data in `data/lqg/`: `kf_lab.mat` (filters and gains in use: R x20 / x10, `theta
 % test plan A-E (sim or robot): lqg_robot_tests.m, one section at a time
 % comparison with the other controllers in simulation: see the main README (setup + start)
 
-% one LQG run with its own analysis (from matlab/)
+% one LQG run with its own analysis (from the repository root)
 %   scripts/setup.m: setup_cfg.controllers = {'LQG'}, setup_cfg.trajectory = '...'
 run scripts/setup                      % -> Build, Connect, Run of CNC_LQG.slx
 analizza_prova                         % analysis of the run still in the workspace

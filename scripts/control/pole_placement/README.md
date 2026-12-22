@@ -19,6 +19,8 @@ identified motor model; the speed comes from a Luenberger observer. Same code fo
 
 - `wn`, `zeta`: pair of controller poles (bandwidth, damping); `ifac`: integral pole
   `lambda = ifac*zeta*wn`; `p_obs`: observer poles [rad/s].
+- Final design (test T16): `wn` 29.86, `zeta` 1.35, `ifac` 0.25, `p_obs` 220. `pole_place.m` run
+  alone, as `setup.m` does, uses its own settings (reference design T00: 27.9, 1.5, 0.25, 200).
 - Requirements (checked in `pole_place`): PM ≥ 60°, Ms ≤ 1.6, wc ≤ 40 rad/s, chatter ≤ 0.25 V,
   slowest pole ≥ 10 rad/s, peak voltage ≤ 4.8 V.
 

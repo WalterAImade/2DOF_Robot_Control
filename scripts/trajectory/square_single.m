@@ -1,5 +1,5 @@
 function [x, y, vx, vy, ax, ay] = square_single(t)
-% SQUARE_GEN_SMOOTH  Square path for the tip C, ONE speed per run.
+% SQUARE_SINGLE  Square path for the tip C, ONE speed per run.
 % Self-contained: paste the whole file (local function included) into the MATLAB Function
 % block of Model_pp_obs.slx and CNC_pp_obs.slx, and keep it in scripts/trajectory.
 %

@@ -1,6 +1,6 @@
 function [t, v] = leggi_segnale(S, nome, Ts_def)
 %LEGGI_SEGNALE  Un segnale di un To Workspace come [tempo, valori], qualunque sia il formato.
-%   [t, v] = leggi_segnale(S, nome)        S = struttura con i segnali (da load o da salva_prova)
+%   [t, v] = leggi_segnale(S, nome)        S = struttura con i segnali (da load o da lqg_salva)
 %   [t, v] = leggi_segnale(S, nome, Ts)    Ts = passo da usare se il tempo non e' salvato (0.002)
 %   Formati: Array, Structure, Structure With Time, Timeseries; vettori riga o colonna,
 %   array 3-D (1 x k x N). v ha una riga per campione. Se il segnale non c'e': t = v = [].

@@ -1,5 +1,5 @@
 function [x, y, vx, vy, ax, ay] = star_single(t)
-% STAR_GEN_SMOOTH  Five-pointed star for the tip C, for a MATLAB Function block.
+% STAR_SINGLE  Five-pointed star for the tip C, for a MATLAB Function block.
 %   10 vertices alternating between the outer radius R (tips) and the inner radius
 %   ratio*R (notches); ratio = 0.382 gives the regular star (pentagram outline).
 %   1. t < t_app          : straight line from home to the top tip (no step)
