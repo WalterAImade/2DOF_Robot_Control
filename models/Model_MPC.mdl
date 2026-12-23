@@ -20,14 +20,14 @@ __MWOPC_PART_BEGIN__ /[Content_Types].xml
   <Override ContentType="application/vnd.mathworks.simulink.mf0+xml" PartName="/simulink/modelDictionary.xml"/>
   <Override ContentType="application/vnd.mathworks.simulink.ScheduleCore+xml" PartName="/simulink/ScheduleCore.xml"/>
   <Override ContentType="application/vnd.mathworks.simulink.ScheduleEditor+xml" PartName="/simulink/ScheduleEditor.xml"/>
-  <Override ContentType="application/vnd.mathworks.stateflow.chart+xml" PartName="/simulink/stateflow/chart_109.xml"/>
+  <Override ContentType="application/vnd.mathworks.stateflow.chart+xml" PartName="/simulink/stateflow/chart_105.xml"/>
   <Override ContentType="application/vnd.mathworks.stateflow.chart+xml" PartName="/simulink/stateflow/chart_21.xml"/>
   <Override ContentType="application/vnd.mathworks.stateflow.chart+xml" PartName="/simulink/stateflow/chart_41.xml"/>
   <Override ContentType="application/vnd.mathworks.stateflow.chart+xml" PartName="/simulink/stateflow/chart_53.xml"/>
-  <Override ContentType="application/vnd.mathworks.stateflow.chart+xml" PartName="/simulink/stateflow/chart_64.xml"/>
-  <Override ContentType="application/vnd.mathworks.stateflow.chart+xml" PartName="/simulink/stateflow/chart_73.xml"/>
-  <Override ContentType="application/vnd.mathworks.stateflow.chart+xml" PartName="/simulink/stateflow/chart_84.xml"/>
-  <Override ContentType="application/vnd.mathworks.stateflow.chart+xml" PartName="/simulink/stateflow/chart_98.xml"/>
+  <Override ContentType="application/vnd.mathworks.stateflow.chart+xml" PartName="/simulink/stateflow/chart_62.xml"/>
+  <Override ContentType="application/vnd.mathworks.stateflow.chart+xml" PartName="/simulink/stateflow/chart_71.xml"/>
+  <Override ContentType="application/vnd.mathworks.stateflow.chart+xml" PartName="/simulink/stateflow/chart_80.xml"/>
+  <Override ContentType="application/vnd.mathworks.stateflow.chart+xml" PartName="/simulink/stateflow/chart_94.xml"/>
   <Override ContentType="application/vnd.mathworks.stateflow.machine+xml" PartName="/simulink/stateflow/machine.xml"/>
   <Override ContentType="application/vnd.mathworks.simulink.blockDiagram+xml" PartName="/simulink/windowsInfo.xml"/>
 </Types>
@@ -52,8 +52,8 @@ __MWOPC_PART_BEGIN__ /metadata/coreProperties.xml
   <dcterms:created xsi:type="dcterms:W3CDTF">2026-11-16T14:51:48Z</dcterms:created>
   <dc:creator>Giuliano Livi</dc:creator>
   <cp:lastModifiedBy>Enrico</cp:lastModifiedBy>
-  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-22T18:37:17Z</dcterms:modified>
-  <cp:revision>1.35</cp:revision>
+  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-23T09:06:44Z</dcterms:modified>
+  <cp:revision>1.38</cp:revision>
   <cp:version>R2024b</cp:version>
 </cp:coreProperties>
 
@@ -549,14 +549,7 @@ __MWOPC_PART_BEGIN__ /simulink/blockdiagram.xml
 <?xml version="1.0" encoding="utf-8"?>
 <ModelInformation Version="1.0">
   <Model>
-    <P Name="ModelUUID">199fb41c-3d13-43ef-8d36-5e49fb58faff</P>
-    <P Name="PostLoadFcn">% link.step of the File Solid blocks, full path from where the .slx is (any PC, any folder)
-addpath(fileparts(fileparts(get_param(bdroot, &apos;FileName&apos;))));
-addpath(fullfile(fileparts(fileparts(get_param(bdroot, &apos;FileName&apos;))), &apos;scripts&apos;));
-cellfun(@(b) set_param(b, &apos;ExtGeomFileName&apos;, fullfile(fileparts(fileparts(get_param(bdroot, &apos;FileName&apos;))), &apos;scripts&apos;, &apos;link.step&apos;)), ...
-    find_system(bdroot, &apos;LookUnderMasks&apos;, &apos;all&apos;, &apos;FollowLinks&apos;, &apos;on&apos;, &apos;MatchFilter&apos;, @Simulink.match.allVariants, ...
-                &apos;ReferenceBlock&apos;, &apos;sm_lib/Body Elements/File Solid&apos;));
-set_param(bdroot, &apos;Dirty&apos;, &apos;off&apos;);   % the path change alone does not mark the model as modified</P>
+    <P Name="ModelUUID">d59ac988-91d2-477c-9d42-4cfcbc154a9c</P>
     <P Name="LastSavedArchitecture">win64</P>
     <UserParameters>
       <P Name="PhysicalModelingChecksum">2427884649</P>
@@ -566,7 +559,7 @@ set_param(bdroot, &apos;Dirty&apos;, &apos;off&apos;);   % the path change alone
     <ConfigManagerSettings>
       <P Name="ModifiedByFormat">%&lt;Auto&gt;</P>
       <P Name="ModifiedDateFormat">%&lt;Auto&gt;</P>
-      <P Name="ModelVersionFormat">%&lt;AutoIncrement:1.35&gt;</P>
+      <P Name="ModelVersionFormat">%&lt;AutoIncrement:1.38&gt;</P>
     </ConfigManagerSettings>
     <SimulationSettings>
       <P Name="SimulationMode">normal</P>
@@ -1650,24 +1643,24 @@ __MWOPC_PART_BEGIN__ /simulink/ScheduleEditor.xml
 __MWOPC_PART_BEGIN__ /simulink/stateflow/_rels/machine.xml.rels
 <?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="chart_109" Target="chart_109.xml" Type="http://schemas.mathworks.com/simulinkModel/2018/relationships/stateflowMachine"/>
+  <Relationship Id="chart_105" Target="chart_105.xml" Type="http://schemas.mathworks.com/simulinkModel/2018/relationships/stateflowMachine"/>
   <Relationship Id="chart_21" Target="chart_21.xml" Type="http://schemas.mathworks.com/simulinkModel/2018/relationships/stateflowMachine"/>
   <Relationship Id="chart_41" Target="chart_41.xml" Type="http://schemas.mathworks.com/simulinkModel/2018/relationships/stateflowMachine"/>
   <Relationship Id="chart_53" Target="chart_53.xml" Type="http://schemas.mathworks.com/simulinkModel/2018/relationships/stateflowMachine"/>
-  <Relationship Id="chart_64" Target="chart_64.xml" Type="http://schemas.mathworks.com/simulinkModel/2018/relationships/stateflowMachine"/>
-  <Relationship Id="chart_73" Target="chart_73.xml" Type="http://schemas.mathworks.com/simulinkModel/2018/relationships/stateflowMachine"/>
-  <Relationship Id="chart_84" Target="chart_84.xml" Type="http://schemas.mathworks.com/simulinkModel/2018/relationships/stateflowMachine"/>
-  <Relationship Id="chart_98" Target="chart_98.xml" Type="http://schemas.mathworks.com/simulinkModel/2018/relationships/stateflowMachine"/>
+  <Relationship Id="chart_62" Target="chart_62.xml" Type="http://schemas.mathworks.com/simulinkModel/2018/relationships/stateflowMachine"/>
+  <Relationship Id="chart_71" Target="chart_71.xml" Type="http://schemas.mathworks.com/simulinkModel/2018/relationships/stateflowMachine"/>
+  <Relationship Id="chart_80" Target="chart_80.xml" Type="http://schemas.mathworks.com/simulinkModel/2018/relationships/stateflowMachine"/>
+  <Relationship Id="chart_94" Target="chart_94.xml" Type="http://schemas.mathworks.com/simulinkModel/2018/relationships/stateflowMachine"/>
 </Relationships>
 
-__MWOPC_PART_BEGIN__ /simulink/stateflow/chart_109.xml
+__MWOPC_PART_BEGIN__ /simulink/stateflow/chart_105.xml
 <?xml version="1.0" encoding="utf-8"?>
-<chart id="109">
+<chart id="105">
   <P Name="name">Friction FF</P>
   <P Name="windowPosition">[422 539.941 189 413]</P>
   <P Name="viewLimits">[0 156.75 0 153.75]</P>
   <P Name="screen">[1 1 3600 1200 1.180555555555556]</P>
-  <P Name="viewObj">109</P>
+  <P Name="viewObj">105</P>
   <P Name="ssIdHighWaterMark">9</P>
   <P Name="decomposition">CLUSTER_CHART</P>
   <P Name="type">EML_CHART</P>
@@ -1682,27 +1675,27 @@ __MWOPC_PART_BEGIN__ /simulink/stateflow/chart_109.xml
       <P Name="position">[18 64.5 118 66]</P>
       <P Name="fontSize">12</P>
       <P Name="superState">SUBCHART</P>
-      <P Name="subviewer">109</P>
+      <P Name="subviewer">105</P>
       <P Name="type">FUNC_STATE</P>
       <P Name="decomposition">CLUSTER_STATE</P>
       <eml>
         <P Name="isEML">1</P>
         <P Name="script">function u_ff = friction_ff(t, REF_qd, ff, sgn, Ts)
 %#codegen
-% Friction compensator from the REFERENCE joint speed, same law as the other controllers:
-%   u_ff = on * ( Vc*tanh(w/eps) - bv*w ),  w = reference motor speed
+% Friction compensator, same law as the other controllers (parameters.m, section 7):
+%   u_ff_i = fc_on * ( Vc_ff_i*tanh(w/w_eps) - bv_i*w ),   w = reference MOTOR speed
+% Coulomb friction minus the viscous part already in the k_load design model
+% (bv = 1/k_load - 1/k_fric). Read T_ff ahead (ff.lead = round(T_ff/Ts)).
 % t: time [s];  REF_qd [2 x n] reference joint speed [rad/s] (prepare_mpc)
-% ff: struct with fields on, Vc[1x2], bv[1x2], eps, lead (samples)
+% ff: struct with fields on, Vc[1x2], bv[1x2], eps, lead (samples), set in prepare_mpc
 k   = round(t/Ts);
-i   = min(k + 1 + ff.lead, size(REF_qd, 2));   % reference speed slightly ahead (actuator delay)
+i   = min(k + 1 + ff.lead, size(REF_qd, 2));   % reference speed T_ff ahead (loop delay)
 u_ff = zeros(2, 1);
 for m = 1:2
     w = sgn(m)*REF_qd(m, i);                  % motor speed (V &gt; 0 -&gt; w &gt; 0)
-    F = ff.Vc(m)*tanh(w/ff.eps) - ff.bv(m)*w;
-    u_ff(m) = ff.on * F;                      % voltage with the sign of the motor speed
+    u_ff(m) = ff.on * (ff.Vc(m)*tanh(w/ff.eps) - ff.bv(m)*w);
 end
-end
-</P>
+end</P>
       </eml>
     </state>
     <data SSID="4" name="t">
@@ -1836,7 +1829,7 @@ end
       </dst>
       <P Name="midPoint">[23.5747 24.9468]</P>
       <P Name="dataLimits">[21.175 25.975 14.625 42.575]</P>
-      <P Name="subviewer">109</P>
+      <P Name="subviewer">105</P>
       <P Name="drawStyle">SMART</P>
       <slide>
         <P Name="sticky">BOTH_STICK</P>
@@ -1845,7 +1838,7 @@ end
     </transition>
     <junction SSID="3">
       <P Name="position">[23.5747 49.5747 7]</P>
-      <P Name="subviewer">109</P>
+      <P Name="subviewer">105</P>
       <P Name="type">CONNECTIVE_JUNCTION</P>
     </junction>
   </Children>
@@ -2534,11 +2527,11 @@ __MWOPC_PART_BEGIN__ /simulink/stateflow/chart_53.xml
       <P Name="decomposition">CLUSTER_STATE</P>
       <eml>
         <P Name="isEML">1</P>
-        <P Name="script">function V_fric = coulomb_friction(omega, Vc_3165, w_eps, Vs_3165, ws_plant)
+        <P Name="script">function V_fric = coulomb_friction(omega, Vc_3165, w_eps)
 %#codegen
-% Friction as an equivalent voltage at the motor input: static + Coulomb (Stribeck).
-% omega: motor speed [rad/s]; Vc, Vs: Coulomb and static voltage [V]; ws_plant: Stribeck speed
-V_fric = (Vc_3165 + (Vs_3165 - Vc_3165)*exp(-(omega/ws_plant)^2)) * tanh(omega / w_eps);
+% Coulomb friction as an equivalent voltage at the motor input (same block as Model_pid_ff).
+% omega: motor speed [rad/s]; Vc_3165 [V] Coulomb friction; w_eps [rad/s] width of tanh
+V_fric = Vc_3165*tanh(omega/w_eps);
 end
 </P>
       </eml>
@@ -2600,49 +2593,7 @@ end
     </data>
     <data SSID="7" name="w_eps">
       <P Name="scope">PARAMETER_DATA</P>
-      <P Name="paramIndexForInitFromWorkspace">2</P>
-      <props>
-        <array>
-          <P Name="size">-1</P>
-        </array>
-        <type>
-          <P Name="method">SF_INHERITED_TYPE</P>
-          <P Name="primitive">SF_DOUBLE_TYPE</P>
-          <P Name="isSigned">1</P>
-          <P Name="wordLength">16</P>
-        </type>
-        <P Name="complexity">SF_COMPLEX_INHERITED</P>
-        <P Name="frame">SF_FRAME_INHERITED</P>
-        <unit>
-          <P Name="name">inherit</P>
-        </unit>
-      </props>
-      <P Name="dataType">Inherit: Same as Simulink</P>
-    </data>
-    <data SSID="8" name="Vs_3165">
-      <P Name="scope">PARAMETER_DATA</P>
       <P Name="paramIndexForInitFromWorkspace">1</P>
-      <props>
-        <array>
-          <P Name="size">-1</P>
-        </array>
-        <type>
-          <P Name="method">SF_INHERITED_TYPE</P>
-          <P Name="primitive">SF_DOUBLE_TYPE</P>
-          <P Name="isSigned">1</P>
-          <P Name="wordLength">16</P>
-        </type>
-        <P Name="complexity">SF_COMPLEX_INHERITED</P>
-        <P Name="frame">SF_FRAME_INHERITED</P>
-        <unit>
-          <P Name="name">inherit</P>
-        </unit>
-      </props>
-      <P Name="dataType">Inherit: Same as Simulink</P>
-    </data>
-    <data SSID="9" name="ws_plant">
-      <P Name="scope">PARAMETER_DATA</P>
-      <P Name="paramIndexForInitFromWorkspace">3</P>
       <props>
         <array>
           <P Name="size">-1</P>
@@ -2689,14 +2640,14 @@ end
   </Children>
 </chart>
 
-__MWOPC_PART_BEGIN__ /simulink/stateflow/chart_64.xml
+__MWOPC_PART_BEGIN__ /simulink/stateflow/chart_62.xml
 <?xml version="1.0" encoding="utf-8"?>
-<chart id="64">
+<chart id="62">
   <P Name="name">direct kinematics</P>
   <P Name="windowPosition">[422 539.941 189 413]</P>
   <P Name="viewLimits">[0 156.75 0 153.75]</P>
   <P Name="screen">[1 1 3600 1200 1.180555555555556]</P>
-  <P Name="viewObj">64</P>
+  <P Name="viewObj">62</P>
   <P Name="ssIdHighWaterMark">7</P>
   <P Name="decomposition">CLUSTER_CHART</P>
   <P Name="type">EML_CHART</P>
@@ -2711,7 +2662,7 @@ __MWOPC_PART_BEGIN__ /simulink/stateflow/chart_64.xml
       <P Name="position">[18 64.5 118 66]</P>
       <P Name="fontSize">12</P>
       <P Name="superState">SUBCHART</P>
-      <P Name="subviewer">64</P>
+      <P Name="subviewer">62</P>
       <P Name="type">FUNC_STATE</P>
       <P Name="decomposition">CLUSTER_STATE</P>
       <eml>
@@ -2817,7 +2768,7 @@ yc = l/2*(cos(theta) + sin(phi))     + h*a/s;
       </dst>
       <P Name="midPoint">[23.5747 24.9468]</P>
       <P Name="dataLimits">[21.175 25.975 14.625 42.575]</P>
-      <P Name="subviewer">64</P>
+      <P Name="subviewer">62</P>
       <P Name="drawStyle">SMART</P>
       <slide>
         <P Name="sticky">BOTH_STICK</P>
@@ -2826,20 +2777,20 @@ yc = l/2*(cos(theta) + sin(phi))     + h*a/s;
     </transition>
     <junction SSID="3">
       <P Name="position">[23.5747 49.5747 7]</P>
-      <P Name="subviewer">64</P>
+      <P Name="subviewer">62</P>
       <P Name="type">CONNECTIVE_JUNCTION</P>
     </junction>
   </Children>
 </chart>
 
-__MWOPC_PART_BEGIN__ /simulink/stateflow/chart_73.xml
+__MWOPC_PART_BEGIN__ /simulink/stateflow/chart_71.xml
 <?xml version="1.0" encoding="utf-8"?>
-<chart id="73">
+<chart id="71">
   <P Name="name">motor model 3166/Coulomb friction</P>
   <P Name="windowPosition">[422 539.941 189 413]</P>
   <P Name="viewLimits">[0 156.75 0 153.75]</P>
   <P Name="screen">[1 1 3600 1200 1.180555555555556]</P>
-  <P Name="viewObj">73</P>
+  <P Name="viewObj">71</P>
   <P Name="ssIdHighWaterMark">9</P>
   <P Name="decomposition">CLUSTER_CHART</P>
   <P Name="type">EML_CHART</P>
@@ -2854,16 +2805,16 @@ __MWOPC_PART_BEGIN__ /simulink/stateflow/chart_73.xml
       <P Name="position">[18 64.5 118 66]</P>
       <P Name="fontSize">12</P>
       <P Name="superState">SUBCHART</P>
-      <P Name="subviewer">73</P>
+      <P Name="subviewer">71</P>
       <P Name="type">FUNC_STATE</P>
       <P Name="decomposition">CLUSTER_STATE</P>
       <eml>
         <P Name="isEML">1</P>
-        <P Name="script">function V_fric = coulomb_friction(omega, Vc_3166, w_eps, Vs_3166, ws_plant)
+        <P Name="script">function V_fric = coulomb_friction(omega, Vc_3166, w_eps)
 %#codegen
-% Friction as an equivalent voltage at the motor input: static + Coulomb (Stribeck).
-% omega: motor speed [rad/s]; Vc, Vs: Coulomb and static voltage [V]; ws_plant: Stribeck speed
-V_fric = (Vc_3166 + (Vs_3166 - Vc_3166)*exp(-(omega/ws_plant)^2)) * tanh(omega / w_eps);
+% Coulomb friction as an equivalent voltage at the motor input (same block as Model_pid_ff).
+% omega: motor speed [rad/s]; Vc_3166 [V] Coulomb friction; w_eps [rad/s] width of tanh
+V_fric = Vc_3166*tanh(omega/w_eps);
 end
 </P>
       </eml>
@@ -2925,49 +2876,7 @@ end
     </data>
     <data SSID="7" name="w_eps">
       <P Name="scope">PARAMETER_DATA</P>
-      <P Name="paramIndexForInitFromWorkspace">2</P>
-      <props>
-        <array>
-          <P Name="size">-1</P>
-        </array>
-        <type>
-          <P Name="method">SF_INHERITED_TYPE</P>
-          <P Name="primitive">SF_DOUBLE_TYPE</P>
-          <P Name="isSigned">1</P>
-          <P Name="wordLength">16</P>
-        </type>
-        <P Name="complexity">SF_COMPLEX_INHERITED</P>
-        <P Name="frame">SF_FRAME_INHERITED</P>
-        <unit>
-          <P Name="name">inherit</P>
-        </unit>
-      </props>
-      <P Name="dataType">Inherit: Same as Simulink</P>
-    </data>
-    <data SSID="8" name="Vs_3166">
-      <P Name="scope">PARAMETER_DATA</P>
       <P Name="paramIndexForInitFromWorkspace">1</P>
-      <props>
-        <array>
-          <P Name="size">-1</P>
-        </array>
-        <type>
-          <P Name="method">SF_INHERITED_TYPE</P>
-          <P Name="primitive">SF_DOUBLE_TYPE</P>
-          <P Name="isSigned">1</P>
-          <P Name="wordLength">16</P>
-        </type>
-        <P Name="complexity">SF_COMPLEX_INHERITED</P>
-        <P Name="frame">SF_FRAME_INHERITED</P>
-        <unit>
-          <P Name="name">inherit</P>
-        </unit>
-      </props>
-      <P Name="dataType">Inherit: Same as Simulink</P>
-    </data>
-    <data SSID="9" name="ws_plant">
-      <P Name="scope">PARAMETER_DATA</P>
-      <P Name="paramIndexForInitFromWorkspace">3</P>
       <props>
         <array>
           <P Name="size">-1</P>
@@ -2999,7 +2908,7 @@ end
       </dst>
       <P Name="midPoint">[23.5747 24.9468]</P>
       <P Name="dataLimits">[21.175 25.975 14.625 42.575]</P>
-      <P Name="subviewer">73</P>
+      <P Name="subviewer">71</P>
       <P Name="drawStyle">SMART</P>
       <slide>
         <P Name="sticky">BOTH_STICK</P>
@@ -3008,20 +2917,20 @@ end
     </transition>
     <junction SSID="3">
       <P Name="position">[23.5747 49.5747 7]</P>
-      <P Name="subviewer">73</P>
+      <P Name="subviewer">71</P>
       <P Name="type">CONNECTIVE_JUNCTION</P>
     </junction>
   </Children>
 </chart>
 
-__MWOPC_PART_BEGIN__ /simulink/stateflow/chart_84.xml
+__MWOPC_PART_BEGIN__ /simulink/stateflow/chart_80.xml
 <?xml version="1.0" encoding="utf-8"?>
-<chart id="84">
+<chart id="80">
   <P Name="name">MATLAB Function2</P>
   <P Name="windowPosition">[422 539.941 189 413]</P>
   <P Name="viewLimits">[0 156.75 0 153.75]</P>
   <P Name="screen">[1 1 3600 1200 1.180555555555556]</P>
-  <P Name="viewObj">84</P>
+  <P Name="viewObj">80</P>
   <P Name="ssIdHighWaterMark">12</P>
   <P Name="decomposition">CLUSTER_CHART</P>
   <P Name="type">EML_CHART</P>
@@ -3036,12 +2945,12 @@ __MWOPC_PART_BEGIN__ /simulink/stateflow/chart_84.xml
       <P Name="position">[18 64.5 118 66]</P>
       <P Name="fontSize">12</P>
       <P Name="superState">SUBCHART</P>
-      <P Name="subviewer">84</P>
+      <P Name="subviewer">80</P>
       <P Name="type">FUNC_STATE</P>
       <P Name="decomposition">CLUSTER_STATE</P>
       <eml>
         <P Name="isEML">1</P>
-        <P Name="script">function [xhat, dhat] = kalman_step(y, u_prev, Aa, Ba, Ca, x0, L)
+        <P Name="script">function [dhat, xhat] = kalman_step(y, u_prev, Aa, Ba, Ca, x0, L)
 %#codegen
 % MATLAB Function block: steady-state Kalman filter with input-disturbance states.
 %   y      [2x1] measured joint angles [rad]  (encoder deg * pi/180)
@@ -3063,10 +2972,29 @@ nxa  = numel(xa);                  % [x_motor (4); delayed inputs (2*Nd); d (2)]
 xhat = xa(1:nxa-2);                % model state, size set by prepare_mpc (4 + 2*Nd)
 dhat = xa(nxa-1:nxa);              % input disturbance [V]
 end
- 
-</P>
+ </P>
       </eml>
     </state>
+    <data SSID="12" name="dhat">
+      <P Name="scope">OUTPUT_DATA</P>
+      <props>
+        <array>
+          <P Name="size">-1</P>
+        </array>
+        <type>
+          <P Name="method">SF_INHERITED_TYPE</P>
+          <P Name="primitive">SF_DOUBLE_TYPE</P>
+          <P Name="isSigned">1</P>
+          <P Name="wordLength">16</P>
+        </type>
+        <P Name="complexity">SF_COMPLEX_INHERITED</P>
+        <P Name="frame">SF_FRAME_NO</P>
+        <unit>
+          <P Name="name">inherit</P>
+        </unit>
+      </props>
+      <P Name="dataType">Inherit: Same as Simulink</P>
+    </data>
     <data SSID="4" name="y">
       <P Name="scope">INPUT_DATA</P>
       <props>
@@ -3116,26 +3044,6 @@ end
         </type>
         <P Name="complexity">SF_COMPLEX_INHERITED</P>
         <P Name="frame">SF_FRAME_INHERITED</P>
-        <unit>
-          <P Name="name">inherit</P>
-        </unit>
-      </props>
-      <P Name="dataType">Inherit: Same as Simulink</P>
-    </data>
-    <data SSID="12" name="dhat">
-      <P Name="scope">OUTPUT_DATA</P>
-      <props>
-        <array>
-          <P Name="size">-1</P>
-        </array>
-        <type>
-          <P Name="method">SF_INHERITED_TYPE</P>
-          <P Name="primitive">SF_DOUBLE_TYPE</P>
-          <P Name="isSigned">1</P>
-          <P Name="wordLength">16</P>
-        </type>
-        <P Name="complexity">SF_COMPLEX_INHERITED</P>
-        <P Name="frame">SF_FRAME_NO</P>
         <unit>
           <P Name="name">inherit</P>
         </unit>
@@ -3259,7 +3167,7 @@ end
       </dst>
       <P Name="midPoint">[23.5747 24.9468]</P>
       <P Name="dataLimits">[21.175 25.975 14.625 42.575]</P>
-      <P Name="subviewer">84</P>
+      <P Name="subviewer">80</P>
       <P Name="drawStyle">SMART</P>
       <slide>
         <P Name="sticky">BOTH_STICK</P>
@@ -3268,20 +3176,20 @@ end
     </transition>
     <junction SSID="3">
       <P Name="position">[23.5747 49.5747 7]</P>
-      <P Name="subviewer">84</P>
+      <P Name="subviewer">80</P>
       <P Name="type">CONNECTIVE_JUNCTION</P>
     </junction>
   </Children>
 </chart>
 
-__MWOPC_PART_BEGIN__ /simulink/stateflow/chart_98.xml
+__MWOPC_PART_BEGIN__ /simulink/stateflow/chart_94.xml
 <?xml version="1.0" encoding="utf-8"?>
-<chart id="98">
+<chart id="94">
   <P Name="name">MATLAB Function3</P>
   <P Name="windowPosition">[422 539.941 189 413]</P>
   <P Name="viewLimits">[0 156.75 0 153.75]</P>
   <P Name="screen">[1 1 3600 1200 1.180555555555556]</P>
-  <P Name="viewObj">98</P>
+  <P Name="viewObj">94</P>
   <P Name="ssIdHighWaterMark">10</P>
   <P Name="decomposition">CLUSTER_CHART</P>
   <P Name="type">EML_CHART</P>
@@ -3296,7 +3204,7 @@ __MWOPC_PART_BEGIN__ /simulink/stateflow/chart_98.xml
       <P Name="position">[18 64.5 118 66]</P>
       <P Name="fontSize">12</P>
       <P Name="superState">SUBCHART</P>
-      <P Name="subviewer">98</P>
+      <P Name="subviewer">94</P>
       <P Name="type">FUNC_STATE</P>
       <P Name="decomposition">CLUSTER_STATE</P>
       <eml>
@@ -3438,7 +3346,7 @@ end</P>
       </dst>
       <P Name="midPoint">[23.5747 24.9468]</P>
       <P Name="dataLimits">[21.175 25.975 14.625 42.575]</P>
-      <P Name="subviewer">98</P>
+      <P Name="subviewer">94</P>
       <P Name="drawStyle">SMART</P>
       <slide>
         <P Name="sticky">BOTH_STICK</P>
@@ -3447,7 +3355,7 @@ end</P>
     </transition>
     <junction SSID="3">
       <P Name="position">[23.5747 49.5747 7]</P>
-      <P Name="subviewer">98</P>
+      <P Name="subviewer">94</P>
       <P Name="type">CONNECTIVE_JUNCTION</P>
     </junction>
   </Children>
@@ -3459,17 +3367,17 @@ __MWOPC_PART_BEGIN__ /simulink/stateflow/machine.xml
   <machine id="20">
     <P Name="sfVersion">82450000</P>
     <Children>
-      <target id="120" name="sfun">
+      <target id="116" name="sfun">
         <P Name="description">Default Simulink S-Function Target.</P>
       </target>
       <chart Ref="chart_21"/>
       <chart Ref="chart_41"/>
       <chart Ref="chart_53"/>
-      <chart Ref="chart_64"/>
-      <chart Ref="chart_73"/>
-      <chart Ref="chart_84"/>
-      <chart Ref="chart_98"/>
-      <chart Ref="chart_109"/>
+      <chart Ref="chart_62"/>
+      <chart Ref="chart_71"/>
+      <chart Ref="chart_80"/>
+      <chart Ref="chart_94"/>
+      <chart Ref="chart_105"/>
     </Children>
   </machine>
   <instance id="40">
@@ -3482,35 +3390,35 @@ __MWOPC_PART_BEGIN__ /simulink/stateflow/machine.xml
     <P Name="name">MATLAB Function</P>
     <P Name="chart">41</P>
   </instance>
-  <instance id="63">
+  <instance id="61">
     <P Name="machine">20</P>
     <P Name="name">motor model 3165/Coulomb friction</P>
     <P Name="chart">53</P>
   </instance>
-  <instance id="72">
+  <instance id="70">
     <P Name="machine">20</P>
     <P Name="name">direct kinematics</P>
-    <P Name="chart">64</P>
+    <P Name="chart">62</P>
   </instance>
-  <instance id="83">
+  <instance id="79">
     <P Name="machine">20</P>
     <P Name="name">motor model 3166/Coulomb friction</P>
-    <P Name="chart">73</P>
+    <P Name="chart">71</P>
   </instance>
-  <instance id="97">
+  <instance id="93">
     <P Name="machine">20</P>
     <P Name="name">MATLAB Function2</P>
-    <P Name="chart">84</P>
+    <P Name="chart">80</P>
   </instance>
-  <instance id="108">
+  <instance id="104">
     <P Name="machine">20</P>
     <P Name="name">MATLAB Function3</P>
-    <P Name="chart">98</P>
+    <P Name="chart">94</P>
   </instance>
-  <instance id="119">
+  <instance id="115">
     <P Name="machine">20</P>
     <P Name="name">Friction FF</P>
-    <P Name="chart">109</P>
+    <P Name="chart">105</P>
   </instance>
 </Stateflow>
 
@@ -3544,9 +3452,9 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_108.xml
 <?xml version="1.0" encoding="utf-8"?>
 <System>
   <P Name="Location">[-1, -6, 1441, 854]</P>
-  <P Name="ZoomFactor">97</P>
+  <P Name="ZoomFactor">150</P>
   <Block BlockType="Inport" Name="Input" SID="109">
-    <P Name="Position">[-150, 48, -120, 62]</P>
+    <P Name="Position">[-190, 48, -160, 62]</P>
     <P Name="ZOrder">341</P>
   </Block>
   <Block BlockType="SubSystem" Name="Coulomb friction" SID="110">
@@ -3612,8 +3520,8 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_108.xml
     <P Name="BlockRotation">270</P>
     <P Name="BlockMirror">on</P>
     <P Name="NameLocation">left</P>
-    <P Name="Time">5</P>
-    <P Name="After">0.5</P>
+    <P Name="Time">d_time</P>
+    <P Name="After">d_amp_3165</P>
     <P Name="SampleTime">0</P>
   </Block>
   <Block BlockType="Sum" Name="Sum" SID="116">
@@ -3625,7 +3533,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_108.xml
   </Block>
   <Block BlockType="Sum" Name="Sum2" SID="117">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[-85, 45, -65, 65]</P>
+    <P Name="Position">[-45, 45, -25, 65]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Inputs">|+-</P>
   </Block>
@@ -3651,7 +3559,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_108.xml
     </PortProperties>
   </Block>
   <Block BlockType="ZeroOrderHold" Name="ZOH (DAC)" SID="186">
-    <P Name="Position">[-90, 43, -50, 67]</P>
+    <P Name="Position">[-125, 43, -85, 67]</P>
     <P Name="ZOrder">100000</P>
     <P Name="SampleTime">Ts_ctrl</P>
   </Block>
@@ -3728,7 +3636,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_108.xml
   <Line>
     <P Name="ZOrder">15</P>
     <P Name="Src">110#out:1</P>
-    <P Name="Points">[-195, 0]</P>
+    <P Name="Points">[-155, 0]</P>
     <P Name="Dst">117#in:2</P>
   </Line>
   <Line>
@@ -3781,7 +3689,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_110.xml
     <P Name="Position">[180, 100, 230, 160]</P>
     <P Name="ZOrder">16</P>
     <P Name="FunctionName">sf_sfun</P>
-    <P Name="Parameters">Vc_3165,Vs_3165,w_eps,ws_plant</P>
+    <P Name="Parameters">Vc_3165,w_eps</P>
     <P Name="PortCounts">[1 2]</P>
     <P Name="SFunctionDeploymentMode">off</P>
     <P Name="EnableBusSupport">on</P>
@@ -3828,9 +3736,9 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_122.xml
 <?xml version="1.0" encoding="utf-8"?>
 <System>
   <P Name="Location">[-1, -6, 1441, 854]</P>
-  <P Name="ZoomFactor">60</P>
+  <P Name="ZoomFactor">150</P>
   <Block BlockType="Inport" Name="Input" SID="123">
-    <P Name="Position">[-245, -57, -215, -43]</P>
+    <P Name="Position">[-225, -57, -195, -43]</P>
     <P Name="ZOrder">341</P>
   </Block>
   <Block BlockType="SubSystem" Name="Coulomb friction" SID="124">
@@ -3891,8 +3799,8 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_122.xml
     <P Name="BlockRotation">270</P>
     <P Name="BlockMirror">on</P>
     <P Name="NameLocation">left</P>
-    <P Name="Time">5</P>
-    <P Name="After">0.5</P>
+    <P Name="Time">d_time</P>
+    <P Name="After">d_amp_3166</P>
     <P Name="SampleTime">0</P>
   </Block>
   <Block BlockType="Sum" Name="Sum" SID="130">
@@ -3904,7 +3812,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_122.xml
   </Block>
   <Block BlockType="Sum" Name="Sum2" SID="131">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[-130, -60, -110, -40]</P>
+    <P Name="Position">[-110, -60, -90, -40]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Inputs">|+-</P>
   </Block>
@@ -3925,7 +3833,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_122.xml
     <P Name="Denominator">[tau_3166_plant 1]</P>
   </Block>
   <Block BlockType="ZeroOrderHold" Name="ZOH (DAC)" SID="188">
-    <P Name="Position">[-185, -62, -145, -38]</P>
+    <P Name="Position">[-165, -62, -125, -38]</P>
     <P Name="ZOrder">100000</P>
     <P Name="SampleTime">Ts_ctrl</P>
   </Block>
@@ -3982,7 +3890,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_122.xml
   <Line>
     <P Name="ZOrder">11</P>
     <P Name="Src">124#out:1</P>
-    <P Name="Points">[-205, 0]</P>
+    <P Name="Points">[-185, 0]</P>
     <P Name="Dst">131#in:2</P>
   </Line>
   <Line>
@@ -4046,7 +3954,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_124.xml
     <P Name="Position">[180, 100, 230, 160]</P>
     <P Name="ZOrder">16</P>
     <P Name="FunctionName">sf_sfun</P>
-    <P Name="Parameters">Vc_3166,Vs_3166,w_eps,ws_plant</P>
+    <P Name="Parameters">Vc_3166,w_eps</P>
     <P Name="PortCounts">[1 2]</P>
     <P Name="SFunctionDeploymentMode">off</P>
     <P Name="EnableBusSupport">on</P>
@@ -4357,10 +4265,10 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_148.xml
     <P Name="SFcnIsStateOwnerBlock">off</P>
     <PortProperties>
       <Port Type="out" Index="2">
-        <P Name="Name">xhat</P>
+        <P Name="Name">dhat</P>
       </Port>
       <Port Type="out" Index="3">
-        <P Name="Name">dhat</P>
+        <P Name="Name">xhat</P>
       </Port>
     </PortProperties>
   </Block>
@@ -4368,46 +4276,48 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_148.xml
     <P Name="Position">[460, 241, 480, 259]</P>
     <P Name="ZOrder">18</P>
   </Block>
-  <Block BlockType="Outport" Name="xhat" SID="148::5">
-    <P Name="Position">[460, 101, 480, 119]</P>
-    <P Name="ZOrder">-5</P>
-  </Block>
   <Block BlockType="Outport" Name="dhat" SID="148::34">
-    <P Name="Position">[460, 136, 480, 154]</P>
+    <P Name="Position">[460, 101, 480, 119]</P>
     <P Name="ZOrder">25</P>
+  </Block>
+  <Block BlockType="Outport" Name="xhat" SID="148::5">
+    <P Name="Position">[460, 136, 480, 154]</P>
+    <P Name="ZOrder">-5</P>
     <P Name="Port">2</P>
   </Block>
   <Line>
-    <P Name="ZOrder">99</P>
+    <P Name="ZOrder">105</P>
     <P Name="Src">148::1#out:1</P>
     <P Name="Dst">148::25#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">100</P>
+    <P Name="ZOrder">106</P>
     <P Name="Src">148::28#out:1</P>
     <P Name="Dst">148::25#in:2</P>
   </Line>
   <Line>
-    <P Name="Name">xhat</P>
-    <P Name="ZOrder">101</P>
+    <P Name="Name">dhat</P>
+    <P Name="ZOrder">107</P>
     <P Name="Labels">[0, 0]</P>
     <P Name="Src">148::25#out:2</P>
-    <P Name="Dst">148::5#in:1</P>
-  </Line>
-  <Line>
-    <P Name="Name">dhat</P>
-    <P Name="ZOrder">102</P>
-    <P Name="Labels">[0, 0]</P>
-    <P Name="Src">148::25#out:3</P>
+    <P Name="Points">[73, 0; 0, -50]</P>
     <P Name="Dst">148::34#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">103</P>
+    <P Name="Name">xhat</P>
+    <P Name="ZOrder">108</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">148::25#out:3</P>
+    <P Name="Points">[147, 0; 0, -40]</P>
+    <P Name="Dst">148::5#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">109</P>
     <P Name="Src">148::26#out:1</P>
     <P Name="Dst">148::27#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">104</P>
+    <P Name="ZOrder">110</P>
     <P Name="Src">148::25#out:1</P>
     <P Name="Dst">148::26#in:1</P>
   </Line>
@@ -5760,11 +5670,12 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
 <?xml version="1.0" encoding="utf-8"?>
 <System>
   <P Name="Location">[-1, -6, 1441, 854]</P>
+  <P Name="ZoomFactor">60</P>
   <P Name="ReportName">simulink-default.rpt</P>
   <P Name="SIDHighWatermark">188</P>
   <Block BlockType="Sum" Name="Add FF" SID="180">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[1165, 445, 1195, 475]</P>
+    <P Name="Position">[1170, 445, 1200, 475]</P>
     <P Name="ZOrder">100000</P>
   </Block>
   <Block BlockType="Demux" Name="Demux" SID="150">
@@ -5855,14 +5766,14 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <P Name="GotoTag">phi</P>
   </Block>
   <Block BlockType="From" Name="From8" SID="159">
-    <P Name="Position">[1205, 653, 1270, 687]</P>
+    <P Name="Position">[1205, 678, 1270, 712]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockMirror">on</P>
     <P Name="NameLocation">top</P>
     <P Name="GotoTag">measPhi</P>
   </Block>
   <Block BlockType="From" Name="From9" SID="160">
-    <P Name="Position">[1205, 708, 1270, 742]</P>
+    <P Name="Position">[1205, 733, 1270, 767]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockMirror">on</P>
     <P Name="NameLocation">top</P>
@@ -5985,10 +5896,10 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <P Name="ContentPreviewEnabled">on</P>
     <PortProperties>
       <Port Type="out" Index="1">
-        <P Name="PropagatedSignals">xhat</P>
+        <P Name="PropagatedSignals">dhat</P>
       </Port>
       <Port Type="out" Index="2">
-        <P Name="PropagatedSignals">dhat</P>
+        <P Name="PropagatedSignals">xhat</P>
       </Port>
     </PortProperties>
     <System Ref="system_148"/>
@@ -6015,7 +5926,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
   </Block>
   <Block BlockType="Mux" Name="Mux1" SID="156">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[1165, 681, 1170, 719]</P>
+    <P Name="Position">[1165, 706, 1170, 744]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockMirror">on</P>
     <P Name="NameLocation">top</P>
@@ -6029,7 +5940,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <P Name="Inputs">+-</P>
   </Block>
   <Block BlockType="Saturate" Name="Saturation" SID="149">
-    <P Name="Position">[1225, 445, 1255, 475]</P>
+    <P Name="Position">[1230, 445, 1260, 475]</P>
     <P Name="ZOrder">100000</P>
     <P Name="UpperLimit">6</P>
     <P Name="LowerLimit">-6</P>
@@ -6251,7 +6162,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
         <P Name="PlotBorder" Class="char">Show</P>
         <P Name="UpdateMode" Class="char">Wrap</P>
         <P Name="TimeSpan" Class="char">Auto</P>
-        <P Name="TLimits" Class="double">[0.0, 10.0]</P>
+        <P Name="TLimits" Class="double">[0.0, 47.5]</P>
         <P Name="YLimits" Class="double">[-3.0, 3.0]</P>
         <P Name="ScaleAtStop" Class="logical">1</P>
       </Object>
@@ -6308,7 +6219,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
         <P Name="PlotBorder" Class="char">Show</P>
         <P Name="UpdateMode" Class="char">Wrap</P>
         <P Name="TimeSpan" Class="char">Auto</P>
-        <P Name="TLimits" Class="double">[0.0, 10.0]</P>
+        <P Name="TLimits" Class="double">[0.0, 47.5]</P>
         <P Name="YLimits" Class="double">[-3.0, 3.0]</P>
         <P Name="ScaleAtStop" Class="logical">1</P>
       </Object>
@@ -6634,14 +6545,14 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
   </Line>
   <Line>
     <P Name="ZOrder">97</P>
-    <P Name="Src">148#out:1</P>
-    <P Name="Points">[-18, 0; 0, -245]</P>
+    <P Name="Src">148#out:2</P>
+    <P Name="Points">[-39, 0; 0, -305]</P>
     <P Name="Dst">147#in:3</P>
   </Line>
   <Line>
     <P Name="ZOrder">98</P>
-    <P Name="Src">148#out:2</P>
-    <P Name="Points">[-36, 0; 0, -260]</P>
+    <P Name="Src">148#out:1</P>
+    <P Name="Points">[-19, 0; 0, -200]</P>
     <P Name="Dst">147#in:4</P>
   </Line>
   <Line>
@@ -6680,7 +6591,6 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
   <Line>
     <P Name="ZOrder">113</P>
     <P Name="Src">156#out:1</P>
-    <P Name="Points">[-28, 0; 0, 25]</P>
     <P Name="Dst">148#in:1</P>
   </Line>
   <Line>
@@ -6775,10 +6685,10 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
   <Line>
     <P Name="ZOrder">213</P>
     <P Name="Src">147#out:1</P>
-    <P Name="Points">[30, 0]</P>
+    <P Name="Points">[35, 0]</P>
     <Branch>
       <P Name="ZOrder">244</P>
-      <P Name="Points">[5, 0; 0, -135]</P>
+      <P Name="Points">[0, -135]</P>
       <P Name="Dst">176#in:1</P>
     </Branch>
     <Branch>
@@ -6792,15 +6702,14 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <P Name="Points">[81, 0; 0, 1]</P>
     <Branch>
       <P Name="ZOrder">242</P>
-      <P Name="Points">[256, 0; 0, -36; 128, 0; 0, -110]</P>
+      <P Name="Points">[379, 0; 0, -146]</P>
       <Branch>
-        <P Name="ZOrder">221</P>
-        <P Name="Points">[110, 0]</P>
+        <P Name="ZOrder">278</P>
+        <P Name="Points">[115, 0]</P>
         <P Name="Dst">181#in:2</P>
       </Branch>
       <Branch>
         <P Name="ZOrder">245</P>
-        <P Name="Points">[-10, 0]</P>
         <P Name="Dst">180#in:2</P>
       </Branch>
     </Branch>
@@ -6818,7 +6727,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
   <Line>
     <P Name="ZOrder">218</P>
     <P Name="Src">149#out:1</P>
-    <P Name="Points">[15, 0]</P>
+    <P Name="Points">[10, 0]</P>
     <Branch>
       <P Name="ZOrder">233</P>
       <P Name="Points">[0, -35]</P>
@@ -6858,7 +6767,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <P Name="BackgroundColor">[0.901961, 0.901961, 1.000000]</P>
     <P Name="DropShadow">on</P>
     <P Name="AnnotationType">area_annotation</P>
-    <P Name="ZOrder">347</P>
+    <P Name="ZOrder">359</P>
     <P Name="FontSize">12</P>
   </Annotation>
   <Annotation SID="139">
@@ -6872,7 +6781,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <P Name="BackgroundColor">[0.901961, 0.901961, 1.000000]</P>
     <P Name="DropShadow">on</P>
     <P Name="AnnotationType">area_annotation</P>
-    <P Name="ZOrder">348</P>
+    <P Name="ZOrder">360</P>
     <P Name="FontSize">12</P>
   </Annotation>
   <Annotation SID="140">
@@ -6885,7 +6794,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <P Name="BackgroundColor">[0.956863, 0.980392, 0.921569]</P>
     <P Name="DropShadow">on</P>
     <P Name="AnnotationType">area_annotation</P>
-    <P Name="ZOrder">349</P>
+    <P Name="ZOrder">361</P>
     <P Name="FontSize">12</P>
   </Annotation>
   <Annotation SID="141">
@@ -6932,22 +6841,22 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
       <Object PropName="ExplorerBarInfo" ObjectID="4" ClassName="Simulink.ExplorerBarInfo">
         <P Name="Visible" Class="logical">1</P>
       </Object>
-      <Array PropName="EditorsInfo" Type="Simulink.EditorInfo" Dimension="1*14">
+      <Array PropName="EditorsInfo" Type="Simulink.EditorInfo" Dimension="1*15">
         <Object ObjectID="5">
           <P Name="IsActive" Class="logical">1</P>
           <P Name="IsTabbed" Class="logical">1</P>
           <P Name="ViewObjType" Class="char">SimulinkTopLevel</P>
           <P Name="LoadSaveID" Class="char">0</P>
           <P Name="Extents" Class="double">[2764.0, 1277.0]</P>
-          <P Name="ZoomFactor" Class="double">1.0</P>
-          <P Name="Offset" Class="double">[459.0847498427147, 284.77271519211365]</P>
-          <P Name="SceneRectInView" Class="double">[459.0847498427147, 284.77271519211365, 1382.0, 638.5]</P>
+          <P Name="ZoomFactor" Class="double">0.6</P>
+          <P Name="Offset" Class="double">[26.216893919478409, 172.68144531623051]</P>
+          <P Name="SceneRectInView" Class="double">[26.216893919478409, 172.68144531623051, 2303.3333333333335, 1064.1666666666667]</P>
         </Object>
         <Object ObjectID="6">
           <P Name="IsActive" Class="logical">0</P>
           <P Name="IsTabbed" Class="logical">0</P>
           <P Name="ViewObjType" Class="char">StudioAdapterBlock</P>
-          <P Name="LoadSaveID" Class="char">147</P>
+          <P Name="LoadSaveID" Class="char">110</P>
           <P Name="Extents" Class="double">[2764.0, 1277.0]</P>
           <P Name="ZoomFactor" Class="double">1.0</P>
           <P Name="Offset" Class="double">[0.0, 0.0]</P>
@@ -6956,12 +6865,12 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
         <Object ObjectID="7">
           <P Name="IsActive" Class="logical">0</P>
           <P Name="IsTabbed" Class="logical">0</P>
-          <P Name="ViewObjType" Class="char">StudioAdapterBlock</P>
-          <P Name="LoadSaveID" Class="char">179</P>
+          <P Name="ViewObjType" Class="char">SimulinkSubsys</P>
+          <P Name="LoadSaveID" Class="char">108</P>
           <P Name="Extents" Class="double">[2764.0, 1277.0]</P>
-          <P Name="ZoomFactor" Class="double">1.0</P>
-          <P Name="Offset" Class="double">[0.0, 0.0]</P>
-          <P Name="SceneRectInView" Class="double">[0.0, 0.0, 0.0, 0.0]</P>
+          <P Name="ZoomFactor" Class="double">1.5</P>
+          <P Name="Offset" Class="double">[-251.83995978530413, -187.13844296528308]</P>
+          <P Name="SceneRectInView" Class="double">[-251.83995978530413, -187.13844296528308, 921.33333333333337, 425.66666666666669]</P>
         </Object>
         <Object ObjectID="8">
           <P Name="IsActive" Class="logical">0</P>
@@ -6987,7 +6896,7 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
           <P Name="IsActive" Class="logical">0</P>
           <P Name="IsTabbed" Class="logical">0</P>
           <P Name="ViewObjType" Class="char">StudioAdapterBlock</P>
-          <P Name="LoadSaveID" Class="char">164</P>
+          <P Name="LoadSaveID" Class="char">147</P>
           <P Name="Extents" Class="double">[2764.0, 1277.0]</P>
           <P Name="ZoomFactor" Class="double">1.0</P>
           <P Name="Offset" Class="double">[0.0, 0.0]</P>
@@ -6997,27 +6906,27 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
           <P Name="IsActive" Class="logical">0</P>
           <P Name="IsTabbed" Class="logical">0</P>
           <P Name="ViewObjType" Class="char">SimulinkSubsys</P>
-          <P Name="LoadSaveID" Class="char">108</P>
+          <P Name="LoadSaveID" Class="char">122</P>
           <P Name="Extents" Class="double">[2764.0, 1277.0]</P>
-          <P Name="ZoomFactor" Class="double">0.97480916030534348</P>
-          <P Name="Offset" Class="double">[-408.95825787979652, -324.29166666666669]</P>
-          <P Name="SceneRectInView" Class="double">[-408.95825787979652, -324.29166666666669, 1417.7133907595928, 655.0]</P>
+          <P Name="ZoomFactor" Class="double">1.5</P>
+          <P Name="Offset" Class="double">[-370.54322916666666, -197.95000000000005]</P>
+          <P Name="SceneRectInView" Class="double">[-370.54322916666666, -197.95000000000005, 921.33333333333337, 425.66666666666669]</P>
         </Object>
         <Object ObjectID="12">
           <P Name="IsActive" Class="logical">0</P>
           <P Name="IsTabbed" Class="logical">0</P>
-          <P Name="ViewObjType" Class="char">SimulinkSubsys</P>
-          <P Name="LoadSaveID" Class="char">122</P>
+          <P Name="ViewObjType" Class="char">StudioAdapterBlock</P>
+          <P Name="LoadSaveID" Class="char">179</P>
           <P Name="Extents" Class="double">[2764.0, 1277.0]</P>
-          <P Name="ZoomFactor" Class="double">0.6</P>
-          <P Name="Offset" Class="double">[-792.33489583333335, -492.95000000000005]</P>
-          <P Name="SceneRectInView" Class="double">[-792.33489583333335, -492.95000000000005, 2303.3333333333335, 1064.1666666666667]</P>
+          <P Name="ZoomFactor" Class="double">1.0</P>
+          <P Name="Offset" Class="double">[0.0, 0.0]</P>
+          <P Name="SceneRectInView" Class="double">[0.0, 0.0, 0.0, 0.0]</P>
         </Object>
         <Object ObjectID="13">
           <P Name="IsActive" Class="logical">0</P>
           <P Name="IsTabbed" Class="logical">0</P>
           <P Name="ViewObjType" Class="char">StudioAdapterBlock</P>
-          <P Name="LoadSaveID" Class="char">79</P>
+          <P Name="LoadSaveID" Class="char">164</P>
           <P Name="Extents" Class="double">[2764.0, 1277.0]</P>
           <P Name="ZoomFactor" Class="double">1.0</P>
           <P Name="Offset" Class="double">[0.0, 0.0]</P>
@@ -7027,7 +6936,7 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
           <P Name="IsActive" Class="logical">0</P>
           <P Name="IsTabbed" Class="logical">0</P>
           <P Name="ViewObjType" Class="char">StudioAdapterBlock</P>
-          <P Name="LoadSaveID" Class="char">80</P>
+          <P Name="LoadSaveID" Class="char">79</P>
           <P Name="Extents" Class="double">[2764.0, 1277.0]</P>
           <P Name="ZoomFactor" Class="double">1.0</P>
           <P Name="Offset" Class="double">[0.0, 0.0]</P>
@@ -7037,13 +6946,23 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
           <P Name="IsActive" Class="logical">0</P>
           <P Name="IsTabbed" Class="logical">0</P>
           <P Name="ViewObjType" Class="char">StudioAdapterBlock</P>
+          <P Name="LoadSaveID" Class="char">80</P>
+          <P Name="Extents" Class="double">[2764.0, 1277.0]</P>
+          <P Name="ZoomFactor" Class="double">1.0</P>
+          <P Name="Offset" Class="double">[0.0, 0.0]</P>
+          <P Name="SceneRectInView" Class="double">[0.0, 0.0, 0.0, 0.0]</P>
+        </Object>
+        <Object ObjectID="16">
+          <P Name="IsActive" Class="logical">0</P>
+          <P Name="IsTabbed" Class="logical">0</P>
+          <P Name="ViewObjType" Class="char">StudioAdapterBlock</P>
           <P Name="LoadSaveID" Class="char">83</P>
           <P Name="Extents" Class="double">[2716.0, 1277.0]</P>
           <P Name="ZoomFactor" Class="double">1.0</P>
           <P Name="Offset" Class="double">[0.0, 0.0]</P>
           <P Name="SceneRectInView" Class="double">[0.0, 0.0, 0.0, 0.0]</P>
         </Object>
-        <Object ObjectID="16">
+        <Object ObjectID="17">
           <P Name="IsActive" Class="logical">0</P>
           <P Name="IsTabbed" Class="logical">0</P>
           <P Name="ViewObjType" Class="char">SimulinkSubsys</P>
@@ -7053,7 +6972,7 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
           <P Name="Offset" Class="double">[-341.25, -412.0]</P>
           <P Name="SceneRectInView" Class="double">[-341.25, -412.0, 1768.0, 1048.0]</P>
         </Object>
-        <Object ObjectID="17">
+        <Object ObjectID="18">
           <P Name="IsActive" Class="logical">0</P>
           <P Name="IsTabbed" Class="logical">0</P>
           <P Name="ViewObjType" Class="char">SimulinkSubsys</P>
@@ -7063,7 +6982,7 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
           <P Name="Offset" Class="double">[-122.8984375, -209.75]</P>
           <P Name="SceneRectInView" Class="double">[-122.8984375, -209.75, 884.0, 524.0]</P>
         </Object>
-        <Object ObjectID="18">
+        <Object ObjectID="19">
           <P Name="IsActive" Class="logical">0</P>
           <P Name="IsTabbed" Class="logical">0</P>
           <P Name="ViewObjType" Class="char">SimulinkSubsys</P>
@@ -7075,7 +6994,7 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
         </Object>
       </Array>
       <Array PropName="DockComponentsInfo" Type="Simulink.DockComponentInfo" Dimension="1*3">
-        <Object ObjectID="19">
+        <Object ObjectID="20">
           <P Name="Type" Class="char">GLUE2:PropertyInspector</P>
           <P Name="ID" Class="char">Property Inspector</P>
           <P Name="Visible" Class="logical">0</P>
@@ -7087,7 +7006,7 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
           <P Name="Height" Class="int32">240</P>
           <P Name="Minimized" Class="char">Off</P>
         </Object>
-        <Object ObjectID="20">
+        <Object ObjectID="21">
           <P Name="Type" Class="char">Simulink:Editor:ReferencedFiles</P>
           <P Name="ID" Class="char">Referenced Files</P>
           <P Name="Visible" Class="logical">0</P>
@@ -7100,7 +7019,7 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
           <P Name="Height" Class="int32">240</P>
           <P Name="Minimized" Class="char">Unset</P>
         </Object>
-        <Object ObjectID="21">
+        <Object ObjectID="22">
           <P Name="Type" Class="char">GLUE2:DDG Component</P>
           <P Name="ID" Class="char">SymbolManager</P>
           <P Name="Visible" Class="logical">0</P>
@@ -7117,7 +7036,7 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
       <Array PropName="PersistedApps" Type="Cell" Dimension="0*1"/>
       <P Name="WindowUuid" Class="char">a955cc79-1888-40b0-bff3-5d6ce7a58535</P>
     </Object>
-    <P Name="BDUuid" Class="char">d0ee3a59-95ac-43fa-bf3b-e66667a0e5d6</P>
+    <P Name="BDUuid" Class="char">420123ef-eaff-4efa-9ea1-75a5943e0b8e</P>
   </Object>
 </WindowsInfo>
 

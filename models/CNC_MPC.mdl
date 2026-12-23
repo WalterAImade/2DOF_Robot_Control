@@ -51,8 +51,8 @@ __MWOPC_PART_BEGIN__ /metadata/coreProperties.xml
   <dcterms:created xsi:type="dcterms:W3CDTF">2026-11-18T17:55:12Z</dcterms:created>
   <dc:creator>Giuliano Livi</dc:creator>
   <cp:lastModifiedBy>Enrico</cp:lastModifiedBy>
-  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-22T18:37:26Z</dcterms:modified>
-  <cp:revision>1.12</cp:revision>
+  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-23T09:06:47Z</dcterms:modified>
+  <cp:revision>1.13</cp:revision>
   <cp:version>R2024b</cp:version>
 </cp:coreProperties>
 
@@ -622,18 +622,18 @@ __MWOPC_PART_BEGIN__ /simulink/blockdiagram.xml
 <?xml version="1.0" encoding="utf-8"?>
 <ModelInformation Version="1.0">
   <Model>
-    <P Name="ModelUUID">628e690f-c4ba-4640-968c-bfce31494095</P>
+    <P Name="ModelUUID">d1d966b1-2a8f-4b8a-baed-15cbe68b0886</P>
     <P Name="PostLoadFcn">qc_set_target_type(getConfigSet(bdroot, &apos;QUARC config&apos;));
 addpath(fileparts(fileparts(get_param(bdroot,&apos;FileName&apos;))));</P>
-    <P Name="StartFcn">addpath(fullfile(fileparts(get_param(bdroot,&apos;FileName&apos;)),&apos;..&apos;,&apos;scripts&apos;,&apos;setup_tools&apos;));
+    <P Name="StartFcn">addpath(fullfile(fileparts(get_param(bdroot,&apos;FileName&apos;)),&apos;..&apos;,&apos;scripts&apos;));
 run_and_save_deferred(bdroot, &apos;start&apos;);</P>
-    <P Name="StopFcn">addpath(fullfile(fileparts(get_param(bdroot,&apos;FileName&apos;)),&apos;..&apos;,&apos;scripts&apos;,&apos;setup_tools&apos;));
+    <P Name="StopFcn">addpath(fullfile(fileparts(get_param(bdroot,&apos;FileName&apos;)),&apos;..&apos;,&apos;scripts&apos;));
 run_and_save_deferred(bdroot, &apos;stop&apos;);</P>
     <P Name="LastSavedArchitecture">win64</P>
     <ConfigManagerSettings>
       <P Name="ModifiedByFormat">%&lt;Auto&gt;</P>
       <P Name="ModifiedDateFormat">%&lt;Auto&gt;</P>
-      <P Name="ModelVersionFormat">%&lt;AutoIncrement:1.12&gt;</P>
+      <P Name="ModelVersionFormat">%&lt;AutoIncrement:1.13&gt;</P>
     </ConfigManagerSettings>
     <SimulationSettings>
       <P Name="SimulationMode">external</P>
@@ -648,6 +648,9 @@ run_and_save_deferred(bdroot, &apos;stop&apos;);</P>
         </Array>
       </Object>
     </SimulationSettings>
+    <ExternalMode>
+      <P Name="ExtModeTrigDuration">24750</P>
+    </ExternalMode>
     <EngineSettings>
       <P Name="ConfigurableSubsystemUsage">warning</P>
     </EngineSettings>
@@ -3391,8 +3394,7 @@ nxa  = numel(xa);                  % [x_motor (4); delayed inputs (2*Nd); d (2)]
 xhat = xa(1:nxa-2);                % model state, size set by prepare_mpc (4 + 2*Nd)
 dhat = xa(nxa-1:nxa);              % input disturbance [V]
 end
- 
-</P>
+ </P>
       </eml>
     </state>
     <data SSID="4" name="y">
@@ -3631,20 +3633,20 @@ __MWOPC_PART_BEGIN__ /simulink/stateflow/chart_76.xml
         <P Name="isEML">1</P>
         <P Name="script">function u_ff = friction_ff(t, REF_qd, ff, sgn, Ts)
 %#codegen
-% Friction compensator from the REFERENCE joint speed, same law as the other controllers:
-%   u_ff = on * ( Vc*tanh(w/eps) - bv*w ),  w = reference motor speed
+% Friction compensator, same law as the other controllers (parameters.m, section 7):
+%   u_ff_i = fc_on * ( Vc_ff_i*tanh(w/w_eps) - bv_i*w ),   w = reference MOTOR speed
+% Coulomb friction minus the viscous part already in the k_load design model
+% (bv = 1/k_load - 1/k_fric). Read T_ff ahead (ff.lead = round(T_ff/Ts)).
 % t: time [s];  REF_qd [2 x n] reference joint speed [rad/s] (prepare_mpc)
-% ff: struct with fields on, Vc[1x2], bv[1x2], eps, lead (samples)
+% ff: struct with fields on, Vc[1x2], bv[1x2], eps, lead (samples), set in prepare_mpc
 k   = round(t/Ts);
-i   = min(k + 1 + ff.lead, size(REF_qd, 2));   % reference speed slightly ahead (actuator delay)
+i   = min(k + 1 + ff.lead, size(REF_qd, 2));   % reference speed T_ff ahead (loop delay)
 u_ff = zeros(2, 1);
 for m = 1:2
     w = sgn(m)*REF_qd(m, i);                  % motor speed (V &gt; 0 -&gt; w &gt; 0)
-    F = ff.Vc(m)*tanh(w/ff.eps) - ff.bv(m)*w;
-    u_ff(m) = ff.on * F;                      % voltage with the sign of the motor speed
+    u_ff(m) = ff.on * (ff.Vc(m)*tanh(w/ff.eps) - ff.bv(m)*w);
 end
-end
-</P>
+end</P>
       </eml>
     </state>
     <data SSID="4" name="t">
@@ -4600,7 +4602,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
 <?xml version="1.0" encoding="utf-8"?>
 <System>
   <P Name="Location">[-1, -6, 1441, 854]</P>
-  <P Name="ZoomFactor">60</P>
+  <P Name="ZoomFactor">40</P>
   <P Name="ReportName">simulink-default.rpt</P>
   <P Name="SIDHighWatermark">159</P>
   <Block BlockType="Scope" Name="3165" SID="1">
@@ -5126,7 +5128,7 @@ Timebase</P>
   </Block>
   <Block BlockType="ToWorkspace" Name="To Workspace time_to_complete" SID="159">
     <PortCounts in="1"/>
-    <P Name="Position">[1260, 600, 1380, 630]</P>
+    <P Name="Position">[1300, 605, 1420, 635]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockMirror">on</P>
     <P Name="NameLocation">top</P>
@@ -5654,7 +5656,7 @@ Timebase</P>
   <Line>
     <P Name="ZOrder">158</P>
     <P Name="Src">133#out:3</P>
-    <P Name="Points">[16, 0; 0, 47; -42, 0; 0, 18]</P>
+    <P Name="Points">[13, 0; 0, 70]</P>
     <P Name="Dst">159#in:1</P>
   </Line>
   <Annotation SID="117">
@@ -5668,7 +5670,7 @@ Timebase</P>
     <P Name="BackgroundColor">[0.996078, 0.968627, 0.909804]</P>
     <P Name="DropShadow">on</P>
     <P Name="AnnotationType">area_annotation</P>
-    <P Name="ZOrder">172</P>
+    <P Name="ZOrder">178</P>
     <P Name="FontSize">12</P>
   </Annotation>
   <Annotation SID="118">
@@ -5681,7 +5683,7 @@ Timebase</P>
     <P Name="BackgroundColor">[0.992157, 0.937255, 0.913725]</P>
     <P Name="DropShadow">on</P>
     <P Name="AnnotationType">area_annotation</P>
-    <P Name="ZOrder">173</P>
+    <P Name="ZOrder">179</P>
     <P Name="FontSize">12</P>
   </Annotation>
   <Annotation SID="147">
@@ -5694,7 +5696,7 @@ Timebase</P>
     <P Name="BackgroundColor">[0.901961, 0.901961, 1.000000]</P>
     <P Name="DropShadow">on</P>
     <P Name="AnnotationType">area_annotation</P>
-    <P Name="ZOrder">171</P>
+    <P Name="ZOrder">177</P>
     <P Name="FontSize">12</P>
   </Annotation>
 </System>
@@ -5717,18 +5719,48 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
       <Object PropName="ExplorerBarInfo" ObjectID="4" ClassName="Simulink.ExplorerBarInfo">
         <P Name="Visible" Class="logical">1</P>
       </Object>
-      <Array PropName="EditorsInfo" Type="Simulink.EditorInfo" Dimension="1*3">
+      <Array PropName="EditorsInfo" Type="Simulink.EditorInfo" Dimension="1*6">
         <Object ObjectID="5">
           <P Name="IsActive" Class="logical">1</P>
           <P Name="IsTabbed" Class="logical">1</P>
           <P Name="ViewObjType" Class="char">SimulinkTopLevel</P>
           <P Name="LoadSaveID" Class="char">0</P>
           <P Name="Extents" Class="double">[2716.0, 1277.0]</P>
-          <P Name="ZoomFactor" Class="double">0.6</P>
-          <P Name="Offset" Class="double">[113.33435908213687, 501.96416363335231]</P>
-          <P Name="SceneRectInView" Class="double">[113.33435908213687, 501.96416363335231, 2263.3333333333335, 1064.1666666666667]</P>
+          <P Name="ZoomFactor" Class="double">0.402662490211433</P>
+          <P Name="Offset" Class="double">[363.82191256327349, -159.18626421573367]</P>
+          <P Name="SceneRectInView" Class="double">[363.82191256327349, -159.18626421573367, 3372.5515363671725, 1585.6952547646831]</P>
         </Object>
         <Object ObjectID="6">
+          <P Name="IsActive" Class="logical">0</P>
+          <P Name="IsTabbed" Class="logical">0</P>
+          <P Name="ViewObjType" Class="char">StudioAdapterBlock</P>
+          <P Name="LoadSaveID" Class="char">134</P>
+          <P Name="Extents" Class="double">[2716.0, 1277.0]</P>
+          <P Name="ZoomFactor" Class="double">1.0</P>
+          <P Name="Offset" Class="double">[0.0, 0.0]</P>
+          <P Name="SceneRectInView" Class="double">[0.0, 0.0, 0.0, 0.0]</P>
+        </Object>
+        <Object ObjectID="7">
+          <P Name="IsActive" Class="logical">0</P>
+          <P Name="IsTabbed" Class="logical">0</P>
+          <P Name="ViewObjType" Class="char">StudioAdapterBlock</P>
+          <P Name="LoadSaveID" Class="char">133</P>
+          <P Name="Extents" Class="double">[2716.0, 1277.0]</P>
+          <P Name="ZoomFactor" Class="double">1.0</P>
+          <P Name="Offset" Class="double">[0.0, 0.0]</P>
+          <P Name="SceneRectInView" Class="double">[0.0, 0.0, 0.0, 0.0]</P>
+        </Object>
+        <Object ObjectID="8">
+          <P Name="IsActive" Class="logical">0</P>
+          <P Name="IsTabbed" Class="logical">0</P>
+          <P Name="ViewObjType" Class="char">StudioAdapterBlock</P>
+          <P Name="LoadSaveID" Class="char">132</P>
+          <P Name="Extents" Class="double">[2716.0, 1277.0]</P>
+          <P Name="ZoomFactor" Class="double">1.0</P>
+          <P Name="Offset" Class="double">[0.0, 0.0]</P>
+          <P Name="SceneRectInView" Class="double">[0.0, 0.0, 0.0, 0.0]</P>
+        </Object>
+        <Object ObjectID="9">
           <P Name="IsActive" Class="logical">0</P>
           <P Name="IsTabbed" Class="logical">0</P>
           <P Name="ViewObjType" Class="char">StudioAdapterBlock</P>
@@ -5738,7 +5770,7 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
           <P Name="Offset" Class="double">[0.0, 0.0]</P>
           <P Name="SceneRectInView" Class="double">[0.0, 0.0, 0.0, 0.0]</P>
         </Object>
-        <Object ObjectID="7">
+        <Object ObjectID="10">
           <P Name="IsActive" Class="logical">0</P>
           <P Name="IsTabbed" Class="logical">0</P>
           <P Name="ViewObjType" Class="char">StudioAdapterBlock</P>
@@ -5750,7 +5782,7 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
         </Object>
       </Array>
       <Array PropName="DockComponentsInfo" Type="Simulink.DockComponentInfo" Dimension="1*2">
-        <Object ObjectID="8">
+        <Object ObjectID="11">
           <P Name="Type" Class="char">GLUE2:PropertyInspector</P>
           <P Name="ID" Class="char">Property Inspector</P>
           <P Name="Visible" Class="logical">1</P>
@@ -5762,7 +5794,7 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
           <P Name="Height" Class="int32">240</P>
           <P Name="Minimized" Class="char">On</P>
         </Object>
-        <Object ObjectID="9">
+        <Object ObjectID="12">
           <P Name="Type" Class="char">Simulink:Editor:ReferencedFiles</P>
           <P Name="ID" Class="char">Referenced Files</P>
           <P Name="Visible" Class="logical">0</P>
@@ -5780,7 +5812,7 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
       <Array PropName="PersistedApps" Type="Cell" Dimension="0*1"/>
       <P Name="WindowUuid" Class="char">a955cc79-1888-40b0-bff3-5d6ce7a58535</P>
     </Object>
-    <P Name="BDUuid" Class="char">cef8c085-23b8-492a-8d25-6f412306c7b0</P>
+    <P Name="BDUuid" Class="char">d747cfce-81a6-4e21-8915-c026999d7c80</P>
   </Object>
 </WindowsInfo>
 

@@ -1,4 +1,4 @@
-%% PREPARE_MPC - builds everything the MPC needs (scripts/control/mpc)
+%% PREPARE_MPC - builds everything the MPC needs (scripts/control/mpc, runs from any folder)
 % 1. loads parameters.m and the kinematics (FK_classic, J_classic)
 % 2. generates the Cartesian trajectory      -> generate_trajectory.m
 % 3. inverse kinematics along the trajectory -> q_ref (Newton, warm start)
@@ -16,6 +16,7 @@
 here = fileparts(mfilename('fullpath'));
 run(fullfile(here, '..', '..', 'parameters.m'));                 % l, Vmax, k_*_load, tau_*_load, ...
 addpath(fullfile(here, '..', '..', 'model_id'));                 % FK_classic.m, J_classic.m
+addpath(fullfile(here, '..', '..', 'trajectory'));               % genera_traiettoria.m (generate_trajectory)
 addpath(here);                                             % block functions (mpc_step, kalman_step, refWindow)
 if exist('FK_classic', 'file') ~= 2 || exist('J_classic', 'file') ~= 2
     error('FK_classic / J_classic not found: run scripts/model_id/kinematics.m first.');
