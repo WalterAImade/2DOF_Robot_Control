@@ -1,5 +1,5 @@
 function run_and_save_deferred(model, phase)
-% Called by the StartFcn / StopFcn callbacks set by autosave_setup.
+% Called by the StartFcn / StopFcn callbacks of the models.
 % Do not call it by hand: use run_and_save.
 
     % run started by run_and_save -> it already saves by itself

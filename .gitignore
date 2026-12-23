@@ -41,5 +41,9 @@ build/
 report_figures/
 
 # ---- unwanted data, lab is kept ----
+data/lqg/*
+!data/lqg/kf_lab.mat
+!data/lqg/dati_lab_3165.mat
+!data/lqg/dati_lab_3166.mat
 data/sim/
 data/lab/pole_placement/analysis*

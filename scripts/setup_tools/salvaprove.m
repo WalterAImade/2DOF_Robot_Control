@@ -73,6 +73,7 @@ end
 function t = controller_type(model)
 % type to write in validate_controllers, from the model name
 if contains(model, 'LQG', 'IgnoreCase', true),     t = 'LQG';
+elseif contains(model, 'MPC', 'IgnoreCase', true), t = 'MPC';
 elseif contains(model, 'pp', 'IgnoreCase', true),  t = 'PP';
 else,                                              t = 'PID';
 end

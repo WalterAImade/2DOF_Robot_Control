@@ -25,7 +25,7 @@ J_sym = jacobian(p_sym, [phi_s, theta_s]);
 %% 3. Generate standalone numerical functions
 % Note: J = Jx^-1 * Jq, so det(J) = det(Jq)/det(Jx). det(J) = 0 only shows the
 % serial singularities; the parallel ones (det(Jx) = 0) make J blow up.
-% For this reason singularities_plot.m uses the constraint form (Jx, Jq).
+% For this reason singularities_check.m uses the constraint form (Jx, Jq).
 matlabFunction(p_sym, 'Vars', {phi_s, theta_s, l_s}, 'File', 'FK_classic', 'Optimize', true);
 matlabFunction(J_sym, 'Vars', {phi_s, theta_s, l_s}, 'File', 'J_classic',  'Optimize', true);
 fprintf('FK_classic.m and J_classic.m generated.\n');
@@ -41,7 +41,7 @@ disp('Jacobian at home:');
 disp(J_home);
 
 %% 5. Test inverse kinematics
-% The target must be inside the safe workspace (see singularities_plot.m).
+% The target must be inside the safe workspace (see singularities_check.m).
 % q0 = home: it lies in the safe zone and every needed pose is reachable from it
 % without crossing a singularity.
 p_des = [0.1; 0.08];

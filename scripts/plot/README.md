@@ -11,13 +11,18 @@ This guide covers these scripts:
   shape (section 4).
 - `compare_controllers.m` (this folder) draws the same figures and tables for several
   controllers, lap by lap (e.g. a folder of `start`, or the runs of a `*_robot_tests.m`).
+- `plot_speed_growth.m` (this folder) plots the contour error against the pen speed, for every
+  shape, robot against model.
+- `plotter.m` (this folder): quick plot of the run still in the workspace.
 
 ---
 
 ## 1. What a run file contains
 
-`run_and_save` writes a file called `<model>_<yyyymmdd>_<HHMMSS>.mat`. Simulations go to
-`data/sim/` and bench runs go to `data/lab/`. Each file holds three things:
+`run_and_save` writes a file called `<model>_<run_label>_<yyyymmdd>_<HHMMSS>_<traj_id>.mat`
+(label and `traj_id` only if they are set). Simulations go to
+`data/sim/` and bench runs go to `data/lab/`; the committed bench runs were then moved to one folder
+per controller ([data/README](../../data/README.md)). Each file holds three things:
 
 | content | names | used for |
 |---|---|---|
@@ -84,8 +89,8 @@ then `start` (see the [main README](../../README.md#session-setup-then-simulatio
 ### Automatic saving (optional)
 
 If the model's `StartFcn`/`StopFcn` callbacks call `run_and_save_deferred(bdroot, 'start')` and
-`run_and_save_deferred(bdroot, 'stop')`, the save happens on its own when the run stops (the
-callbacks add `scripts/setup_tools` to the path first).
+`run_and_save_deferred(bdroot, 'stop')`, the save happens on its own when the run stops
+(`setup` must have been run: it adds `scripts/setup_tools` to the path).
 `run_and_save_deferred` waits up to about 20 s for the data, then calls `run_and_save`.
 Never call `run_and_save_deferred` by hand.
 
@@ -108,9 +113,11 @@ runs = {
 };
 ```
 
-- **file**: the name alone is enough. It is searched in `data/`, `data/sim` and `data/lab`.
-  You can also give `'sim/...'`, `'lab/...'` or a full path.
-- **type**: `'PID'`, `'PP'` or `'LQG'`. It tells the script how to rebuild the controller from the saved gains.
+- **file**: the name alone is searched in `data/`, `data/sim` and `data/lab`, not in their
+  subfolders. For the committed runs give the folder too, e.g.
+  `'lab/pole_placement/CNC_pp_obs_T16_20261214_164220.mat'`, or a full path.
+- **type**: `'PID'`, `'PP'`, `'LQG'` or `'MPC'`. It tells the script how to rebuild the controller from
+  the saved gains (MPC has no fixed gains: only the DATA and TIP tables).
 - **label**: the column name in the tables and the legend name in the plots.
 
 **Options.**

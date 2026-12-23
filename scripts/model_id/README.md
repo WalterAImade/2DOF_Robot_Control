@@ -8,9 +8,13 @@ Back to the [scripts README](../README.md).
 |---|---|---|
 | 1. Motor model | `actuator_model.m` | $`G(s)=k/(s(\tau s+1))`$: the electrical pole is negligible |
 | 2. Identification | `multisine_design.m` → `identification.m` | `k`, `tau` per motor (grey-box fit on a periodic multisine); the `*_load` ones (linkage attached) are used for control |
-| 3. Kinematics | `kinematics.m` (writes `FK_classic.m`, `J_classic.m`) | closed-form forward kinematics and Jacobian of the five-bar linkage; inverse kinematics solved numerically |
+| 3. Kinematics | `kinematics.m` (writes `FK_classic.m`, `J_classic.m`) | closed-form forward kinematics and Jacobian of the four-bar linkage; inverse kinematics solved numerically |
 | 4. Singularities | `singularities_check.m` | serial / parallel / degenerate singularities; safe square around home $`|q| \le 24.4°`$ (parallel singularity) |
-| 5. Friction and delay | `fit_friction.m` | Coulomb friction and input delay of the **simulated plant** only (`*_plant`, `Td`, `Vc` in `parameters.m`, section 5) |
+| 5. Friction | `fit_friction.m` | motor model with separated Coulomb friction (`*_fric` in `parameters.m`, section 5), with the input delay fixed at 3.5 ms |
 
-The simulated plant (`Model_*.slx`) adds that friction and delay to the identified model, so the
-simulation behaves like the bench; the controllers are designed on the model without them.
+The controllers are designed on the linear model of step 2. The results of step 5 are used for:
+
+- the **friction compensator** of the controllers (`Vc_xxxx_ff`, `bv_xxxx`, section 7);
+- the **simulated plant** (`*_plant`, section 6): `k` and `tau` of step 5 plus the delay, as a
+  realistic model error. Its Coulomb friction is off (`Vc = 0`): the compensator is evaluated on
+  the robot only.
