@@ -52,8 +52,8 @@ __MWOPC_PART_BEGIN__ /metadata/coreProperties.xml
   <dcterms:created xsi:type="dcterms:W3CDTF">2026-09-21T15:18:41Z</dcterms:created>
   <dc:creator>Student</dc:creator>
   <cp:lastModifiedBy>Enrico</cp:lastModifiedBy>
-  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-22T18:37:07Z</dcterms:modified>
-  <cp:revision>5.0</cp:revision>
+  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-23T16:43:49Z</dcterms:modified>
+  <cp:revision>5.1</cp:revision>
   <cp:version>R2024b</cp:version>
 </cp:coreProperties>
 
@@ -500,7 +500,7 @@ set_param(bdroot, &apos;Dirty&apos;, &apos;off&apos;);   % the path change alone
     <ConfigManagerSettings>
       <P Name="ModifiedByFormat">%&lt;Auto&gt;</P>
       <P Name="ModifiedDateFormat">%&lt;Auto&gt;</P>
-      <P Name="ModelVersionFormat">%&lt;AutoIncrement:5.0&gt;</P>
+      <P Name="ModelVersionFormat">%&lt;AutoIncrement:5.1&gt;</P>
     </ConfigManagerSettings>
     <SimulationSettings>
       <P Name="SimulationMode">normal</P>
@@ -1375,116 +1375,6 @@ __MWOPC_PART_BEGIN__ /simulink/configSetInfo.xml
 __MWOPC_PART_BEGIN__ /simulink/graphicalInterface.json
 {
     "GraphicalInterface":{
-        "ExternalFileReferences":[
-            {
-                "Path":"$bdroot\/mechanical kinematics\/Joint 1",
-                "Reference":"sm_lib\/Joints\/Revolute Joint",
-                "SID":"396",
-                "Type":"LIBRARY_BLOCK"
-            },
-            {
-                "Path":"$bdroot\/mechanical kinematics\/Joint 2",
-                "Reference":"sm_lib\/Joints\/Revolute Joint",
-                "SID":"397",
-                "Type":"LIBRARY_BLOCK"
-            },
-            {
-                "Path":"$bdroot\/mechanical kinematics\/Joint 3",
-                "Reference":"sm_lib\/Joints\/Revolute Joint",
-                "SID":"398",
-                "Type":"LIBRARY_BLOCK"
-            },
-            {
-                "Path":"$bdroot\/mechanical kinematics\/Joint 4",
-                "Reference":"sm_lib\/Joints\/Revolute Joint",
-                "SID":"399",
-                "Type":"LIBRARY_BLOCK"
-            },
-            {
-                "Path":"$bdroot\/mechanical kinematics\/Joint 5",
-                "Reference":"sm_lib\/Joints\/Revolute Joint",
-                "SID":"400",
-                "Type":"LIBRARY_BLOCK"
-            },
-            {
-                "Path":"$bdroot\/mechanical kinematics\/Link 1",
-                "Reference":"sm_lib\/Body Elements\/File Solid",
-                "SID":"401",
-                "Type":"LIBRARY_BLOCK"
-            },
-            {
-                "Path":"$bdroot\/mechanical kinematics\/Link 2",
-                "Reference":"sm_lib\/Body Elements\/File Solid",
-                "SID":"402",
-                "Type":"LIBRARY_BLOCK"
-            },
-            {
-                "Path":"$bdroot\/mechanical kinematics\/Link 3",
-                "Reference":"sm_lib\/Body Elements\/File Solid",
-                "SID":"403",
-                "Type":"LIBRARY_BLOCK"
-            },
-            {
-                "Path":"$bdroot\/mechanical kinematics\/Link 4",
-                "Reference":"sm_lib\/Body Elements\/File Solid",
-                "SID":"404",
-                "Type":"LIBRARY_BLOCK"
-            },
-            {
-                "Path":"$bdroot\/mechanical kinematics\/Mechanism Configuration",
-                "Reference":"sm_lib\/Utilities\/Mechanism\nConfiguration",
-                "SID":"405",
-                "Type":"LIBRARY_BLOCK"
-            },
-            {
-                "Path":"$bdroot\/mechanical kinematics\/PS-Simulink Converter",
-                "Reference":"nesl_utility\/PS-Simulink\nConverter",
-                "SID":"406",
-                "Type":"LIBRARY_BLOCK"
-            },
-            {
-                "Path":"$bdroot\/mechanical kinematics\/PS-Simulink Converter1",
-                "Reference":"nesl_utility\/PS-Simulink\nConverter",
-                "SID":"407",
-                "Type":"LIBRARY_BLOCK"
-            },
-            {
-                "Path":"$bdroot\/mechanical kinematics\/Rigid Transform",
-                "Reference":"sm_lib\/Frames and\nTransforms\/Rigid\nTransform",
-                "SID":"408",
-                "Type":"LIBRARY_BLOCK"
-            },
-            {
-                "Path":"$bdroot\/mechanical kinematics\/Simulink-PS Converter",
-                "Reference":"nesl_utility\/Simulink-PS\nConverter",
-                "SID":"409",
-                "Type":"LIBRARY_BLOCK"
-            },
-            {
-                "Path":"$bdroot\/mechanical kinematics\/Simulink-PS Converter1",
-                "Reference":"nesl_utility\/Simulink-PS\nConverter",
-                "SID":"410",
-                "Type":"LIBRARY_BLOCK"
-            },
-            {
-                "Path":"$bdroot\/mechanical kinematics\/Solver Configuration",
-                "Reference":"nesl_utility\/Solver\nConfiguration",
-                "SID":"411",
-                "Type":"LIBRARY_BLOCK"
-            },
-            {
-                "Path":"$bdroot\/mechanical kinematics\/Transform Sensor",
-                "Reference":"sm_lib\/Frames and\nTransforms\/Transform\nSensor",
-                "SID":"412",
-                "Type":"LIBRARY_BLOCK"
-            },
-            {
-                "Path":"$bdroot\/mechanical kinematics\/World Frame",
-                "Reference":"sm_lib\/Frames and\nTransforms\/World Frame",
-                "SID":"413",
-                "Type":"LIBRARY_BLOCK"
-            }
-        ],
         "OrderedModelArguments":false,
         "PreCompExecutionDomainType":"Unset",
         "SimulinkSubDomainType":"Simulink",
@@ -3311,7 +3201,6 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_396"/>
       <P Name="JointMode">Normal</P>
       <P Name="CompositeWrenchDir">FollowerOnBase</P>
       <P Name="CompositeWrenchFrame">BaseFrame</P>
@@ -3372,6 +3261,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
       <P Name="SenseTorqueForce">off</P>
       <P Name="SenseLowerLimitTorqueForce">off</P>
       <P Name="SenseUpperLimitTorqueForce">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_396"/>
     </InstanceData>
   </Block>
   <Block BlockType="Reference" Name="Joint 2" SID="397">
@@ -3385,7 +3275,6 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_397"/>
       <P Name="JointMode">Normal</P>
       <P Name="CompositeWrenchDir">FollowerOnBase</P>
       <P Name="CompositeWrenchFrame">BaseFrame</P>
@@ -3446,6 +3335,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
       <P Name="SenseTorqueForce">off</P>
       <P Name="SenseLowerLimitTorqueForce">off</P>
       <P Name="SenseUpperLimitTorqueForce">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_397"/>
     </InstanceData>
   </Block>
   <Block BlockType="Reference" Name="Joint 3" SID="398">
@@ -3459,7 +3349,6 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_398"/>
       <P Name="JointMode">Normal</P>
       <P Name="CompositeWrenchDir">FollowerOnBase</P>
       <P Name="CompositeWrenchFrame">BaseFrame</P>
@@ -3520,6 +3409,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
       <P Name="SenseTorqueForce">off</P>
       <P Name="SenseLowerLimitTorqueForce">off</P>
       <P Name="SenseUpperLimitTorqueForce">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_398"/>
     </InstanceData>
   </Block>
   <Block BlockType="Reference" Name="Joint 4" SID="399">
@@ -3533,7 +3423,6 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_399"/>
       <P Name="JointMode">Normal</P>
       <P Name="CompositeWrenchDir">FollowerOnBase</P>
       <P Name="CompositeWrenchFrame">BaseFrame</P>
@@ -3594,6 +3483,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
       <P Name="SenseTorqueForce">off</P>
       <P Name="SenseLowerLimitTorqueForce">off</P>
       <P Name="SenseUpperLimitTorqueForce">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_399"/>
     </InstanceData>
   </Block>
   <Block BlockType="Reference" Name="Joint 5" SID="400">
@@ -3607,7 +3497,6 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_400"/>
       <P Name="JointMode">Normal</P>
       <P Name="CompositeWrenchDir">FollowerOnBase</P>
       <P Name="CompositeWrenchFrame">BaseFrame</P>
@@ -3668,6 +3557,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
       <P Name="SenseTorqueForce">off</P>
       <P Name="SenseLowerLimitTorqueForce">off</P>
       <P Name="SenseUpperLimitTorqueForce">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_400"/>
     </InstanceData>
   </Block>
   <Block BlockType="Reference" Name="Link 1" SID="401">
@@ -3681,7 +3571,6 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_401"/>
       <P Name="ExtGeomFileName">link.step</P>
       <P Name="UnitType">FromFile</P>
       <P Name="ExtGeomFileUnits">m</P>
@@ -3723,6 +3612,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
       <P Name="GraphicShininess_conf">compiletime</P>
       <P Name="DoExposeReferenceFrame">off</P>
       <P Name="SerializedFrames">&lt;Frames&gt;&lt;Frame&gt;&lt;Id&gt;Frame1&lt;/Id&gt;&lt;Value&gt;&lt;Name&gt;F1&lt;/Name&gt;&lt;Origin&gt;&lt;Source&gt;GeometricFeature&lt;/Source&gt;&lt;FeatureName&gt;cylindrical surface 1&lt;/FeatureName&gt;&lt;/Origin&gt;&lt;PrimaryAxis&gt;&lt;DefinedDirection&gt;+Z&lt;/DefinedDirection&gt;&lt;Source&gt;ReferenceFrame&lt;/Source&gt;&lt;SourceDirection&gt;+Z&lt;/SourceDirection&gt;&lt;FeatureName&gt;&lt;/FeatureName&gt;&lt;/PrimaryAxis&gt;&lt;SecondaryAxis&gt;&lt;DefinedDirection&gt;+Y&lt;/DefinedDirection&gt;&lt;Source&gt;ReferenceFrame&lt;/Source&gt;&lt;SourceDirection&gt;+X&lt;/SourceDirection&gt;&lt;FeatureName&gt;&lt;/FeatureName&gt;&lt;/SecondaryAxis&gt;&lt;/Value&gt;&lt;/Frame&gt;&lt;Frame&gt;&lt;Id&gt;Frame2&lt;/Id&gt;&lt;Value&gt;&lt;Name&gt;F2&lt;/Name&gt;&lt;Origin&gt;&lt;Source&gt;GeometricFeature&lt;/Source&gt;&lt;FeatureName&gt;cylindrical surface 2&lt;/FeatureName&gt;&lt;/Origin&gt;&lt;PrimaryAxis&gt;&lt;DefinedDirection&gt;+Z&lt;/DefinedDirection&gt;&lt;Source&gt;ReferenceFrame&lt;/Source&gt;&lt;SourceDirection&gt;+Z&lt;/SourceDirection&gt;&lt;FeatureName&gt;&lt;/FeatureName&gt;&lt;/PrimaryAxis&gt;&lt;SecondaryAxis&gt;&lt;DefinedDirection&gt;+X&lt;/DefinedDirection&gt;&lt;Source&gt;ReferenceFrame&lt;/Source&gt;&lt;SourceDirection&gt;+X&lt;/SourceDirection&gt;&lt;FeatureName&gt;&lt;/FeatureName&gt;&lt;/SecondaryAxis&gt;&lt;/Value&gt;&lt;/Frame&gt;&lt;/Frames&gt;</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_401"/>
     </InstanceData>
   </Block>
   <Block BlockType="Reference" Name="Link 2" SID="402">
@@ -3736,7 +3626,6 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_402"/>
       <P Name="ExtGeomFileName">link.step</P>
       <P Name="UnitType">FromFile</P>
       <P Name="ExtGeomFileUnits">m</P>
@@ -3778,6 +3667,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
       <P Name="GraphicShininess_conf">compiletime</P>
       <P Name="DoExposeReferenceFrame">off</P>
       <P Name="SerializedFrames">&lt;Frames&gt;&lt;Frame&gt;&lt;Id&gt;Frame1&lt;/Id&gt;&lt;Value&gt;&lt;Name&gt;F1&lt;/Name&gt;&lt;Origin&gt;&lt;Source&gt;GeometricFeature&lt;/Source&gt;&lt;FeatureName&gt;cylindrical surface 1&lt;/FeatureName&gt;&lt;/Origin&gt;&lt;PrimaryAxis&gt;&lt;DefinedDirection&gt;+Z&lt;/DefinedDirection&gt;&lt;Source&gt;ReferenceFrame&lt;/Source&gt;&lt;SourceDirection&gt;+Z&lt;/SourceDirection&gt;&lt;FeatureName&gt;&lt;/FeatureName&gt;&lt;/PrimaryAxis&gt;&lt;SecondaryAxis&gt;&lt;DefinedDirection&gt;+X&lt;/DefinedDirection&gt;&lt;Source&gt;ReferenceFrame&lt;/Source&gt;&lt;SourceDirection&gt;+X&lt;/SourceDirection&gt;&lt;FeatureName&gt;&lt;/FeatureName&gt;&lt;/SecondaryAxis&gt;&lt;/Value&gt;&lt;/Frame&gt;&lt;Frame&gt;&lt;Id&gt;Frame2&lt;/Id&gt;&lt;Value&gt;&lt;Name&gt;F2&lt;/Name&gt;&lt;Origin&gt;&lt;Source&gt;GeometricFeature&lt;/Source&gt;&lt;FeatureName&gt;cylindrical surface 2&lt;/FeatureName&gt;&lt;/Origin&gt;&lt;PrimaryAxis&gt;&lt;DefinedDirection&gt;+Z&lt;/DefinedDirection&gt;&lt;Source&gt;ReferenceFrame&lt;/Source&gt;&lt;SourceDirection&gt;+Z&lt;/SourceDirection&gt;&lt;FeatureName&gt;&lt;/FeatureName&gt;&lt;/PrimaryAxis&gt;&lt;SecondaryAxis&gt;&lt;DefinedDirection&gt;+X&lt;/DefinedDirection&gt;&lt;Source&gt;ReferenceFrame&lt;/Source&gt;&lt;SourceDirection&gt;+X&lt;/SourceDirection&gt;&lt;FeatureName&gt;&lt;/FeatureName&gt;&lt;/SecondaryAxis&gt;&lt;/Value&gt;&lt;/Frame&gt;&lt;/Frames&gt;</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_402"/>
     </InstanceData>
   </Block>
   <Block BlockType="Reference" Name="Link 3" SID="403">
@@ -3791,7 +3681,6 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_403"/>
       <P Name="ExtGeomFileName">link.step</P>
       <P Name="UnitType">FromFile</P>
       <P Name="ExtGeomFileUnits">m</P>
@@ -3833,6 +3722,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
       <P Name="GraphicShininess_conf">compiletime</P>
       <P Name="DoExposeReferenceFrame">off</P>
       <P Name="SerializedFrames">&lt;Frames&gt;&lt;Frame&gt;&lt;Id&gt;Frame1&lt;/Id&gt;&lt;Value&gt;&lt;Name&gt;F1&lt;/Name&gt;&lt;Origin&gt;&lt;Source&gt;GeometricFeature&lt;/Source&gt;&lt;FeatureName&gt;cylindrical surface 1&lt;/FeatureName&gt;&lt;/Origin&gt;&lt;PrimaryAxis&gt;&lt;DefinedDirection&gt;+Z&lt;/DefinedDirection&gt;&lt;Source&gt;ReferenceFrame&lt;/Source&gt;&lt;SourceDirection&gt;+Z&lt;/SourceDirection&gt;&lt;FeatureName&gt;&lt;/FeatureName&gt;&lt;/PrimaryAxis&gt;&lt;SecondaryAxis&gt;&lt;DefinedDirection&gt;+X&lt;/DefinedDirection&gt;&lt;Source&gt;ReferenceFrame&lt;/Source&gt;&lt;SourceDirection&gt;+X&lt;/SourceDirection&gt;&lt;FeatureName&gt;&lt;/FeatureName&gt;&lt;/SecondaryAxis&gt;&lt;/Value&gt;&lt;/Frame&gt;&lt;Frame&gt;&lt;Id&gt;Frame2&lt;/Id&gt;&lt;Value&gt;&lt;Name&gt;F2&lt;/Name&gt;&lt;Origin&gt;&lt;Source&gt;GeometricFeature&lt;/Source&gt;&lt;FeatureName&gt;cylindrical surface 2&lt;/FeatureName&gt;&lt;/Origin&gt;&lt;PrimaryAxis&gt;&lt;DefinedDirection&gt;+Z&lt;/DefinedDirection&gt;&lt;Source&gt;ReferenceFrame&lt;/Source&gt;&lt;SourceDirection&gt;+Z&lt;/SourceDirection&gt;&lt;FeatureName&gt;&lt;/FeatureName&gt;&lt;/PrimaryAxis&gt;&lt;SecondaryAxis&gt;&lt;DefinedDirection&gt;+X&lt;/DefinedDirection&gt;&lt;Source&gt;ReferenceFrame&lt;/Source&gt;&lt;SourceDirection&gt;+X&lt;/SourceDirection&gt;&lt;FeatureName&gt;&lt;/FeatureName&gt;&lt;/SecondaryAxis&gt;&lt;/Value&gt;&lt;/Frame&gt;&lt;/Frames&gt;</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_403"/>
     </InstanceData>
   </Block>
   <Block BlockType="Reference" Name="Link 4" SID="404">
@@ -3846,7 +3736,6 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_404"/>
       <P Name="ExtGeomFileName">link.step</P>
       <P Name="UnitType">FromFile</P>
       <P Name="ExtGeomFileUnits">m</P>
@@ -3888,6 +3777,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_392.xml
       <P Name="GraphicShininess_conf">compiletime</P>
       <P Name="DoExposeReferenceFrame">off</P>
       <P Name="SerializedFrames">&lt;Frames&gt;&lt;Frame&gt;&lt;Id&gt;Frame1&lt;/Id&gt;&lt;Value&gt;&lt;Name&gt;F1&lt;/Name&gt;&lt;Origin&gt;&lt;Source&gt;GeometricFeature&lt;/Source&gt;&lt;FeatureName&gt;cylindrical surface 1&lt;/FeatureName&gt;&lt;/Origin&gt;&lt;PrimaryAxis&gt;&lt;DefinedDirection&gt;+Z&lt;/DefinedDirection&gt;&lt;Source&gt;ReferenceFrame&lt;/Source&gt;&lt;SourceDirection&gt;+Z&lt;/SourceDirection&gt;&lt;FeatureName&gt;&lt;/FeatureName&gt;&lt;/PrimaryAxis&gt;&lt;SecondaryAxis&gt;&lt;DefinedDirection&gt;+X&lt;/DefinedDirection&gt;&lt;Source&gt;ReferenceFrame&lt;/Source&gt;&lt;SourceDirection&gt;+X&lt;/SourceDirection&gt;&lt;FeatureName&gt;&lt;/FeatureName&gt;&lt;/SecondaryAxis&gt;&lt;/Value&gt;&lt;/Frame&gt;&lt;Frame&gt;&lt;Id&gt;Frame2&lt;/Id&gt;&lt;Value&gt;&lt;Name&gt;F2&lt;/Name&gt;&lt;Origin&gt;&lt;Source&gt;GeometricFeature&lt;/Source&gt;&lt;FeatureName&gt;cylindrical surface 2&lt;/FeatureName&gt;&lt;/Origin&gt;&lt;PrimaryAxis&gt;&lt;DefinedDirection&gt;+Z&lt;/DefinedDirection&gt;&lt;Source&gt;ReferenceFrame&lt;/Source&gt;&lt;SourceDirection&gt;+Z&lt;/SourceDirection&gt;&lt;FeatureName&gt;&lt;/FeatureName&gt;&lt;/PrimaryAxis&gt;&lt;SecondaryAxis&gt;&lt;DefinedDirection&gt;+X&lt;/DefinedDirection&gt;&lt;Source&gt;ReferenceFrame&lt;/Source&gt;&lt;SourceDirection&gt;+X&lt;/SourceDirection&gt;&lt;FeatureName&gt;&lt;/FeatureName&gt;&lt;/SecondaryAxis&gt;&lt;/Value&gt;&lt;/Frame&gt;&lt;/Frames&gt;</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_404"/>
     </InstanceData>
   </Block>
   <Block BlockType="Reference" Name="Mechanism&#xA;Configuration" SID="405">
@@ -3903,13 +3793,13 @@ Configuration</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_405"/>
       <P Name="UniformGravity">Constant</P>
       <P Name="GravityVector">[0 0 -9.80665]</P>
       <P Name="GravityVector_conf">compiletime</P>
       <P Name="GravityVectorUnits">m/s^2</P>
       <P Name="LinearizationDelta">0.001</P>
       <P Name="JointModeTransitionNonlinearIterations">2</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_405"/>
     </InstanceData>
   </Block>
   <Block BlockType="Reference" Name="PS-Simulink&#xA;Converter" SID="406">
@@ -3990,7 +3880,6 @@ Transform</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_408"/>
       <P Name="RotationMethod">None</P>
       <P Name="FollAlignAxisA">+X</P>
       <P Name="BaseAlignAxisA">+Y</P>
@@ -4028,6 +3917,7 @@ Transform</P>
       <P Name="TranslationZOffset">0</P>
       <P Name="TranslationZOffset_conf">compiletime</P>
       <P Name="TranslationZOffsetUnits">m</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_408"/>
     </InstanceData>
   </Block>
   <Block BlockType="Reference" Name="Simulink-PS&#xA;Converter" SID="409">
@@ -4176,7 +4066,6 @@ Sensor</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_412"/>
       <P Name="MeasurementFrame">World</P>
       <P Name="RotationSequence">XYX</P>
       <P Name="SenseAngle">off</P>
@@ -4221,6 +4110,7 @@ Sensor</P>
       <P Name="SenseAzimDDot">off</P>
       <P Name="SenseDistDDot">off</P>
       <P Name="SenseIncDDot">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_412"/>
     </InstanceData>
   </Block>
   <Block BlockType="Reference" Name="World Frame" SID="413">
@@ -4656,6 +4546,12 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_585.xml
       </Port>
     </PortProperties>
   </Block>
+  <Block BlockType="From" Name="From fc" SID="717">
+    <P Name="Position">[690, -52, 775, -28]</P>
+    <P Name="ZOrder">100000</P>
+    <P Name="BlockMirror">on</P>
+    <P Name="GotoTag">fc_3165</P>
+  </Block>
   <Block BlockType="Gain" Name="Gain" SID="591">
     <P Name="Position">[375, 515, 405, 545]</P>
     <P Name="ZOrder">100000</P>
@@ -4688,6 +4584,11 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_585.xml
     <P Name="Position">[375, 575, 405, 605]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">ff_on*(tau_3165_load/k_3165_load)</P>
+  </Block>
+  <Block BlockType="Goto" Name="Goto fc" SID="716">
+    <P Name="Position">[570, 728, 655, 752]</P>
+    <P Name="ZOrder">100000</P>
+    <P Name="GotoTag">fc_3165</P>
   </Block>
   <Block BlockType="SubSystem" Name="MATLAB Function" SID="686">
     <PortCounts in="1" out="1"/>
@@ -4725,6 +4626,13 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_585.xml
     <P Name="ZOrder">100000</P>
     <P Name="Inputs">2</P>
     <P Name="DisplayOption">bar</P>
+  </Block>
+  <Block BlockType="Sum" Name="REMOVE FF" SID="715">
+    <PortCounts in="2" out="1"/>
+    <P Name="Position">[600, -60, 630, 20]</P>
+    <P Name="ZOrder">100000</P>
+    <P Name="BlockMirror">on</P>
+    <P Name="IconShape">rectangular</P>
   </Block>
   <Block BlockType="RateLimiter" Name="Rate Limiter2" SID="599">
     <P Name="Position">[110, 370, 140, 400]</P>
@@ -4961,9 +4869,18 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_585.xml
     <P Name="Dst">591#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">117</P>
+    <P Name="ZOrder">161</P>
     <P Name="Src">687#out:1</P>
-    <P Name="Dst">607#in:3</P>
+    <P Name="Points">[15, 0]</P>
+    <Branch>
+      <P Name="ZOrder">117</P>
+      <P Name="Dst">607#in:3</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">162</P>
+      <P Name="Points">[0, 90]</P>
+      <P Name="Dst">716#in:1</P>
+    </Branch>
   </Line>
   <Line>
     <P Name="ZOrder">118</P>
@@ -5026,31 +4943,31 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_585.xml
     <P Name="Dst">598#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">134</P>
+    <P Name="ZOrder">157</P>
     <P Name="Src">600#out:1</P>
     <P Name="Points">[20, 0]</P>
     <Branch>
-      <P Name="ZOrder">131</P>
+      <P Name="ZOrder">156</P>
       <P Name="Points">[25, 0]</P>
       <Branch>
-        <P Name="ZOrder">130</P>
+        <P Name="ZOrder">155</P>
         <P Name="Dst">617#in:1</P>
       </Branch>
       <Branch>
-        <P Name="ZOrder">132</P>
+        <P Name="ZOrder">154</P>
         <P Name="Points">[0, -70]</P>
         <P Name="Dst">610#in:1</P>
       </Branch>
       <Branch>
-        <P Name="ZOrder">133</P>
+        <P Name="ZOrder">153</P>
         <P Name="Points">[0, 70]</P>
         <P Name="Dst">603#in:1</P>
       </Branch>
     </Branch>
     <Branch>
-      <P Name="ZOrder">135</P>
-      <P Name="Points">[0, -190; -870, 0; 0, 130]</P>
-      <P Name="Dst">596#in:1</P>
+      <P Name="ZOrder">158</P>
+      <P Name="Points">[0, -190]</P>
+      <P Name="Dst">715#in:2</P>
     </Branch>
   </Line>
   <Line>
@@ -5114,6 +5031,17 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_585.xml
     <P Name="ZOrder">148</P>
     <P Name="Src">588#out:1</P>
     <P Name="Dst">598#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">159</P>
+    <P Name="Src">715#out:1</P>
+    <P Name="Points">[-380, 0; 0, 150]</P>
+    <P Name="Dst">596#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">160</P>
+    <P Name="Src">717#out:1</P>
+    <P Name="Dst">715#in:1</P>
   </Line>
   <Annotation SID="618">
     <P Name="Name">modello 10 freq  motore sinistro 0</P>
@@ -5205,6 +5133,12 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_619.xml
       </Port>
     </PortProperties>
   </Block>
+  <Block BlockType="From" Name="From fc" SID="720">
+    <P Name="Position">[690, -52, 775, -28]</P>
+    <P Name="ZOrder">100000</P>
+    <P Name="BlockMirror">on</P>
+    <P Name="GotoTag">fc_3166</P>
+  </Block>
   <Block BlockType="Gain" Name="Gain" SID="625">
     <P Name="Position">[375, 515, 405, 545]</P>
     <P Name="ZOrder">100000</P>
@@ -5237,6 +5171,11 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_619.xml
     <P Name="Position">[375, 575, 405, 605]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">ff_on*(tau_3166_load/k_3166_load)</P>
+  </Block>
+  <Block BlockType="Goto" Name="Goto fc" SID="719">
+    <P Name="Position">[570, 728, 655, 752]</P>
+    <P Name="ZOrder">100000</P>
+    <P Name="GotoTag">fc_3166</P>
   </Block>
   <Block BlockType="SubSystem" Name="MATLAB Function" SID="688">
     <PortCounts in="1" out="1"/>
@@ -5274,6 +5213,13 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_619.xml
     <P Name="ZOrder">100000</P>
     <P Name="Inputs">2</P>
     <P Name="DisplayOption">bar</P>
+  </Block>
+  <Block BlockType="Sum" Name="REMOVE FF" SID="718">
+    <PortCounts in="2" out="1"/>
+    <P Name="Position">[600, -60, 630, 20]</P>
+    <P Name="ZOrder">100000</P>
+    <P Name="BlockMirror">on</P>
+    <P Name="IconShape">rectangular</P>
   </Block>
   <Block BlockType="RateLimiter" Name="Rate Limiter2" SID="633">
     <P Name="Position">[110, 370, 140, 400]</P>
@@ -5510,9 +5456,18 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_619.xml
     <P Name="Dst">625#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">163</P>
+    <P Name="ZOrder">207</P>
     <P Name="Src">689#out:1</P>
-    <P Name="Dst">641#in:3</P>
+    <P Name="Points">[15, 0]</P>
+    <Branch>
+      <P Name="ZOrder">163</P>
+      <P Name="Dst">641#in:3</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">208</P>
+      <P Name="Points">[0, 90]</P>
+      <P Name="Dst">719#in:1</P>
+    </Branch>
   </Line>
   <Line>
     <P Name="ZOrder">164</P>
@@ -5575,31 +5530,31 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_619.xml
     <P Name="Dst">632#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">180</P>
+    <P Name="ZOrder">203</P>
     <P Name="Src">634#out:1</P>
     <P Name="Points">[20, 0]</P>
     <Branch>
-      <P Name="ZOrder">177</P>
+      <P Name="ZOrder">202</P>
       <P Name="Points">[25, 0]</P>
       <Branch>
-        <P Name="ZOrder">176</P>
+        <P Name="ZOrder">201</P>
         <P Name="Dst">651#in:1</P>
       </Branch>
       <Branch>
-        <P Name="ZOrder">178</P>
+        <P Name="ZOrder">200</P>
         <P Name="Points">[0, -70]</P>
         <P Name="Dst">644#in:1</P>
       </Branch>
       <Branch>
-        <P Name="ZOrder">179</P>
+        <P Name="ZOrder">199</P>
         <P Name="Points">[0, 70]</P>
         <P Name="Dst">637#in:1</P>
       </Branch>
     </Branch>
     <Branch>
-      <P Name="ZOrder">181</P>
-      <P Name="Points">[0, -190; -870, 0; 0, 130]</P>
-      <P Name="Dst">630#in:1</P>
+      <P Name="ZOrder">204</P>
+      <P Name="Points">[0, -190]</P>
+      <P Name="Dst">718#in:2</P>
     </Branch>
   </Line>
   <Line>
@@ -5663,6 +5618,17 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_619.xml
     <P Name="ZOrder">194</P>
     <P Name="Src">622#out:1</P>
     <P Name="Dst">632#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">205</P>
+    <P Name="Src">718#out:1</P>
+    <P Name="Points">[-380, 0; 0, 150]</P>
+    <P Name="Dst">630#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">206</P>
+    <P Name="Src">720#out:1</P>
+    <P Name="Dst">718#in:1</P>
   </Line>
   <Annotation SID="652">
     <P Name="Name">modello 10 freq  motore sinistro 0</P>
@@ -6417,7 +6383,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
   <P Name="Location">[-1, -7, 1707, 1020]</P>
   <P Name="ZoomFactor">30</P>
   <P Name="ReportName">simulink-default.rpt</P>
-  <P Name="SIDHighWatermark">714</P>
+  <P Name="SIDHighWatermark">720</P>
   <Block BlockType="Demux" Name="Demux" SID="566">
     <PortCounts in="1" out="6"/>
     <P Name="Position">[290, 167, 295, 438]</P>
@@ -7800,7 +7766,7 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
       <Array PropName="PersistedApps" Type="Cell" Dimension="0*1"/>
       <P Name="WindowUuid" Class="char">1c802394-4744-4e4e-99b7-ad909079b0f6</P>
     </Object>
-    <P Name="BDUuid" Class="char">cf9f5a68-97f6-4c83-ab29-2a530089778f</P>
+    <P Name="BDUuid" Class="char">d5402557-f7ab-401d-91c7-c6a0cccc8a84</P>
   </Object>
 </WindowsInfo>
 

@@ -51,8 +51,8 @@ __MWOPC_PART_BEGIN__ /metadata/coreProperties.xml
   <dcterms:created xsi:type="dcterms:W3CDTF">2001-07-31T12:07:54Z</dcterms:created>
   <dc:creator>MLevis</dc:creator>
   <cp:lastModifiedBy>Enrico</cp:lastModifiedBy>
-  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-22T18:37:20Z</dcterms:modified>
-  <cp:revision>21.2</cp:revision>
+  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-23T16:43:47Z</dcterms:modified>
+  <cp:revision>21.3</cp:revision>
   <cp:version>R2024b</cp:version>
 </cp:coreProperties>
 
@@ -584,7 +584,7 @@ __MWOPC_PART_BEGIN__ /simulink/blockdiagram.xml
     <ConfigManagerSettings>
       <P Name="ModifiedByFormat">%&lt;Auto&gt;</P>
       <P Name="ModifiedDateFormat">%&lt;Auto&gt;</P>
-      <P Name="ModelVersionFormat">%&lt;AutoIncrement:21.2&gt;</P>
+      <P Name="ModelVersionFormat">%&lt;AutoIncrement:21.3&gt;</P>
     </ConfigManagerSettings>
     <EditorSettings>
       <P Name="LibraryLinkDisplay">none</P>
@@ -3471,6 +3471,12 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_340.xml
     <P Name="GotoTag">dtheta_ff</P>
     <P Name="TagVisibility">global</P>
   </Block>
+  <Block BlockType="From" Name="From fc" SID="550">
+    <P Name="Position">[690, -52, 775, -28]</P>
+    <P Name="ZOrder">100000</P>
+    <P Name="BlockMirror">on</P>
+    <P Name="GotoTag">fc_3166</P>
+  </Block>
   <Block BlockType="Gain" Name="Gain" SID="482">
     <P Name="Position">[375, 515, 405, 545]</P>
     <P Name="ZOrder">100000</P>
@@ -3503,6 +3509,11 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_340.xml
     <P Name="Position">[375, 575, 405, 605]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">ff_on*(tau_3166_load/k_3166_load)</P>
+  </Block>
+  <Block BlockType="Goto" Name="Goto fc" SID="549">
+    <P Name="Position">[570, 728, 655, 752]</P>
+    <P Name="ZOrder">100000</P>
+    <P Name="GotoTag">fc_3166</P>
   </Block>
   <Block BlockType="SubSystem" Name="MATLAB Function" SID="522">
     <PortCounts in="1" out="1"/>
@@ -3540,6 +3551,13 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_340.xml
     <P Name="ZOrder">100000</P>
     <P Name="Inputs">2</P>
     <P Name="DisplayOption">bar</P>
+  </Block>
+  <Block BlockType="Sum" Name="REMOVE FF" SID="548">
+    <PortCounts in="2" out="1"/>
+    <P Name="Position">[600, -60, 630, 20]</P>
+    <P Name="ZOrder">100000</P>
+    <P Name="BlockMirror">on</P>
+    <P Name="IconShape">rectangular</P>
   </Block>
   <Block BlockType="RateLimiter" Name="Rate Limiter2" SID="353">
     <P Name="Position">[110, 370, 140, 400]</P>
@@ -3776,9 +3794,18 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_340.xml
     <P Name="Dst">482#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">314</P>
+    <P Name="ZOrder">358</P>
     <P Name="Src">523#out:1</P>
-    <P Name="Dst">484#in:3</P>
+    <P Name="Points">[15, 0]</P>
+    <Branch>
+      <P Name="ZOrder">314</P>
+      <P Name="Dst">484#in:3</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">359</P>
+      <P Name="Points">[0, 90]</P>
+      <P Name="Dst">549#in:1</P>
+    </Branch>
   </Line>
   <Line>
     <P Name="ZOrder">315</P>
@@ -3841,31 +3868,31 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_340.xml
     <P Name="Dst">351#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">331</P>
+    <P Name="ZOrder">354</P>
     <P Name="Src">354#out:1</P>
     <P Name="Points">[20, 0]</P>
     <Branch>
-      <P Name="ZOrder">328</P>
+      <P Name="ZOrder">353</P>
       <P Name="Points">[25, 0]</P>
       <Branch>
-        <P Name="ZOrder">327</P>
+        <P Name="ZOrder">352</P>
         <P Name="Dst">364#in:1</P>
       </Branch>
       <Branch>
-        <P Name="ZOrder">329</P>
+        <P Name="ZOrder">351</P>
         <P Name="Points">[0, -70]</P>
         <P Name="Dst">490#in:1</P>
       </Branch>
       <Branch>
-        <P Name="ZOrder">330</P>
+        <P Name="ZOrder">350</P>
         <P Name="Points">[0, 70]</P>
         <P Name="Dst">357#in:1</P>
       </Branch>
     </Branch>
     <Branch>
-      <P Name="ZOrder">332</P>
-      <P Name="Points">[0, -190; -870, 0; 0, 130]</P>
-      <P Name="Dst">349#in:1</P>
+      <P Name="ZOrder">355</P>
+      <P Name="Points">[0, -190]</P>
+      <P Name="Dst">548#in:2</P>
     </Branch>
   </Line>
   <Line>
@@ -3929,6 +3956,17 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_340.xml
     <P Name="ZOrder">345</P>
     <P Name="Src">473#out:1</P>
     <P Name="Dst">351#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">356</P>
+    <P Name="Src">548#out:1</P>
+    <P Name="Points">[-380, 0; 0, 150]</P>
+    <P Name="Dst">349#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">357</P>
+    <P Name="Src">550#out:1</P>
+    <P Name="Dst">548#in:1</P>
   </Line>
   <Annotation SID="365">
     <P Name="Name">modello 10 freq  motore sinistro 0</P>
@@ -4002,6 +4040,12 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_412.xml
     <P Name="GotoTag">dphi_ff</P>
     <P Name="TagVisibility">global</P>
   </Block>
+  <Block BlockType="From" Name="From fc" SID="547">
+    <P Name="Position">[690, -52, 775, -28]</P>
+    <P Name="ZOrder">100000</P>
+    <P Name="BlockMirror">on</P>
+    <P Name="GotoTag">fc_3165</P>
+  </Block>
   <Block BlockType="Gain" Name="Gain" SID="477">
     <P Name="Position">[375, 515, 405, 545]</P>
     <P Name="ZOrder">100000</P>
@@ -4034,6 +4078,11 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_412.xml
     <P Name="Position">[375, 575, 405, 605]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">ff_on*(tau_3165_load/k_3165_load)</P>
+  </Block>
+  <Block BlockType="Goto" Name="Goto fc" SID="546">
+    <P Name="Position">[570, 728, 655, 752]</P>
+    <P Name="ZOrder">100000</P>
+    <P Name="GotoTag">fc_3165</P>
   </Block>
   <Block BlockType="SubSystem" Name="MATLAB Function" SID="520">
     <PortCounts in="1" out="1"/>
@@ -4071,6 +4120,13 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_412.xml
     <P Name="ZOrder">100000</P>
     <P Name="Inputs">2</P>
     <P Name="DisplayOption">bar</P>
+  </Block>
+  <Block BlockType="Sum" Name="REMOVE FF" SID="545">
+    <PortCounts in="2" out="1"/>
+    <P Name="Position">[600, -60, 630, 20]</P>
+    <P Name="ZOrder">100000</P>
+    <P Name="BlockMirror">on</P>
+    <P Name="IconShape">rectangular</P>
   </Block>
   <Block BlockType="RateLimiter" Name="Rate Limiter2" SID="421">
     <P Name="Position">[110, 370, 140, 400]</P>
@@ -4307,9 +4363,18 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_412.xml
     <P Name="Dst">477#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">227</P>
+    <P Name="ZOrder">271</P>
     <P Name="Src">521#out:1</P>
-    <P Name="Dst">479#in:3</P>
+    <P Name="Points">[15, 0]</P>
+    <Branch>
+      <P Name="ZOrder">227</P>
+      <P Name="Dst">479#in:3</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">272</P>
+      <P Name="Points">[0, 90]</P>
+      <P Name="Dst">546#in:1</P>
+    </Branch>
   </Line>
   <Line>
     <P Name="ZOrder">228</P>
@@ -4372,31 +4437,31 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_412.xml
     <P Name="Dst">420#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">244</P>
+    <P Name="ZOrder">267</P>
     <P Name="Src">422#out:1</P>
     <P Name="Points">[20, 0]</P>
     <Branch>
-      <P Name="ZOrder">241</P>
+      <P Name="ZOrder">266</P>
       <P Name="Points">[25, 0]</P>
       <Branch>
-        <P Name="ZOrder">240</P>
+        <P Name="ZOrder">265</P>
         <P Name="Dst">431#in:1</P>
       </Branch>
       <Branch>
-        <P Name="ZOrder">242</P>
+        <P Name="ZOrder">264</P>
         <P Name="Points">[0, -70]</P>
         <P Name="Dst">489#in:1</P>
       </Branch>
       <Branch>
-        <P Name="ZOrder">243</P>
+        <P Name="ZOrder">263</P>
         <P Name="Points">[0, 70]</P>
         <P Name="Dst">425#in:1</P>
       </Branch>
     </Branch>
     <Branch>
-      <P Name="ZOrder">245</P>
-      <P Name="Points">[0, -190; -870, 0; 0, 130]</P>
-      <P Name="Dst">418#in:1</P>
+      <P Name="ZOrder">268</P>
+      <P Name="Points">[0, -190]</P>
+      <P Name="Dst">545#in:2</P>
     </Branch>
   </Line>
   <Line>
@@ -4460,6 +4525,17 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_412.xml
     <P Name="ZOrder">258</P>
     <P Name="Src">468#out:1</P>
     <P Name="Dst">420#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">269</P>
+    <P Name="Src">545#out:1</P>
+    <P Name="Points">[-380, 0; 0, 150]</P>
+    <P Name="Dst">418#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">270</P>
+    <P Name="Src">547#out:1</P>
+    <P Name="Dst">545#in:1</P>
   </Line>
   <Annotation SID="432">
     <P Name="Name">modello 10 freq  motore sinistro 0</P>
@@ -4924,7 +5000,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
   <P Name="Location">[-1, -7, 1707, 1020]</P>
   <P Name="ZoomFactor">25</P>
   <P Name="ReportName">simulink-default.rpt</P>
-  <P Name="SIDHighWatermark">544</P>
+  <P Name="SIDHighWatermark">550</P>
   <Block BlockType="Scope" Name="3165" SID="181">
     <PortCounts in="3"/>
     <P Name="Position">[3180, 80, 3270, 260]</P>
@@ -7078,7 +7154,7 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
       <Array PropName="PersistedApps" Type="Cell" Dimension="0*1"/>
       <P Name="WindowUuid" Class="char">31463629-18d8-4007-a89a-197a8a2ec2b5</P>
     </Object>
-    <P Name="BDUuid" Class="char">1b383bbd-5fcc-44bc-b5bc-2cb92e0c9b8d</P>
+    <P Name="BDUuid" Class="char">bc0230eb-e1fb-4979-8a73-8d6d5351e149</P>
   </Object>
 </WindowsInfo>
 
