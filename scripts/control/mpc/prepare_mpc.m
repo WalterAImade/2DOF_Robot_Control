@@ -14,9 +14,9 @@
 %       e_k(1) = contour error (normal to the path), e_k(2) = lag error (along the path)
 
 here = fileparts(mfilename('fullpath'));
-run(fullfile(here, '..', '..', 'parameters.m'));           % l, Vmax, k_*_load, tau_*_load, ...
-addpath(fullfile(here, '..', '..', 'model_id'));           % FK_classic.m, J_classic.m
-addpath(fullfile(here, '..', '..', 'trajectory'));         % genera_traiettoria.m (generate_trajectory)
+run(fullfile(here, '..', '..', 'parameters.m'));                 % l, Vmax, k_*_load, tau_*_load, ...
+addpath(fullfile(here, '..', '..', 'model_id'));                 % FK_classic.m, J_classic.m
+addpath(fullfile(here, '..', '..', 'trajectory'));               % genera_traiettoria.m (generate_trajectory)
 addpath(here);                                             % block functions (mpc_step, kalman_step, refWindow)
 if exist('FK_classic', 'file') ~= 2 || exist('J_classic', 'file') ~= 2
     error('FK_classic / J_classic not found: run scripts/model_id/kinematics.m first.');
@@ -54,17 +54,30 @@ umax = Vmax;            % |u| <= 6 V (same as the Saturation blocks)
 % encoder deg * pi/180 directly  ->  V > 0 gives a negative kinematic angle.
 sgn = [-1, -1];         % [3165 (phi), 3166 (theta)]
 
-% Friction feedforward (static + Coulomb, Stribeck), added to the MPC voltage.
-% Identified from the existing data (2026-11-30):
-%   Vc: multisine tests *_load (fit on the speed, validated on seed 29)
-%   Vs: voltage at breakaway in the PID lab runs (starts from rest, median of 23/33 events)
-% Computed from the REFERENCE speed (no noise, zero at rest); scale < 1 avoids overcompensation.
-ff.scale = 0.5;            % 0 = off, 1 = full identified friction (simulation: 0.5 was best)
-ff.Vc    = [0.09 0.12];    % [V] Coulomb friction  [3165 3166]
-ff.Vs    = [0.34 0.34];    % [V] static friction (breakaway)
-ff.ws    = 0.05;           % [rad/s] Stribeck speed (Vs -> Vc), not well identified
-ff.eps   = 0.02;           % [rad/s] width of the smooth sign (tanh)
-ff.lead  = 2;              % [samples] reference speed taken ahead (actuator delay ~3-4 ms)
+% Friction compensator: SAME law and parameters as the other controllers (parameters.m, section 7)
+%   u_ff = fc_on * ( Vc_ff*tanh(w/w_eps) - bv*w ),  w = reference motor speed, read T_ff ahead
+% Coulomb friction minus the viscous part already contained in the k_load design model
+% (bv = 1/k_load - 1/k_fric). Switched on/off with fc_on, like the other models.
+ff.on   = fc_on;                                  % 1 on, 0 off (parameters.m section 8 / setup)
+ff.Vc   = [Vc_3165_ff, Vc_3166_ff];               % [V] Coulomb friction  [3165 3166]
+ff.bv   = [bv_3165, bv_3166];                     % [V/(rad/s)] viscous correction
+ff.eps  = w_eps;                                  % [rad/s] width of the smooth sign (tanh)
+ff.lead = round(T_ff/Ts);                         % [samples] lead T_ff (loop delay)
+
+% Actuator delay in the prediction model, in samples (used in section 6)
+Nd = round(Td_fric/Ts);                 % Td_fric = 3.5 ms -> 2 samples (0 = no delay)
+
+% Test overrides: changes of ONE run without editing this file. Set in the Command Window, e.g.
+%   mpc_set = 'w.r = 300;'     or     mpc_set = 'N = 100; Nu = 40;'     ('' = baseline B0)
+% Applied here, after all the defaults above; mpc_robot_tests.m saves it with the run.
+if exist('mpc_set', 'var') && ~isempty(mpc_set)
+    eval(mpc_set);
+    ff.on = fc_on;                                % in case mpc_set changed fc_on
+    fprintf('prepare_mpc: test overrides applied: %s\n', mpc_set);
+else
+    mpc_set = '';
+    fprintf('prepare_mpc: baseline settings (no overrides)\n');
+end
 
 %% 2. Cartesian trajectory
 traj = generate_trajectory(shape, Ts, topts);
@@ -133,6 +146,21 @@ B  = blkdiag(Bblk{:});                  % 4x2
 Sq = [1 0 0 0; 0 0 1 0];                % q = Sq*x (extracts the angles)
 nx = 4;  nu = 2;
 
+% Actuator delay in the prediction model (the MPC counterpart of the feedforward lead T_ff
+% of the other controllers): the voltage reaches the motor Nd samples late, so the state is
+% augmented with the last Nd inputs, x = [x_motor; u_{k-Nd}; ...; u_{k-1}].
+% The MPC then plans every voltage Nd steps before it is needed (more robust, better tracking).
+% Nd is set in section 1 (default round(Td_fric/Ts) = 2, or by mpc_set)
+if Nd > 0
+    nb = nu*Nd;
+    Ad = zeros(nx+nb);  Ad(1:nx,1:nx) = A;  Ad(1:nx, nx+1:nx+nu) = B;   % oldest input drives the motor
+    for i = 1:Nd-1                                                      % shift register
+        Ad(nx+(i-1)*nu+1:nx+i*nu, nx+i*nu+1:nx+(i+1)*nu) = eye(nu);
+    end
+    Bd = zeros(nx+nb, nu);  Bd(nx+nb-nu+1:end, :) = eye(nu);            % newest input enters last
+    A = Ad;  B = Bd;  Sq = [Sq, zeros(nu, nb)];  nx = nx + nb;
+end
+
 %% 7. Prediction matrices:  X = Phi*x_k + Gamma*U,   Qpred = Sbar*X
 % X = [x_{k+1}; ...; x_{k+N}]  (4N x 1),  U = [u_k; ...; u_{k+Nu-1}]  (2Nu x 1)
 Phi   = zeros(nx*N, nx);
@@ -186,7 +214,7 @@ fprintf('Kalman: |eig(A - L C A)| max = %.4f (must be < 1)\n', ...
 mpc = struct('Ts', Ts, 'N', N, 'Nu', Nu, 'A', A, 'B', B, 'Sq', Sq, ...
              'Phi', Phi, 'Gamma', Gamma, 'Sbar', Sbar, 'Fq', Fq, 'Gq', Gq, ...
              'Dm', Dm, 'E0', E0, 'umax', umax, 'w', w, 'qp_iter', 15, ...
-             'sgn', sgn, 'k', k_mod, 'tau', tau_mod);
+             'sgn', sgn, 'k', k_mod, 'tau', tau_mod, 'Nd', Nd);
 ref = struct('t', traj.t, 'n', n, 'p', traj.p, 'tg', traj.tg, 'nr', traj.nr, ...
              'q', q_ref, 'qd', qd_ref, 'qdd', qdd_ref, ...
              'Jflat', reshape(J_ref, 4, []), ...            % [J11; J21; J12; J22]
