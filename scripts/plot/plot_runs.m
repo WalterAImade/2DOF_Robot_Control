@@ -1,6 +1,6 @@
-function R = plot_runs(runs, traj_id, t_skip, opt)
+function R = plot_runs(runs, ptraj, t_skip, opt)
 % PLOT_RUNS  Errors and voltages of saved runs along the path (shapes highlighted), plus a
-%            runs_stats_<date>.txt report that pp_tune_analyze.m reads like a pp_tune report.
+%            runs_stats_<date>.txt report that pp_tune_analyze.m reads.
 %
 % HOW TO USE (any run saved by run_and_save: simulation or robot, PID or PP)
 %   runs = {
@@ -9,10 +9,11 @@ function R = plot_runs(runs, traj_id, t_skip, opt)
 %     'CNC_pp_obs_B0_20261201_160000_7.mat',   'PP',   'B0 robot',  [28 1.5 0.25 2.5]
 %     'CNC_pid_ff_wc40_20261201_150000_7.mat', 'PID',  'PID robot', []
 %   };
-%   plot_runs(runs)                    % benchmark path (traj_id = 7), analysis from 1.5 s
-%   plot_runs(runs, 7, 2.0)            % other start of the analysis
-%   R = plot_runs(runs, 7, 1.5, struct('write', false))   % no stats file
-%   plot_runs(runs, 7, 0, struct('zoom', 'auto'))   % + voltages zoom (ringing), or [t0 t1]
+%   plot_runs(runs)                    % benchmark path (prova_finale), analysis from 1.5 s
+%   plot_runs(runs, 'prova_finale', 2.0)   % other start of the analysis
+%   R = plot_runs(runs, 'prova_finale', 1.5, struct('write', false))   % no stats file
+%   plot_runs(runs, 'prova_finale', 0, struct('zoom', 'auto'))   % + voltages zoom (ringing), or [t0 t1]
+% ptraj: path of the runs, a name of genera_traiettoria.m or its struct (default 'prova_finale')
 % runs: same rows as validate_controllers.m ({file, type, label}); the 4th column is optional:
 %   the design parameters, used only as x axis by pp_tune_analyze (the margins are always
 %   computed from the gains saved in the file). Old 2-column lists {file, label} also work.
@@ -24,23 +25,23 @@ function R = plot_runs(runs, traj_id, t_skip, opt)
 %     observer poles (PP)
 %   DATA (from the logged signals, after t_skip):
 %     tracking |p - p_des| at the same instant, contour = distance from the desired path,
-%     RMS and max over the whole run, per speed level (pp_laps.m) and per shape;
+%     RMS and max over the whole run, per speed level (errors_per_level, below) and per shape;
 %     peak |u| and RMS of u above 20 Hz (measured chatter)
 % FIGURES: tracking + contour error along the time; voltages of both motors. Every shape
 %   (circle, square, rhombus, eight) is shaded and named, dotted lines = new speed level.
-% REPORT: data/<sim|lab>/runs_stats_<date>_<time>.txt (folder of the first run), same format
-%   as pp_tune: open it with pp_tune_analyze.m (study_file = its name) to rank the runs.
+% REPORT: data/<sim|lab>/runs_stats_<date>_<time>.txt (folder of the first run):
+%   open it with pp_tune_analyze.m (study_file = its name) to rank the runs.
 
-if nargin < 2 || isempty(traj_id), traj_id = genera_traiettoria('prova_finale'); end   % benchmark path
+if nargin < 2 || isempty(ptraj), ptraj = 'prova_finale'; end                          % benchmark path
+if ischar(ptraj) || isstring(ptraj), ptraj = genera_traiettoria(char(ptraj)); end    % name -> path
 if nargin < 3 || isempty(t_skip),  t_skip  = 1.5; end
 if nargin < 4, opt = struct(); end
 def = struct('write', true, 'zoom', [], 'Td', 0.001 + 0.0035, 'Ts', 0.002, 'N_pid', 100, 'f_hf', 20, ...
-             'lim', [6; 60; 1.6; 0.25; 10; 40; 6]);   % same order as pp_tune / pole_place
+             'lim', [6; 60; 1.6; 0.25; 10; 40; 6]);   % same order as the table of pole_place.m
 fn = fieldnames(def);
 for i = 1:numel(fn), if ~isfield(opt, fn{i}), opt.(fn{i}) = def.(fn{i}); end, end
 here = fileparts(mfilename('fullpath'));                        % .../scripts/plot
-addpath(fullfile(here, '..', 'trajectory'), ...                 % traj_select.m
-        fullfile(here, '..', 'control', 'pole_placement', 'utils'));   % pp_laps.m
+addpath(fullfile(here, '..', 'trajectory'));                    % genera_traiettoria.m
 data = fullfile(here, '..', '..', 'data');
 Vmax = opt.lim(1);
 
@@ -63,7 +64,7 @@ end
 D = [D{:}];
 
 %% 2. Time windows of the shapes and of the speed levels (from the path itself)
-[S, lev_t0] = shape_windows(traj_id);
+[S, lev_t0] = shape_windows(ptraj);
 
 %% 3. Table: errors per run and per shape
 R = struct('run', {}, 'shape', {}, 'con_rms', {}, 'con_max', {}, 'tip_rms', {}, ...
@@ -159,17 +160,17 @@ if ~isempty(opt.zoom)
     end
 end
 
-%% 6. Report runs_stats_<date>.txt (format of pp_tune: read by pp_tune_analyze.m)
+%% 6. Report runs_stats_<date>.txt (read by pp_tune_analyze.m)
 if opt.write
-    write_stats(D, R, S, traj_id, t_skip, opt);
+    write_stats(D, R, S, ptraj, t_skip, opt);
 end
 if nargout == 0, clear R; end
 end
 
 
 %% ---------------- local functions ----------------
-function write_stats(D, R, S, traj_id, t_skip, opt)
-% One block per run, written like a pp_tune design block:
+function write_stats(D, R, S, ptraj, t_skip, opt)
+% One block per run:
 %   ==== NN label   (wn .. rad/s, zeta .., lambda = .. x zeta*wn = .. rad/s, observer ..x = [..] rad/s)
 %   requirement lines (value of motor 3165 and 3166, * = not met)
 %   result, run file, errors all / errors level N / errors shape <name>
@@ -179,7 +180,7 @@ is_min = [false; true; false; false; true; false; true];      % true = value mus
 L = {};
 L{end+1} = sprintf('RUNS_STATS   %s', datestr(now)); %#ok<TNOW1,DATST>
 L{end+1} = sprintf('runs saved by run_and_save, path %s, analysis after t_skip = %g s, %d runs', ...
-                   path_name(traj_id), t_skip, numel(D));
+                   path_name(ptraj), t_skip, numel(D));
 L{end+1} = sprintf('MODEL from the saved gains, loop with delay Td = %g ms; peak voltage = measured max|u|', 1e3*opt.Td);
 L{end+1} = '';
 L{end+1} = 'REQUIREMENTS';
@@ -212,7 +213,7 @@ for k = 1:numel(D)
     r = R(strcmp({R.run}, d.label) & strcmp({R.shape}, 'all'));
     L{end+1} = sprintf('    errors all     : con RMS %.3f max %.3f | tip RMS %.3f max %.3f mm | joint NaN / NaN deg | HF %.3f V', ...
                        r(1).con_rms, r(1).con_max, r(1).tip_rms, r(1).tip_max, r(1).hf);
-    E = pp_laps(d, traj_id);                         % per speed level (1 = slow laps)
+    E = errors_per_level(d, ptraj);                         % per speed level (1 = slow laps)
     for j = 1:numel(E)
         L{end+1} = sprintf('    errors level %d : con RMS %.3f max %.3f | tip RMS %.3f max %.3f mm   (speeds %s)', ...
                            E(j).level, E(j).con_rms, E(j).con_max, E(j).tip_rms, E(j).tip_max, ...
@@ -362,16 +363,68 @@ for s = [-1 0]                                   % segment before and after the 
 end
 end
 
-function [S, lev_t0] = shape_windows(traj_id)
-% Time window of every shape and start of every speed level, asked to the path itself:
-% traj_select(-1 - i, id) = [speed, start, end, shape code] of level i (paths with levels).
-names = {'square', 'circle', 'rhombus', 'eight'};          % shape codes of traj_sequence.m
+function E = errors_per_level(d, ptraj)
+% Tip errors of one run split by SPEED LEVEL of the path (slow, medium, fast laps).
+%   d       = signals of a run after t_skip (read_run): the fields .t, .tip and .con are used
+%   ptraj = path (struct of genera_traiettoria)
+%   E(j)    = level j of every shape (1 = slowest): .level, .speeds (one per shape),
+%             .con_rms, .con_max, .tip_rms, .tip_max [mm]; E is empty if the path has no levels
+%
+% WHY BY LEVEL
+%   slow laps : small accelerations, the voltage is mostly friction -> the error is made at
+%               the velocity reversals; it depends on the friction feedforward and on the SLOW
+%               poles (integral pole lambda, slow pole of the pair)
+%   fast laps : the voltage is mostly inertia and back-EMF -> the error is a lag; it depends on
+%               the BANDWIDTH (wn, fast pole) and is limited by the 4.5 ms delay
+%   Splitting the error shows which of the two a parameter changes.
+%
+% HOW THE LEVELS ARE FOUND
+%   path_laps (below) lists the laps of the whole run (speed, start, end, shape code). Laps of the
+%   same shape are consecutive, so the position inside its shape (1, 2, 3, ...) is the level.
+E = struct('level', {}, 'speeds', {}, 'con_rms', {}, 'con_max', {}, 'tip_rms', {}, 'tip_max', {});
+Lv = path_laps(ptraj);  nLev = numel(Lv);
+if nLev == 0 || isempty(d.t), return; end
+
+lvl = zeros(size(d.t));          % level of every sample (0 = not in a lap)
+spd = {};                        % speeds of each level, one per shape
+prev = NaN;  j = 0;
+for i = 1:nLev
+    if ~isequal(Lv(i).code, prev), j = 1; prev = Lv(i).code; else, j = j + 1; end   % new shape: restart at 1
+    lvl(d.t >= Lv(i).t0 & d.t < Lv(i).t1) = j;
+    if numel(spd) < j, spd{j} = []; end
+    spd{j}(end+1) = Lv(i).speed;
+end
+
+for j = 1:max(lvl)
+    k = lvl == j;
+    if ~any(k), continue; end
+    E(end+1) = struct('level', j, 'speeds', spd{j}, ...
+                      'con_rms', rms_(d.con(k)), 'con_max', max(d.con(k)), ...
+                      'tip_rms', rms_(d.tip(k)), 'tip_max', max(d.tip(k))); %#ok<AGROW>
+end
+end
+
+function L = path_laps(ptraj)
+% Laps of the path, from the table of laps ptraj.fasi of genera_traiettoria:
+% L(i).speed [laps/s], .t0, .t1 [s], .code (1 square, 2 circle, 3 rhombus, 4 eight, 5 other).
+% Empty L = path without laps (one shape at one speed).
+L = struct('speed', {}, 't0', {}, 't1', {}, 'code', {});
+F = ptraj.fasi;  F = F([F.giro] > 0);
+names = {'quadrato', 'cerchio', 'rombo', 'otto'};
+for i = 1:numel(F)
+    c = find(strcmp(names, F(i).gruppo), 1);  if isempty(c), c = 5; end
+    L(i) = struct('speed', 1/F(i).periodo, 't0', F(i).t_ini, 't1', F(i).t_fin, 'code', c);
+end
+end
+
+function [S, lev_t0] = shape_windows(ptraj)
+% Time window of every shape and start of every speed level, from the laps of the path
+% (path_laps: speed, start, end, shape code of every lap). A path without laps is one window.
+names = {'square', 'circle', 'rhombus', 'eight'};          % shape codes of path_laps
 S = struct('name', {}, 't0', {}, 't1', {});  lev_t0 = [];
-Lv = traj_levels(traj_id);  nLev = numel(Lv);
+Lv = path_laps(ptraj);  nLev = numel(Lv);
 if nLev == 0
-    [~, t_lap, ~, ~, t_end] = traj_select(-1, traj_id);                                                % one shape, one speed
-    single = {'square', 'square', 'circle', 'triangle', 'star', 'rhombus', 'sequence', 'eight'};
-    S(1) = struct('name', single{min(traj_id, end)}, 't0', t_lap, 't1', t_end);
+    S(1) = struct('name', ptraj.nome, 't0', 0, 't1', ptraj.durata);                           % one shape, one speed
     return
 end
 for i = 1:nLev
@@ -441,6 +494,6 @@ p = x(max(1, min(numel(x), round(q/100*numel(x)))));
 end
 
 function n = path_name(tr)
-% name of the path: genera_traiettoria struct or traj_id of traj_select
-if isstruct(tr), n = tr.nome; else, n = sprintf('traj_id = %d', tr); end
+% name of the path (struct of genera_traiettoria)
+n = tr.nome;
 end

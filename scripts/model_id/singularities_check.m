@@ -210,11 +210,10 @@ legend('Location', 'best');
 
 %% 8. Tested path inside the safety region (choose the path here)
 % traj_sel: any path of scripts/trajectory
-%   - a path file, function of time:  'square_single', 'circle_single', 'traj_sequence', ...
-%     (every file [x, y, vx, vy, ax, ay] = name(t) of the folder; t < 0 = query, x = length)
-%   - its number of traj_select.m:    1 .. 9
 %   - a path of genera_traiettoria:   'prova_finale', 'saturazione_figure', ... or a cell
 %                                     with options, e.g. {'quadrato', 'lato', 0.1}
+%   - a path file, function of time:  'prova_finale' (prova_finale.m) or any file
+%     [x, y, vx, vy, ax, ay] = name(t) of the folder; t = -1 = query, x = length of the path
 % Checks: the joints stay in the safe square |phi|, |theta| <= q_safe (section 5b) and in
 % the singularity-free region around home (S1, S2, P keep their sign of home: S1 = S2 = P = 1).
 traj_sel   = 'prova_finale';
@@ -365,14 +364,11 @@ end
 
 
 function tr = load_path(sel)
-% Tip path as a struct with t, x, y, nome, durata. sel = number of traj_select.m, name of
-% a path file of scripts/trajectory ([x, y, vx, vy, ax, ay] = name(t), t < 0 = query:
-% x = length of the path) or name / cell of options of genera_traiettoria.
+% Tip path as a struct with t, x, y, nome, durata. sel = name of a path file of
+% scripts/trajectory ([x, y, vx, vy, ax, ay] = name(t), t = -1 = query: x = length of the
+% path) or name / cell of options of genera_traiettoria.
 Ts = 0.002;
-if isnumeric(sel)
-    f = @(t) traj_select(t, sel);
-    name = sprintf('traj_select %d', sel);
-elseif (ischar(sel) || isstring(sel)) && exist(char(sel), 'file') == 2 ...
+if (ischar(sel) || isstring(sel)) && exist(char(sel), 'file') == 2 ...
         && nargin(char(sel)) == 1 && nargout(char(sel)) == 6
     f = str2func(char(sel));
     name = char(sel);

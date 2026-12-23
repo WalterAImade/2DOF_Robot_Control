@@ -3,7 +3,7 @@ function fname = run_and_save(model, do_run)
 % and saves every To Workspace signal as  <signal>_<model>_<yyyymmdd>_<HHMMSS>_traj<id>
 % both in the base workspace and in <repo>/data/sim/<model>_<yyyymmdd>_<HHMMSS>_traj<id>.mat
 % (simulation) or <repo>/data/lab/... (QUARC model in external mode = bench run).
-% <id> = traj_id of the base workspace, the path the model ran (traj_select.m numbers);
+% <id> = traj_id of the base workspace (7 by default), appended to the name of the run;
 % without traj_id the name ends after the time, as before.
 %
 %   run_and_save('Model_pp_obs')          simulation: runs sim() and saves
@@ -64,7 +64,7 @@ function fname = run_and_save(model, do_run)
 
     % ---- tag and name length check ----
     stamp = datestr(now, 'yyyymmdd_HHMMSS');  %#ok<TNOW1,DATST>
-    % trajectory of the run: traj_id of the base workspace (read by the trajectory block)
+    % path of the run: traj_id of the base workspace (only used in the file name)
     traj_id = [];
     if evalin('base', 'exist(''traj_id'', ''var'')')
         traj_id = evalin('base', 'traj_id');

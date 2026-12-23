@@ -1,19 +1,20 @@
 %% CHECK TRAJECTORY - joint angles, speeds and voltage of a path, before running it
 %
-% Runs the path function in MATLAB and the selected Simulink model, converts the tip path
-% into joint angles with the inverse kinematics of the four-bar linkage and checks:
+% Takes the path of the final test (prova_finale.m, defined in genera_traiettoria.m), converts
+% the tip path into joint angles with the inverse kinematics of the four-bar linkage, runs the
+% selected Simulink model on THAT path and checks:
 %   - joint angles inside the WORKING REGION: the region of joint space around home that
 %     contains no singularity (same factors as model_id/singularities_check.m). Not the
 %     square |phi|,|theta| < 24.4 deg: phi = -28, theta = 5 is valid if it is far from the
 %     singular curves. Warning when the path gets closer than q_margin_warn to one.
 %   - joint speed and acceleration, feedforward voltage (MATLAB estimate)
 %   - from the simulation: peak voltage, time in saturation, tip tracking error
-%   - the "speed" that gives each target feedforward voltage (to write in the path function)
+%   - the lap time that gives each target feedforward voltage (to write in genera_traiettoria.m)
 % Theory: the motor model is tau*q'' + q' = k*u, so the feedforward is
 %   u_ff = |q' + tau*q''|/k + Vc.
 % A lap run s times faster has q' x s and q'' x s^2:  u_ff(s) = |s*q' + s^2*tau*q''|/k + Vc.
 % MATH STEPS OF THE SCRIPT:
-% 1. Lap time and simulation length, asked to the path function (t < 0).
+% 1. Laps and simulation length, asked to the path function (t < 0): one level per lap.
 % 2. Tip path (position, velocity, acceleration) from the path function.
 % 3. Inverse kinematics (Newton) -> joint angles and speeds; acceleration by differences.
 %    3b. Working region: singularity factors S1, S2, P of every sample must keep the sign
@@ -21,12 +22,11 @@
 %    from the nearest singular curve gives the margin in degrees.
 % 4. Feedforward voltage with the SAME k, tau, Vc as the Simulink feedforward blocks.
 % 5. Summary of angles, speeds and voltages.
-% 6. Simulink run (stop time = simulation length), voltage and tracking of the laps.
-% 7. Speeds for the target voltages (bisection on the formula above).
-
-% traj_id (numbers of traj_select.m, table in README.md):
-% 1 square, 2 square speed levels, 3 circle, 4 triangle, 5 star, 6 rhombus,
-% 7 benchmark traj_sequence, 8 figure eight, 9 Kalman filter data
+% 6. Simulink run on the same path (traj_ref = the path above, stop time = simulation length),
+%    voltage and tracking of the laps.
+% 7. Lap times for the target voltages (bisection on the formula above).
+% To check another path: write its file like prova_finale.m ([x, y, vx, vy, ax, ay] = f(t),
+% t < 0 = query of the laps) and put its name in "traj" below.
 
 clear; clc; close all
 % the path files (this folder) on the MATLAB path before any @function handle is made
@@ -36,14 +36,12 @@ addpath(this);
 root = fullfile(this, '..', '..');      % repository root: the paths below work from any folder
 
 %% 1. Settings
-traj_id = 7;   
-
-traj   = @(t) traj_select(t, traj_id);   % the same function the Simulink block calls
+traj   = @prova_finale;         % path function (scripts/trajectory/prova_finale.m)
 Ts     = 0.002;                 % [s] sample time
 q_margin_warn = 4;              % [deg] warning when the path gets closer than this to a
                                 %       singularity (margin for the tracking error)
 sing_step = 0.25;               % [deg] grid step used to find the singular curves
-u_targets = [3 6];        % [V] peak motor voltages wanted: section 7 prints the speeds
+u_targets = [3 6];        % [V] peak motor voltages wanted: section 7 prints the lap times
 stop_from_path = true;          % true : simulate exactly the whole path (Stop Time = path length,
                                 %        this run only, the model is not saved)
                                 % false: keep the Stop Time saved in the model
@@ -53,6 +51,7 @@ controller_setup = fullfile(root, 'scripts', 'control', 'pole_placement', 'pole_
                                 % '' = simulate with the variables already loaded
 % Assumption: phi = motor 3165, theta = motor 3166.
 model_file = fullfile(root, 'slx', [model_name '.slx']);
+
 run(fullfile(root, 'scripts', 'parameters.m'));    % geometry l, Vmax, Vc, *_load
 if ~isempty(controller_setup)
     run_controller_setup(controller_setup);
@@ -70,7 +69,7 @@ else
     Vc  = [Vc_3165,       Vc_3166];
 end
 
-% lap time and simulation length, asked to the path function itself (t < 0 = query)
+% laps and simulation length, asked to the path function itself (t < 0 = query)
 [t_end, t0, T_lap, speed_now, t_laps_end, nLev] = traj(-1);
 nLev   = max(nLev, 1);                     % one-speed paths answer 0
 t_tail = t_end - t_laps_end;               % [s] still time after the last lap
@@ -85,7 +84,7 @@ end
 n_laps = round((lev(1, 3) - lev(1, 2))/T_lap);   % laps per level
 T_lev  = (lev(:, 3) - lev(:, 2))/n_laps;         % [s] lap time of every level
 fprintf('\n========== WORKSPACE LOADED ==========\n');
-fprintf('Path: %d level(s), %d lap(s) each\n', nLev, n_laps);
+fprintf('Path %s: %d level(s), %d lap(s) each\n', func2str(traj), nLev, n_laps);
 for i = 1:nLev
     fprintf('  level %d %-8s: speed %5.2f, lap %.2f s, from %5.2f to %5.2f s\n', ...
             i, shape_name(lev(i, 4)), lev(i, 1), T_lev(i), lev(i, 2), lev(i, 3));
@@ -171,10 +170,17 @@ if t_stop < t_laps_end
 else
     fprintf('\n');
 end
+% The model reads its path from the base variable traj_ref (From Workspace block): give it the
+% path checked above (so Simulink and MATLAB use the same one) and put the old one back after.
+had_ref = evalin('base', 'exist(''traj_ref'', ''var'')') == 1;
+old_ref = [];
+if had_ref, old_ref = evalin('base', 'traj_ref'); end
+assignin('base', 'traj_ref', [t, P, Vt, At]);           % [t x y vx vy ax ay]
+ref_cleanup = onCleanup(@() restore_traj_ref(had_ref, old_ref));
 setappdata(0, 'run_and_save_active', true);
 sim_cleanup = onCleanup(@() setappdata(0, 'run_and_save_active', false));
 simOut = sim(model_name, 'ReturnWorkspaceOutputs', 'on');
-clear sim_cleanup
+clear sim_cleanup ref_cleanup
 setappdata(0, 'run_and_save_active', false);
 sim_t = simOut.get('u_3165').Time;
 u_total = [sim_ts(simOut, 'u_3165', sim_t), sim_ts(simOut, 'u_3166', sim_t)];
@@ -224,8 +230,9 @@ fprintf('u_ff = feedforward (MATLAB); peak u = feedforward + feedback (limit %g 
 %% 7. Speeds that give the target feedforward voltages, for EVERY shape of the path
 % Reference of a shape = the first lap of its slowest level (speed v_ref). A lap run s times
 % faster gives u_ff(s) = |s*q' + s^2*tau*q''|/k + Vc with q', q'' of the reference lap.
-% u_ff grows with s: a bisection finds s for each target; speed = s*v_ref (absolute value,
-% to write in the path file: "speed" of a *_single file, or a row of "speeds").
+% u_ff grows with s: a bisection finds s for each target; speed = s*v_ref [laps/s], i.e. the
+% lap time to write in genera_traiettoria.m (periods of case 'prova_finale'). It assumes the
+% lap is only scaled in time, so it is an estimate: run the check again after the change.
 codes = unique(lev(:, 4), 'stable');                       % shapes in order of appearance
 fprintf('\n========== SPEED FOR A TARGET MOTOR VOLTAGE (approx.) ==========\n');
 for g = 1:numel(codes)
@@ -247,22 +254,13 @@ for g = 1:numel(codes)
             v_ref, peak(1));
     fprintf('%10s %8s %9s\n', 'peak [V]', 'speed', 'lap [s]');
     fprintf('%10.1f %8.2f %9.2f\n', [u_targets; v_need; T_need]);
-    if codes(g) > 0
-        fprintf('  row "%s" of speeds in traj_sequence.m:  %s\n', shape_name(codes(g)), ...
-                mat2str(round([v_ref, v_need], 2)));
-    else
-        fprintf('  as a speeds list (first = reference):  %s\n', mat2str(round([v_ref, v_need], 2)));
-    end
+    fprintf('  lap times [s] (reference first), periods for genera_traiettoria.m:  %s\n', ...
+            mat2str(round([T_lev(j), T_need], 2)));
 end
 fprintf('(feedforward peak of the worse motor; the feedback adds a little on top)\n');
-fprintf('After changing speeds, run again: STOP TIME TO SET is printed at the top.\n');
+fprintf('After changing the periods, run again: STOP TIME TO SET is printed at the top.\n');
 
-% name of the tested trajectory (numbers of traj_select.m)
-traj_names = {'square_single', 'square_speeds', 'circle_single', 'triangle_single', ...
-              'star_single', 'rhombus_single', 'traj_sequence', 'eight_single', 'kf_data_collection'};
-if traj_id >= 1 && traj_id <= numel(traj_names), tname = traj_names{traj_id};
-else, tname = 'unknown'; end
-fprintf('\n========== TRAJECTORY TESTED: %s (traj_id = %d) ==========\n', tname, traj_id);
+fprintf('\n========== TRAJECTORY TESTED: %s ==========\n', func2str(traj));
 
 %% 8. Plots
 figure('Name', 'Trajectory check - Simulink results', 'Color', 'w');
@@ -432,10 +430,16 @@ run(setup_file);
 end
 
 function n = shape_name(code, default)
-% Name of a shape code of traj_sequence.m (0 = path with one shape)
+% Name of a shape code of prova_finale.m (1 square, 2 circle, 3 rhombus, 4 eight)
 names = {'square', 'circle', 'rhombus', 'eight'};
 if code >= 1 && code <= numel(names), n = names{code};
+elseif code == 5, n = 'other';
 elseif nargin > 1, n = default;
 else, n = '';
 end
+end
+
+function restore_traj_ref(had, ref)
+% Put the variable traj_ref of the base workspace back as it was before the check.
+if had, assignin('base', 'traj_ref', ref); else, evalin('base', 'clear traj_ref'); end
 end

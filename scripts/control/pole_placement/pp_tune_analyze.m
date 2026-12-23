@@ -1,10 +1,9 @@
 %% PP_TUNE_ANALYZE - plot the designs of a report against the parameter you changed and rank them
 %
 % WHAT IT DOES
-%   1. Reads a report: pp_tune.m (data/sim/pp_tune_<date>_<time>.txt, simulated designs) or
-%      plot_runs.m (data/<sim|lab>/runs_stats_<date>_<time>.txt, any saved runs: robot or
-%      simulation, PP or PID). For every design: parameters, requirement values (both motors),
-%      errors (whole run, per speed level).
+%   1. Reads a report written by plot_runs.m (data/<sim|lab>/runs_stats_<date>_<time>.txt, any
+%      saved runs: robot or simulation, PP or PID). For every design: parameters, requirement
+%      values (both motors), errors (whole run, per speed level).
 %   2. Keeps the designs you choose (pick, section 1).
 %   3. Prints one table and draws three figures, with the parameter that changes between the
 %      chosen designs on the x axis (observer factor, wn, zeta or ifac):
@@ -30,28 +29,42 @@
 %             -> friction feedforward and SLOW poles (integral lambda, slow pole of the pair)
 %   last      fast laps: the error is a lag -> BANDWIDTH (wn, fast pole), limited by the delay
 %
-% Reports written before the error lines existed: the errors are computed again from the .mat
-% run files (utils/pp_metrics.m, utils/pp_laps.m), if they are still in data/sim.
+% A report without error lines (written by an old version) shows NaN errors: write it again
+% with plot_runs.m.
+%
+% STEP OF pp_robot_tests.m (section 6a): with step_ids (settings below, given in an_over) the
+% report is built here from the newest saved run of every id: plot_runs.m writes the margins
+% and the errors of the runs in a runs_stats_<date>_<time>.txt, which is then analysed as in
+% steps 1-5 above. Table, ranking and figures go to analysis_runs_stats_<...>/ (folder in
+% pp_out_dir); with step_zoom the figure "Voltages zoom" is saved there too.
 
-% keep the lab-session variables (run list T, ...) and an_over (settings given from a txt)
-clearvars -except T fl fs root fc_on d_amp_3165 d_amp_3166 run_label traj traj_ref an_over pp_*
+% keep the lab-session variables (the same ones pole_place.m keeps, so a step analysed in the
+% middle of pp_robot_tests.m does not break the next run) and an_over (settings given from
+% outside)
+clearvars -except T fl fs root mdl ff_on fc_on d_amp_3165 d_amp_3166 d_time T_ff run_label traj traj_ref an_over pp_*
 clc; close all
 this     = fileparts(mfilename('fullpath'));                       % .../pole_placement
-addpath(fullfile(this, 'utils'), fullfile(this, '..', '..', 'trajectory'), ...
+addpath(fullfile(this, '..', '..', 'trajectory'), ...      % genera_traiettoria.m
         fullfile(this, '..', '..', 'plot'));                  % plot_runs.m
 data_dir = fullfile(this, '..', '..', '..', 'data');               % .../data (sim, lab)
 
 %% 1. Settings (the only lines to change)
-study_file = 'pp_tune_ff2.txt';
-pick       = [];            % lead 4.5/6/7.5 ms x scale 0.5/0.75
+study_file = '';            % report to read (name or path); '' = the newest runs_stats_*.txt
+pick       = [];            % designs to keep (numbers in the report); [] = all
 x_param    = 'design';
 time_plot  = false;    % true: errors and voltages along the run, from the .mat files (if present)
 time_zoom  = [];       % with time_plot: extra figure "Voltages zoom" (every sample, both motors)
                        % in a short window, where ringing is visible: [t0 t1] in s, or 'auto' =
                        % first 1.5 s of the fastest laps of the first shape; [] = no zoom.
                        % Use few designs (2-4): the curves overlap.
-t_skip     = 0;    % [s]  used only to recompute errors of old reports / the time plot
-f_hf       = 20;     % [Hz] same
+t_skip     = 0;    % [s]  start of the analysis of the time plots (time_plot)
+
+% one step of pp_robot_tests.m (given in an_over, never edited here); step_ids = {} : no step
+step_ids   = {};      % ids of the runs of the step, e.g. {'T08', 'T09', 'T10'}
+step_tests = [];      % struct array of the tests (pp_all of pp_robot_tests.m): .id .wn .zeta .ifac .p_obs
+step_src   = 'sim';   % 'sim' (data/sim, Model_pp_obs) or 'lab' (data/lab, CNC_pp_obs)
+step_traj  = [];      % benchmark path, genera_traiettoria('prova_finale')
+step_zoom  = [];      % [] none, 'auto' or [t0 t1] [s]: also the figure "Voltages zoom" (ringing)
 
 % settings given from the command window (pp_robot_session.txt): they replace the lines
 % above, e.g.  an_over = struct('study_file', '', 'x_param', 'pobs', 'time_plot', true);
@@ -61,16 +74,19 @@ if exist('an_over', 'var') && isstruct(an_over)
     clear an_over f i                     % used once
 end
 
+%% 1b. Step of pp_robot_tests.m: the report is made from the saved runs
+if ~isempty(step_ids)
+    [step_runs, study_file] = run_stats(step_tests, step_ids, step_src, step_traj, data_dir);
+    pick = [];  time_plot = false;  time_zoom = [];
+end
+
 %% 2. Read the report
 rep_file = find_report(study_file, data_dir);
 rep_dir  = fileparts(rep_file);
 txt = splitlines(fileread(rep_file));
-tok = regexp(strjoin(txt, newline), 'path ptraj = (\d+)', 'tokens', 'once');
-if ~isempty(tok), ptraj = str2double(tok{1});                 % old reports: traj_select path
-else
-    tok = regexp(strjoin(txt, newline), 'path (\w+),', 'tokens', 'once');
-    evalc('ptraj = genera_traiettoria(tok{1});');            % path of genera_traiettoria
-end
+tok = regexp(strjoin(txt, newline), 'path (\w+),', 'tokens', 'once');
+assert(~isempty(tok), 'No "path <name>," in the report: write it again with plot_runs.m.');
+evalc('ptraj = genera_traiettoria(tok{1});');                % path of genera_traiettoria
 D = read_report(txt);
 fprintf('Report %s: %d designs\n', rep_file, numel(D));
 
@@ -87,14 +103,9 @@ D = D(sel);
 
 % run files: full path (runs_stats) or name in data/sim, data/lab ('' if not found)
 for k = 1:numel(D), D(k).file = run_path(D(k).file, rep_dir, data_dir); end
-% errors missing in the report (old reports): compute them from the run files
-for k = 1:numel(D)
-    if isnan(D(k).all(1)) && ~isempty(D(k).file)
-        [m, sig] = pp_metrics(D(k).file, t_skip, f_hf);
-        E = pp_laps(sig, ptraj);
-        D(k).all = [m(5), m(6), m(3), m(4)];   D(k).hf = m(7);
-        D(k).lev = [[E.con_rms]; [E.con_max]; [E.tip_rms]; [E.tip_max]].';
-    end
+% errors missing in the report (old versions): they stay NaN in the tables
+if any(arrayfun(@(d) isnan(d.all(1)), D))
+    warning('Some designs have no error lines: write the report again with plot_runs.m.');
 end
 
 %% 4. x axis: the parameter that changes between the chosen designs
@@ -107,7 +118,7 @@ if strcmp(x_param, 'auto')
     % when wn, zeta or ifac change, the observer columns only follow them (fixed factor ->
     % pole moves; fixed pole -> factor moves): they are not the parameter you changed
     if any(vr(2:4)), vr([1 5]) = false; elseif vr(1), vr(5) = false; end
-    % step 3 (pp_tune 'pairs'): every design has its own zeta and wn only follows it
+    % step 3: every design has its own zeta and wn only follows it (wn re-solved for the same wc)
     if vr(2) && vr(3) && ~vr(4) && numel(unique(P(:, 3))) == size(P, 1), vr(2) = false; end
     varies = find(vr);
     if numel(varies) == 1, x_param = names{varies}; else, x_param = 'design'; end
@@ -196,7 +207,7 @@ mq = {'PM',    'phase margin [deg] (min of motors)',              'lim_PM',   '>
       'wc_hi', 'crossover wc [rad/s] (max of motors)',            'lim_wc',   '<=';
       'chat',  'predicted chatter [V/count] (max of motors)',     'lim_chat', '<=';
       'pobs',  'fastest observer pole [rad/s]',                   '',         '';
-      'hf',    sprintf('measured voltage above %g Hz [V]', f_hf), '',         ''};
+      'hf',    'measured voltage above 20 Hz [V]',                '',         ''};
 for i = 1:size(mq, 1)
     subplot(2, 3, i);  hold on;  grid on;  box on;
     v = [D.(mq{i, 1})];
@@ -208,7 +219,7 @@ for i = 1:size(mq, 1)
     xlabel(xl);  title(mq{i, 2});
     if strcmp(x_param, 'design'), set(gca, 'XTick', x, 'XTickLabel', [D.num]); end
 end
-sgtitle('Margins with the 4.5 ms delay (pp\_core) and measured chatter');
+sgtitle('Margins with the 4.5 ms delay and measured chatter');
 
 %% 9. Figures along the run: errors and voltages, shapes highlighted (needs the .mat files)
 % plot_runs.m (scripts/plot) draws tracking + contour error in one figure and the two
@@ -241,11 +252,15 @@ for k = 1:numel(figs)
     end
 end
 fprintf('\nTable and figures saved in %s\n', out_dir);
+pp_out_dir = out_dir;                     % read by pp_robot_tests.m
+if ~isempty(step_ids) && ~isempty(step_zoom)
+    run_zoom(step_runs, step_traj, step_zoom, out_dir);
+end
 
 
 %% ---------------- local functions ----------------
 function D = read_report(txt)
-% One struct per design block "==== NN label (...)" of the pp_tune report.
+% One struct per design block "==== NN label (...)" of the report (written by plot_runs.m).
 D = struct('num', {}, 'label', {}, 'wn', {}, 'zeta', {}, 'ifac', {}, 'obs', {}, 'pobs', {}, ...
            'PM', {}, 'Ms', {}, 'wc', {}, 'wc_hi', {}, 'chat', {}, 'lim_PM', {}, 'lim_Ms', {}, ...
            'lim_wc', {}, 'lim_chat', {}, 'verdict', {}, 'file', {}, 'all', {}, 'hf', {}, 'lev', {}, ...
@@ -302,16 +317,15 @@ end
 end
 
 function f = find_report(name, data_dir)
-% full path of the report: given name / path, or the newest pp_tune_* / runs_stats_* report
+% full path of the report: given name / path, or the newest runs_stats_* report
 if ~isempty(name)
     for c = {name, fullfile(data_dir, 'sim', name), fullfile(data_dir, 'lab', name)}
         if isfile(c{1}), f = c{1}; return; end
     end
     error('Report not found: %s', name);
 end
-d = [dir(fullfile(data_dir, 'sim', 'pp_tune_*.txt')); dir(fullfile(data_dir, 'sim', 'runs_stats_*.txt'));
-     dir(fullfile(data_dir, 'lab', 'pp_tune_*.txt')); dir(fullfile(data_dir, 'lab', 'runs_stats_*.txt'))];
-assert(~isempty(d), 'No pp_tune_*.txt or runs_stats_*.txt in %s (sim, lab)', data_dir);
+d = [dir(fullfile(data_dir, 'sim', 'runs_stats_*.txt')); dir(fullfile(data_dir, 'lab', 'runs_stats_*.txt'))];
+assert(~isempty(d), 'No runs_stats_*.txt in %s (sim, lab)', data_dir);
 [~, newest] = max([d.datenum]);
 f = fullfile(d(newest).folder, d(newest).name);
 end
@@ -343,5 +357,48 @@ function s = level_name(j, n)
 if j == 1, s = 'level 1 (slow laps)';
 elseif j == n, s = sprintf('level %d (fast laps)', j);
 else, s = sprintf('level %d', j);
+end
+end
+
+
+function [runs, stats] = run_stats(tests, ids, src, traj, data_dir)
+% Newest saved run of every id (data/<src>/pole_placement or data/<src>) and the report
+% runs_stats_<date>_<time>.txt that plot_runs writes next to them (its figures are hidden and
+% closed). runs: {file, type, label, [wn zeta ifac p_obs]} of every run (the input of plot_runs).
+if strcmp(src, 'lab'), model = 'CNC_pp_obs'; else, model = 'Model_pp_obs'; end
+runs = cell(numel(ids), 4);
+for k = 1:numel(ids)
+    d = [dir(fullfile(data_dir, src, 'pole_placement', [model '_' ids{k} '_*.mat'])); ...
+         dir(fullfile(data_dir, src, [model '_' ids{k} '_*.mat']))];
+    assert(~isempty(d), 'No saved %s run of %s: run it first.', src, ids{k});
+    [~, j] = max([d.datenum]);
+    t = tests(strcmp({tests.id}, ids{k}));
+    assert(numel(t) == 1, '%s is not in the test list.', ids{k});
+    runs(k, :) = {fullfile(d(j).folder, d(j).name), 'PP', sprintf('%s %s', ids{k}, src), ...
+                  [t.wn, t.zeta, t.ifac, t.p_obs]};
+    fprintf('%s (%s): %s\n', ids{k}, src, d(j).name);
+end
+vis = get(groot, 'DefaultFigureVisible');
+restore = onCleanup(@() set(groot, 'DefaultFigureVisible', vis)); %#ok<NASGU>
+set(groot, 'DefaultFigureVisible', 'off');
+plot_runs(runs, traj, 0, struct('write', true));
+close(findobj('Type', 'figure', '-regexp', 'Name', 'along the path'));
+st = dir(fullfile(fileparts(runs{1, 1}), 'runs_stats_*.txt'));
+[~, j] = max([st.datenum]);
+stats = fullfile(st(j).folder, st(j).name);
+end
+
+function run_zoom(runs, traj, zoom, out_dir)
+% Figure "Voltages zoom" (ringing of the observer) of the runs of a step, saved in out_dir.
+vis = get(groot, 'DefaultFigureVisible');
+restore = onCleanup(@() set(groot, 'DefaultFigureVisible', vis)); %#ok<NASGU>
+set(groot, 'DefaultFigureVisible', 'off');
+plot_runs(runs, traj, 0, struct('write', false, 'zoom', zoom));
+close(findobj('Type', 'figure', '-regexp', 'Name', 'along the path'));
+hz = findobj('Type', 'figure', 'Name', 'Voltages zoom');
+if ~isempty(hz)
+    print(hz(1), fullfile(out_dir, 'Voltages_zoom.png'), '-dpng', '-r130');
+    savefig(hz(1), fullfile(out_dir, 'Voltages_zoom.fig'));
+    set(hz(1), 'Visible', 'on');
 end
 end

@@ -195,13 +195,14 @@ runs = {
   'CNC_pp_obs_B0_20261201_160000_7.mat',      'PP',   'B0 robot',   [28 1.5 0.25 2.5]
   'CNC_pid_ff_wc40_20261201_150000_7.mat',    'PID',  'PID robot',  []
 };
-plot_runs(runs)                  % benchmark path (traj_id = 7), analysis from t = 1.5 s
-plot_runs(runs, 7, 2.0)          % start the analysis at 2 s
-R = plot_runs(runs, 7, 1.5, struct('write', false));   % table only, no stats file
+plot_runs(runs)                  % benchmark path (prova_finale), analysis from t = 1.5 s
+plot_runs(runs, 'prova_finale', 2.0)   % start the analysis at 2 s
+R = plot_runs(runs, 'prova_finale', 1.5, struct('write', false));   % table only, no stats file
 ```
 
 The files are searched as in `validate_controllers` (`data/`, `data/sim`, `data/lab`, or a full
-path). All the runs must be on the same path (`traj_id`).
+path). All the runs must be on the same path (2nd argument: a name of `genera_traiettoria.m`,
+default `'prova_finale'`).
 
 **What you get.**
 
@@ -210,7 +211,7 @@ path). All the runs must be on the same path (`traj_id`).
 | figure **Errors along the path** | top: tracking error, bottom: contour error [mm], all runs overlaid |
 | figure **Voltages along the path** | top: motor 3165, bottom: motor 3166 [V], dotted lines at ±6 V |
 | table in the Command Window | per run and per shape (+ `all`): contour RMS/max, tracking RMS/max [mm], peak voltage, voltage above 20 Hz [V] |
-| `runs_stats_<date>_<time>.txt` | in the folder of the first run (`data/sim` or `data/lab`), same format as a `pp_tune` report |
+| `runs_stats_<date>_<time>.txt` | in the folder of the first run (`data/sim` or `data/lab`), text report, read by `pp_tune_analyze.m` |
 
 **The stats file.** One block per run with:
 
@@ -222,14 +223,14 @@ path). All the runs must be on the same path (`traj_id`).
   RMS/max for the whole run, per speed level and per shape.
 
 Open it with `control/pole_placement/pp_tune_analyze.m` (`study_file = 'runs_stats_....txt'`,
-or `''` for the newest report): it draws the same figures as for a `pp_tune` report and
+or `''` for the newest report): it draws the figures and
 **ranks the runs**: best in the frequency domain (robustness at its bandwidth, requirements
 met), best in the time domain (contour + tracking RMS), best contour max, best slow laps
 (friction), best fast laps (bandwidth), and the compromise.
 
 In both figures every shape (circle, square, rhombus, eight) has its own shaded band and name,
 and a dotted line marks where each new speed level starts. The windows come from the path
-itself (`traj_select(-1 - i, traj_id)`), so they follow any change of the path.
+itself (the table of laps of `genera_traiettoria`), so they follow any change of the path.
 
 **How to read it.**
 

@@ -96,8 +96,8 @@ setup_des.Model_pid_ff = setup_des.CNC_pid_ff;
 setup_des.Model_pp_obs = setup_des.CNC_pp_obs;
 setup_des.Model_LQG    = setup_des.CNC_LQG;
 
-% traj_id (= 7, set by pole_place) is kept for every model: a traj_select block left in a
-% model (even unconnected) needs it to compile. run_and_save appends it to the file names.
+% traj_id (= 7 by default) is kept for every model: run_and_save appends it to the file names
+% of the runs.
 % The test switches stay out of the model workspaces: only in the base workspace, so they can be
 % changed from the command window (e.g. ff_on = 0) before a run.
 for setup_f = fieldnames(setup_des).'

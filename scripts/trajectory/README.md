@@ -3,14 +3,11 @@
 Reference paths for the pen and their check against the joint limits. Back to the
 [scripts README](../README.md).
 
-Two systems:
+| file | what it does |
+|---|---|
+| `genera_traiettoria.m` | **all the paths**, computed in advance: `traj.dati = [t x y vx vy ax ay]` sampled at Ts = 2 ms and the table of the laps `traj.fasi`. Names: `prova_finale`, `quadrato`, `rombo`, `cerchio`, `saturazione_*`, `raccolta_dati`, `fermo` (`genera_traiettoria('elenco')`). The models read the table from the workspace variable `traj_ref` (`setup.m`, robot tests) |
+| `prova_finale.m` | the final test seen as a function of time, `[x,y,vx,vy,ax,ay] = prova_finale(t)`, with the query of the laps for `t < 0`. It only reads `genera_traiettoria('prova_finale')`: the path is defined there, once |
+| `check_trajectory.m` | joint angles, speeds, working region and feedforward voltage of `prova_finale`, then the Simulink model on that same path; run it before using a new path |
 
-| | files | used by |
-|---|---|---|
-| **A**: function of time, `[x,y,vx,vy,ax,ay] = f(t)` | `square_single`, `square_speeds`, `circle_single`, `triangle_single`, `star_single`, `rhombus_single`, `eight_single`, `traj_sequence`, `kf_data_collection`; `traj_select` (id → file) | MATLAB Function blocks of the models |
-| **B**: whole path computed in advance, `traj.dati = [t x y vx vy ax ay]` | `genera_traiettoria` (`prova_finale`, `quadrato`, `rombo`, `cerchio`, `saturazione_*`, `raccolta_dati`, `fermo`) | From Workspace `traj_ref` (`setup.m`, robot tests) |
-
-- **`check_trajectory.m`**: joint angles, speeds and feedforward voltage of an A path; run it
-  before using a new path. **`traj_levels.m`**: lap table for the plots.
-- `genera_traiettoria` has its own check (`verifica`).
-
+`genera_traiettoria` has its own check too (`verifica`). `model_id/singularities_check.m`
+checks the singularities of any path of this folder.
