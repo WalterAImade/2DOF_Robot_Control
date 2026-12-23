@@ -2,7 +2,12 @@
 % It asks first: robot (CNC_*.mdl) or simulation (Model_*.mdl)  (setup_cfg.mode below).
 %   CNC_pid_ff.mdl   PID + feedforward                (scripts/control/pid/pid_tune.m)
 %   CNC_pp_obs.mdl   pole placement + Luenberger      (scripts/control/pole_placement/pole_place.m)
-%   CNC_LQG.mdl      Kalman filter + LQR (LQG)        (scripts/control/lqg/lqg_design.m)
+%   CNC_LQG.mdl      Kalman filter + LQR (LQG)        (data/lqg/kf_lab.mat)
+%                    kf_lab.mat is not in the package (no data files): it is written by
+%                    scripts/control/lqg/kalman/datiKFProcessing.m from the robot data. Without
+%                    it the LQG is skipped, PID and pole placement run.
+% Model_*.mdl: the Simscape linkage ("mechanical kinematics", only for the 3D view) is commented
+% out, because it needs the CAD file scripts/link.step. With the file: right click > Uncomment.
 %
 % Run it once: from the repository root  run scripts/setup  (or open it and press Run). The
 % *_robot_tests.m scripts of the controllers call it in their section 0. Then:
@@ -79,7 +84,6 @@ addpath(fullfile(setup_root, 'scripts', 'model_id'));           % FK_classic, J_
 for setup_f = {'sim', 'lab', 'lqg'}                             % folders of the results
     if ~isfolder(fullfile(setup_root, 'data', setup_f{1})), mkdir(fullfile(setup_root, 'data', setup_f{1})); end
 end
-write_link_step(fullfile(setup_root, 'scripts', 'link.step'));  % CAD of the links (Model_*)
 
 %% ===== 2) Designs =====
 % (the design scripts print their tables and then setup prints a summary at the end)
@@ -90,8 +94,14 @@ setup_des.CNC_pp_obs = run_design(fullfile(setup_root, 'scripts', 'control', 'po
 % LQG = parameters + PID gains (CNC_LQG.mdl has the PID side loop too) + Kalman/LQR
 setup_des.CNC_LQG = setup_des.CNC_pid_ff;
 setup_kf_path = fullfile(setup_root, 'data', 'lqg', setup_cfg.kf_file);
-if ~isfile(setup_kf_path), lqg_design(setup_kf_path); end
-setup_kf = load(setup_kf_path, 'kf3165', 'kf3166', 'klqg3165', 'klqg3166');
+setup_has_kf = isfile(setup_kf_path);
+if setup_has_kf
+    setup_kf = load(setup_kf_path, 'kf3165', 'kf3166', 'klqg3165', 'klqg3166');
+else
+    fprintf('\n!! %s not found (written by datiKFProcessing.m): LQG skipped.\n', setup_kf_path);
+    setup_kf = struct();
+    setup_cfg.models = setup_cfg.models(~endsWith(setup_cfg.models, 'LQG'));
+end
 for setup_f = fieldnames(setup_kf).'
     setup_des.CNC_LQG.(setup_f{1}) = setup_kf.(setup_f{1});
 end
@@ -149,13 +159,15 @@ for setup_mm = {'3165', '3166'}
             mat2str(round(sort(abs(eig(setup_v.(['A_obs_' setup_mm{1}])))).'),1), ...
             setup_v.(['k_' setup_mm{1} '_load']), setup_v.(['tau_' setup_mm{1} '_load']));
 end
-fprintf('LQG (%s, %s)\n', setup_cfg.kf_file, datestr(setup_kf_date.datenum, 'dd-mmm-yyyy HH:MM'));
-for setup_mm = {'3165', '3166'}
-    setup_k = setup_kf.(['kf' setup_mm{1}]);   setup_K = setup_kf.(['klqg' setup_mm{1}]);
-    setup_po = sort(abs(eig(setup_k.obs.A)), 'descend');
-    if isfield(setup_k, 'fattore_Rn'), setup_fr = setup_k.fattore_Rn; else, setup_fr = NaN; end
-    fprintf('                %s: Q_omega %.3g  Q_d %.3g  R x%g -> observer |p| %s rad/s | K = [%.2f %.3f]\n', ...
-            setup_mm{1}, setup_k.Qn(2,2), setup_k.Qn(3,3), setup_fr, mat2str(round(setup_po.')), setup_K);
+if setup_has_kf
+    fprintf('LQG (%s, %s)\n', setup_cfg.kf_file, datestr(setup_kf_date.datenum, 'dd-mmm-yyyy HH:MM'));
+    for setup_mm = {'3165', '3166'}
+        setup_k = setup_kf.(['kf' setup_mm{1}]);   setup_K = setup_kf.(['klqg' setup_mm{1}]);
+        setup_po = sort(abs(eig(setup_k.obs.A)), 'descend');
+        if isfield(setup_k, 'fattore_Rn'), setup_fr = setup_k.fattore_Rn; else, setup_fr = NaN; end
+        fprintf('                %s: Q_omega %.3g  Q_d %.3g  R x%g -> observer |p| %s rad/s | K = [%.2f %.3f]\n', ...
+                setup_mm{1}, setup_k.Qn(2,2), setup_k.Qn(3,3), setup_fr, mat2str(round(setup_po.')), setup_K);
+    end
 end
 
 %% ===== 6) Build folder =====
@@ -170,7 +182,7 @@ fprintf('Working folder: build/. Next: start  (or Build + Connect + Run of one m
 fprintf(['Remember: the models must be BUILT again after setup (start.m does it). ' ...
          'Keep the models open: Stop time and External mode buffer are set in memory only.\n' ...
          'If you close a model, answer "No" to save: setup did not change any block.\n']);
-clear setup_i setup_m setup_mm setup_f setup_v setup_k setup_K setup_po setup_fr setup_rep ...
+clear setup_has_kf setup_i setup_m setup_mm setup_f setup_v setup_k setup_K setup_po setup_fr setup_rep ...
       setup_ans setup_prefix setup_kf setup_kf_date setup_kf_path setup_build setup_report setup_des setup_cfg setup_root
 
 %% ===== local functions =====

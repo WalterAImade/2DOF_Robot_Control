@@ -6279,6 +6279,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <PortCounts in="2" out="2"/>
     <P Name="Position">[2450, 479, 2575, 566]</P>
     <P Name="ZOrder">100000</P>
+    <P Name="Commented">on</P>
     <P Name="ContentPreviewEnabled">on</P>
     <PortProperties>
       <Port Type="out" Index="2">

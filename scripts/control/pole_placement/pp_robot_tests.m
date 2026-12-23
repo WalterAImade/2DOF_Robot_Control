@@ -22,7 +22,7 @@ addpath(fullfile(pp_root, 'scripts'));    % setup.m, parameters.m
 if isfile(fullfile(pp_root, 'data', 'lqg', 'kf_lab.mat'))
     setup                                 % all three models (answer s for 'sim', c for 'robot')
 else
-    % setup.m also prepares the LQG model and stops without data/lqg/kf_lab.mat: here only
+    % setup.m also prepares PID and LQG (LQG needs data/lqg/kf_lab.mat): here only
     % what pole placement needs (same steps as setup.m for one model)
     fprintf('data/lqg/kf_lab.mat not found: setup.m skipped, %s only.\n', pp_mdl);
     addpath(fullfile(pp_root, 'models'));

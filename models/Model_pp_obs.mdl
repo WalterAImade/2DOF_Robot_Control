@@ -4696,7 +4696,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_373.xml
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
       <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_382"/>
-      <P Name="ExtGeomFileName">C:\Users\Enrico\AppData\Local\Temp\consegna\scripts\link.step</P>
+      <P Name="ExtGeomFileName">link.step</P>
       <P Name="UnitType">FromFile</P>
       <P Name="ExtGeomFileUnits">m</P>
       <P Name="StepReaderType">HEX</P>
@@ -4751,7 +4751,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_373.xml
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
       <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_383"/>
-      <P Name="ExtGeomFileName">C:\Users\Enrico\AppData\Local\Temp\consegna\scripts\link.step</P>
+      <P Name="ExtGeomFileName">link.step</P>
       <P Name="UnitType">FromFile</P>
       <P Name="ExtGeomFileUnits">m</P>
       <P Name="StepReaderType">HEX</P>
@@ -4806,7 +4806,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_373.xml
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
       <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_384"/>
-      <P Name="ExtGeomFileName">C:\Users\Enrico\AppData\Local\Temp\consegna\scripts\link.step</P>
+      <P Name="ExtGeomFileName">link.step</P>
       <P Name="UnitType">FromFile</P>
       <P Name="ExtGeomFileUnits">m</P>
       <P Name="StepReaderType">HEX</P>
@@ -4861,7 +4861,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_373.xml
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
       <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_385"/>
-      <P Name="ExtGeomFileName">C:\Users\Enrico\AppData\Local\Temp\consegna\scripts\link.step</P>
+      <P Name="ExtGeomFileName">link.step</P>
       <P Name="UnitType">FromFile</P>
       <P Name="ExtGeomFileUnits">m</P>
       <P Name="StepReaderType">HEX</P>
@@ -6889,6 +6889,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <PortCounts in="2" out="2"/>
     <P Name="Position">[285, -741, 410, -654]</P>
     <P Name="ZOrder">100000</P>
+    <P Name="Commented">on</P>
     <P Name="ContentPreviewEnabled">on</P>
     <PortProperties>
       <Port Type="out" Index="2">
