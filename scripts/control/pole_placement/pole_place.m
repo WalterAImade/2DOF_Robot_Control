@@ -5,7 +5,7 @@
 % CLOSED-LOOP POLES (separation principle: controller and observer chosen independently)
 %   controller : roots of s^2 + 2*zeta*wn*s + wn^2   (complex pair if zeta < 1, two real
 %                poles if zeta > 1)   and   -lambda (integral action)
-%   integral   : lambda = ifac*zeta*wn, a multiple of the real part of the pair (as pp_tune)
+%   integral   : lambda = ifac*zeta*wn, a multiple of the real part of the pair
 %   observer   : -obs_factor x fastest controller pole, never faster than obs_max,
 %                or the observer poles given directly in rad/s (des.obs_pole)
 % TWO WAYS to give the poles (section 1):
@@ -13,8 +13,8 @@
 %   mode = 'poles'  : the 3 controller poles directly, one set PER MOTOR; the observer still follows
 %                     obs_factor x fastest pole of each motor
 % The requirements are only CHECKED (table, * = not met): the poles stay as written here.
-% Gains, checks and Simulink variables are computed by pp_core.m, the same function used by
-% pp_tune.m: the tuned design and the final design are computed by the same code.
+% Gains, checks and Simulink variables are computed by pp_core, a local function at the end of
+% this file: the design you tune and the design you run are computed by the same code.
 
 % keep the lab-session variables (run list T, file helpers, switches, trajectory, and every
 % pp_* variable of pp_robot_tests.m): everything else is cleared, so every design starts
@@ -22,7 +22,6 @@
 clearvars -except T fl fs root mdl ff_on fc_on d_amp_3165 d_amp_3166 d_time T_ff run_label traj traj_ref pp_*
 clc; close all
 here = fileparts(mfilename('fullpath'));
-addpath(fullfile(here, 'utils'));                % pp_core.m is there
 addpath(fullfile(here, '..', '..', 'trajectory'));   % genera_traiettoria (run without setup)
 run(fullfile(here, '..', '..', 'parameters.m'));   % motor models, limits, simulated plant
 if ~exist('ws_plant', 'var')        % Stribeck speed of the simulated plant (static friction),
@@ -37,35 +36,20 @@ mode    = 'params';              % 'params' = wn, zeta, ifac below;  'poles' = p
 
 % ---- mode 'poles': one set of 3 controller poles per motor [rad/s] ----
 % (one complex pair + one real pole, or three real poles; can differ between the motors)
-% (example: the same design as the params below, wn 24 z1.1 i0.5 -> pair -15.4, -37.4, lambda 13.2)
+% (example: the poles of wn 24, zeta 1.1, ifac 0.5 -> pair -15.4, -37.4, lambda 13.2)
 p_3165 = [-15.4, -37.4, -13.2];
 p_3166 = [-15.4, -37.4, -13.2];
 
 % ---- mode 'params' (and observer factor for both modes) ----
 
-% design parameters: copy them from the design chosen by pp_tune_analyze
-% (label wn<wn> z<zeta> i<ifac> obs<obs_factor>, e.g. wn20 z1.2 i0.7 obs3)
+% final design T16 (pp_robot_tests.m replaces them with the values of the test it runs)
 des.wn     = 29.86;              % [rad/s] speed of the pair: higher = less error, more noise
 des.zeta   = 1.35;               % [-]     damping of the pair (> 1: two real poles)
-des.ifac   = 0.25;               % [-]     integral pole = ifac x zeta*wn (same as pp_tune)
+des.ifac   = 0.25;               % [-]     integral pole = ifac x zeta*wn
 des.obs_factor = [2.5; 2.5];     % [-]     observer poles = obs_factor x fastest controller pole
-des.obs_pole   = [220; 220];     % [rad/s] observer poles given directly (label ...p200 of
-                                 %         pp_tune); [] = use obs_factor
+des.obs_pole   = [220; 220];     % [rad/s] observer poles given directly; [] = use obs_factor
 
-% pp_robot_tests.m: the test chosen there (struct pp_des) replaces the values above.
-% Run pole_place alone (no pp_des in the workspace) and the values above are used.
-if exist('pp_des', 'var') && isstruct(pp_des)
-    mode = 'params';
-    for f_ = fieldnames(pp_des).'
-        des.(f_{1}) = pp_des.(f_{1});
-    end
-    clear f_
-    fprintf('pole_place: values of test %s (pp_robot_tests.m)\n', pp_cur.id);
-end
-
-des.lambda = des.ifac*des.zeta*des.wn;   % [rad/s] integral pole used by pp_core:
-                                         %         friction errors removed in ~4/lambda s
-
+% controller settings (same values in every design of this file)
 cfg.Ts      = 0.002;             % [s]     sample time of QUARC
 cfg.obs_max = [1; 1]/cfg.Ts;     % [rad/s] cap on the observer poles (500 rad/s: lets the
                                  %         observer study reach obs 6; was [0.5; 0.6]/Ts)
@@ -75,11 +59,24 @@ cfg.R       = 3;                 % [deg]   test step for the peak voltage
 cfg.q       = 360/4096;          % [deg]   one encoder count
 cfg.w_noise = 100;               % [rad/s] chatter = largest controller gain above this frequency
 
+% pp_robot_tests.m: the test chosen there (pp_cur: wn, zeta, ifac, p_obs, all fixed numbers)
+% replaces the values above. Run pole_place alone (no pp_cur in the workspace): the values
+% above are used.
+if exist('pp_cur', 'var')
+    mode         = 'params';
+    des.wn       = pp_cur.wn;      des.zeta = pp_cur.zeta;      des.ifac = pp_cur.ifac;
+    des.obs_pole = [1; 1]*pp_cur.p_obs;      des.obs_factor = [NaN; NaN];
+    fprintf('pole_place: values of test %s (pp_robot_tests.m)\n', pp_cur.id);
+end
+
+des.lambda = des.ifac*des.zeta*des.wn;   % [rad/s] integral pole used by pp_core:
+                                         %         friction errors removed in ~4/lambda s
+
 % requirements (checked, not imposed), in the order of the table
 lim    = [4.8;    % [V]     peak voltage on the test step (80 % of Vmax: disturbance margin)
           60;     % [deg]   phase margin, with the delay Td
           1.6;    % [-]     Ms = peak of |1/(1+L)|, with the delay Td (GM >= 2.7, PM >= 36 deg)
-          0.25;   % [V]     chatter: voltage jump from one encoder count (same as pp_tune)
+          0.25;   % [V]     chatter: voltage jump from one encoder count
           10;     % [rad/s] slowest pole
           40;     % [rad/s] crossover wc (|L| = 1), with the delay Td: upper limit.
                   %         Above ~40 rad/s the loop relies on the model beyond the
@@ -145,10 +142,10 @@ end
 
 %% 5. Poles [rad/s], per motor
 % Separation principle: the closed loop has 5 poles = 3 controller poles + 2 observer poles.
-% Each motor's 3 poles are also written as the pp_tune pattern (pattern() below: slowest real
-% pole = integral pole lambda, the other two = the pair), so a design found with mode 'poles'
-% can be swept with pp_tune. Check: the poles of the whole loop (motor + observer +
-% controller, delay left out) are computed directly and must be the same 5 numbers.
+% Each motor's 3 poles are also written as the parameters wn, zeta, ifac (pattern() below:
+% slowest real pole = integral pole lambda, the other two = the pair), so a design found with
+% mode 'poles' can be copied into mode 'params'. Check: the poles of the whole loop (motor +
+% observer + controller, delay left out) are computed directly and must be the same 5 numbers.
 fprintf('\nPOLES [rad/s]\n');
 for i = 1:2
     p = ctrl(i).p;   po = ctrl(i).p_obs;
@@ -167,9 +164,9 @@ for i = 1:2
     fprintf('  observer         : %7.2f  %7.2f   (%.1f and %.1f x fastest pole)\n', ...
             po(1), po(2), abs(po(1))/max(abs(p)), abs(po(2))/max(abs(p)));
     if ~isempty(des.obs_pole)
-        fprintf('  pp_tune label    : wn%.4g z%.3g i%.3g p%g\n', wn, zeta, ifac, abs(po(1)));
+        fprintf('  as params        : wn %.4g, zeta %.3g, ifac %.3g, p_obs %g\n', wn, zeta, ifac, abs(po(1)));
     else
-        fprintf('  pp_tune label    : wn%.4g z%.3g i%.3g obs%g\n', wn, zeta, ifac, des.obs_factor(1));
+        fprintf('  as params        : wn %.4g, zeta %.3g, ifac %.3g, obs_factor %g\n', wn, zeta, ifac, des.obs_factor(1));
     end
     G0   = ss(ctrl(i).A, ctrl(i).B, [1, 0], 0);           % motor model, no delay
     p_cl = pole(feedback(G0, ctrl(i).Cy, +1));             % u = Cy*y (sign inside Cy)
@@ -183,7 +180,7 @@ fprintf('\nSimulink variables written. Run the model.\n');
 
 %% ---------------- local functions ----------------
 function [wn, zeta, ifac, lambda] = pattern(p)
-% 3 poles -> pp_tune parameters (pair, integral pole):
+% 3 poles -> pattern parameters wn, zeta, ifac, lambda:
 %   complex pair + real pole : wn = |p_pair|, zeta = -Re/|p|, lambda = |real pole|
 %   three real poles         : lambda = slowest, pair -a, -b: wn = sqrt(a b), zeta = (a+b)/(2 wn)
 p = p(:);   isc = abs(imag(p)) > 1e-9;
@@ -194,4 +191,95 @@ else
     wn = sqrt(sp(2)*sp(3));    zeta = (sp(2) + sp(3))/(2*wn);
 end
 ifac = lambda/(zeta*wn);
+end
+
+function [res, ctrl] = pp_core(k_m, tau_m, des, cfg)
+% PP_CORE  Pole placement + Luenberger observer of both joints: gains, requirement values
+%          and Simulink variables. The design you tune and the design you run are computed
+%          by this same code.
+%
+% INPUTS
+%   k_m, tau_m  [k_3165 k_3166], [tau_3165 tau_3166]   controller model [rad/(V s)], [s]
+%   des         .wn [rad/s], .zeta [-], .lambda [rad/s] (= ifac*zeta*wn), .obs_factor (2x1) [-]
+%               .obs_pole (2x1) [rad/s], optional: the 2 observer poles given directly (same on
+%               both motors); when present and not empty it replaces obs_factor
+%               OR .p: the 3 controller poles given directly, 3x1 (both motors) or
+%               3x2 (one column per motor: column 1 = 3165, column 2 = 3166); then wn, zeta,
+%               lambda are not used. Observer and every check work the same way.
+%   cfg         .Ts, .obs_max (2x1), .Td, .beta, .R, .q, .w_noise   (see Settings above)
+% OUTPUTS
+%   res   5 x 2 requirement values, one column per motor:
+%         [peak voltage on a step of R deg; phase margin; Ms; chatter; slowest pole]
+%         (the callers add the crossover wc as 6th row)
+%   ctrl  ctrl(i).Cy (y -> u), .Cr (r -> u), .A, .B, .p_obs  for motor i (loop checks)
+% It also writes in the base workspace every controller variable read by Model_pp_obs.mdl
+% and CNC_pp_obs.mdl.
+%
+% THEORY
+%   model (encoder degrees): theta' = omega, omega' = -omega/tau + (b/tau)*u, b = -k*180/pi
+%   integral state eI' = r - theta. Gains: eig(Ai - Bi*[Kx Ki]) = controller poles (Ackermann).
+%   Observer: eig(A - L*C) = observer poles (Ackermann on the dual system A', C').
+%   Separation principle: closed-loop poles = controller poles + observer poles.
+
+% controller poles, one column per motor
+if isfield(des, 'p') && ~isempty(des.p)
+    P = des.p;                                       % poles given directly
+    if isvector(P), P = P(:); end
+    if size(P, 2) == 1, P = [P, P]; end              % same poles on both motors
+else
+    % zeta > 1: the square root is imaginary and the pair becomes two real poles
+    p = [-des.zeta*des.wn + 1i*des.wn*sqrt(1 - des.zeta^2);
+         -des.zeta*des.wn - 1i*des.wn*sqrt(1 - des.zeta^2);
+         -des.lambda];
+    P = [p, p];
+end
+mots = {'3165', '3166'};
+res  = zeros(5, 2);
+
+for i = 1:2
+    p = P(:, i);                                     % controller poles of this motor
+    k = k_m(i);  tau = tau_m(i);
+    b = -k*180/pi;                                   % output in encoder degrees (sign!)
+    A = [0, 1; 0, -1/tau];   B = [0; b/tau];   C = [1, 0];
+
+    % controller and observer gains
+    Ai = [A, zeros(2, 1); -C, 0];   Bi = [B; 0];
+    K  = acker(Ai, Bi, p);
+    Kx = K(1:2);   Ki = K(3);
+    if isfield(des, 'obs_pole') && ~isempty(des.obs_pole)
+        p_obs = -min(abs(des.obs_pole(:)), cfg.obs_max(:));        % fixed observer speed
+    else
+        p_obs = -min(des.obs_factor(:)*max(abs(p)), cfg.obs_max(:));   % x fastest pole
+    end
+    L  = acker(A', C', p_obs)';
+
+    % controller as one block: states [xhat; eI], inputs r and y, output u
+    Ac = [A - B*Kx - L*C, -B*Ki;  zeros(1, 3)];
+    Cr = ss(Ac, [B*cfg.beta*Kx(1); 1], [-Kx, -Ki], cfg.beta*Kx(1));   % r -> u
+    Cy = ss(Ac, [L; -1],               [-Kx, -Ki], 0);                 % y -> u
+
+    % requirements: loop opened at the motor input, with the delay Td
+    G  = ss(A, B, C, 0);   G.InputDelay = cfg.Td;
+    Lp = -Cy*G;
+    [~, PM] = margin(Lp);                                    % phase margin [deg]
+    w  = logspace(-1, log10(pi/cfg.Ts), 500);
+    Ms = max(abs(1./(1 + squeeze(freqresp(Lp, w)))));       % peak of |1/(1+L)|
+    wh = logspace(log10(cfg.w_noise), log10(pi/cfg.Ts), 50);
+    chat = max(abs(squeeze(freqresp(Cy, wh))))*cfg.q;      % [V] per encoder count
+    Tu  = Cr*feedback(1, Cy*G, +1);                         % r -> u:  Cr/(1 - Cy*G)
+    upk = cfg.R*max(abs(step(Tu, 1)));                      % [V] peak on a step of R deg
+    res(:, i) = [upk; PM; Ms; chat; min(abs(p))];
+    ctrl(i) = struct('Cy', Cy, 'Cr', Cr, 'A', A, 'B', B, 'p_obs', p_obs, 'p', p); %#ok<AGROW>
+
+    % Simulink variables (names end in _3165 / _3166)
+    n = mots{i};
+    assignin('base', ['Kx_'    n], Kx);
+    assignin('base', ['Ki_'    n], Ki);
+    assignin('base', ['Kaw_'   n], -mean(abs(p))/Ki);       % anti-windup speed = mean|p|
+    assignin('base', ['A_obs_' n], A - L*C);
+    assignin('base', ['B_obs_' n], [B, L]);
+    assignin('base', ['beta_'  n], cfg.beta);
+    a = real(poly(p));
+    assignin('base', ['lamf_'  n], a(4)/a(3));              % optional reference prefilter
+end
 end

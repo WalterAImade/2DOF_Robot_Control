@@ -1,15 +1,24 @@
 %% POLE PLACEMENT TESTS - simulation and robot (one section at a time, Ctrl+Enter)
-% TUNING IN SEQUENCE (real poles), the SAME designs that were run on the robot on 14 Dec 2026
-% (values read from the gains saved in data/lab/pole_placement, so model and robot runs match):
-%   step 1  T00-T07  observer p_obs  200 / 100 / 183 / 220 / 257 / 440 / 300 / 350  (wn 27.9)
-%   step 2  T08-T12  wn              20 / 26 / 28 / 30 / 38      (p_obs 220, zeta 1.5, ifac 0.25)
-%   step 3  T13 T14 T16  zeta        2.0 / 1.6 / 1.35  (+ T10 = 1.5), wn re-solved on the robot
-%   step 4  T18-T20  ifac            0.05 / 0.20 / 0.30 (+ T10 = 0.25), around zeta 1.5 (as run
-%                                    on the robot), wn re-solved on the robot
-% COMPLEX PAIR (simulation only, section 1C + SC): K01-K06, zeta < 1, same crossover as step 2.
-% ORDER IN SIMULATION: 0 -> 1 -> S (all real-pole tests) -> 1C -> SC (complex pair)
-%                      -> 6a (KPIs of every step, sim and lab, saved) -> 6b (error vs speed).
+% Tuning in sequence, one parameter per step (designs run on the robot on 14 Dec 2026):
+%   step 1  T00-T07      observer poles p_obs   200 / 100 / 183 / 220 / 257 / 440 / 300 / 350
+%   step 2  T08-T12      wn                     20 / 26 / 28 / 30 / 38
+%   step 3  T13 T14 T16  zeta                   2.0 / 1.6 / 1.35   (+ T10 = 1.5)
+%   step 4  T18-T20      ifac                   0.05 / 0.20 / 0.30 (+ T10 = 0.25, at zeta 1.5)
+%   complex pair, simulation only:  K01-K06
+% Once a parameter is chosen it stays fixed, and the other ones are RECOMPUTED so that the
+% requirement fixed before does not change. Step 2 fixes wn and with it the crossover wc, the
+% bandwidth of the loop (about 38.5 rad/s). The loop gain near wc depends on wn, zeta and ifac
+% TOGETHER, so changing only zeta or ifac would also move wc, and a better or worse result
+% could come from the different bandwidth instead of the parameter under test. So the wn of
+% steps 3, 4 and of K01-K06 was solved (bisection) to keep the same wc: it is written below as
+% a fixed value, and the table of pole_place.m prints wc to check it. Then phase margin, Ms and
+% the errors change only because of the parameter of the step.
+%
+% SIMULATION: sections 0, 1, then S (T tests), SC (K tests), 6a (KPIs of every step), 6b.
 % ROBOT: pp_mode = 'robot', sections 0, 1, then for every test 2, 3, 4, 4a, 5.
+% REMOVE FF: the robot runs of 14 Dec had the sum "REMOVE FF" of the observer input set to
+% '+|-' (wrong: the friction compensation is counted twice instead of removed). For model
+% runs comparable with them, set the same sum in Model_pp_obs.
 
 %% 0. Start of the session (once)
 pp_mode = 'sim';                          % 'sim' = Model_pp_obs, 'robot' = CNC_pp_obs
@@ -22,8 +31,8 @@ addpath(fullfile(pp_root, 'scripts'));    % setup.m, parameters.m
 if isfile(fullfile(pp_root, 'data', 'lqg', 'kf_lab.mat'))
     setup                                 % all three models (answer s for 'sim', c for 'robot')
 else
-    % setup.m also prepares PID and LQG (LQG needs data/lqg/kf_lab.mat): here only
-    % what pole placement needs (same steps as setup.m for one model)
+    % setup.m also prepares PID and LQG (LQG needs data/lqg/kf_lab.mat): do only
+    % what pole placement needs
     fprintf('data/lqg/kf_lab.mat not found: setup.m skipped, %s only.\n', pp_mdl);
     addpath(fullfile(pp_root, 'models'));
     addpath(genpath(fullfile(pp_root, 'scripts', 'trajectory')));
@@ -40,15 +49,11 @@ ff_on = 1; fc_on = 1; d_amp_3165 = 0; d_amp_3166 = 0; d_time = 5; run_label = ''
 root = setup_info.root;                   % repository root
 fl = @(t) fullfile(root, 'data', pp_sub, [t '.mat']);   % saved run (data/sim or data/lab)
 T  = struct();                            % tags of the saved runs, by label (T.T00, ...)
-pp_used = struct();                       % values really used by each test (wn re-solved)
 
-%% 1. Test list, real poles: the robot designs of 14 Dec (explicit values, no NaN)
-% wn   [rad/s] speed of the controller pair      zeta [-] damping of the pair (> 1: real poles)
-% ifac [-]     integral pole = ifac*zeta*wn      p_obs [rad/s] observer poles (both motors)
+%% 1. Test list (fixed values: the wn of steps 3, 4 and of the complex pair is already solved)
+% wn [rad/s] speed of the pair      zeta [-] damping of the pair (> 1 real poles, < 1 complex pair)
+% ifac [-] integral pole = ifac*zeta*wn      p_obs [rad/s] observer poles (both motors)
 % Names start with pp_: pole_place.m clears every other variable.
-% pp_fix: values chosen by the sequence; used only by tests with NaN (the complex pair, 1C):
-%   wn 28 with zeta0 1.5, ifac0 0.25 fixes the crossover (wc ~ 38 rad/s) of the whole tuning.
-pp_fix = struct('p_obs', 220, 'wn', 28, 'zeta', 1.35, 'ifac', 0.25, 'zeta0', 1.5, 'ifac0', 0.25);
 pp_tests = struct( ...
   'id',    {'T00', 'T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08', 'T09', 'T10', 'T11', 'T12', 'T13', 'T14', 'T16', 'T18', 'T19', 'T20'}, ...
   'wn',    {27.9 , 27.9 , 27.9 , 27.9 , 27.9 , 27.9 , 27.9 , 27.9 , 20   , 26   , 28   , 30   , 38   , 22.50, 26.68, 29.86, 33.92, 29.18, 26.76}, ...
@@ -60,25 +65,34 @@ pp_tests = struct( ...
             'step 2, wn 20', 'step 2, wn 26', 'step 2, wn 28 (chosen)', 'step 2, wn 30', 'step 2, wn 38', ...
             'step 3, zeta 2.0', 'step 3, zeta 1.6', 'step 3, zeta 1.35 (chosen, final design)', ...
             'step 4, ifac 0.05', 'step 4, ifac 0.20', 'step 4, ifac 0.30'});
-pp_tests_c = struct('id', {}, 'wn', {}, 'zeta', {}, 'ifac', {}, 'p_obs', {}, 'desc', {});   % filled in 1C
-fprintf('Tests: %s\n', strjoin({pp_tests.id}, ' '));
+
+% Complex pair (simulation only), poles -zeta*wn +- j*wn*sqrt(1 - zeta^2), p_obs 220, wn solved
+% for the crossover wc of T10 (wn 28, zeta 1.5, ifac 0.25: wc = 38.6 rad/s)
+%   K01-K04  zeta 0.9 / 0.8 / 0.7 / 0.6, slow integral pole (ifac 0.25)
+%   K05-K06  "PID shape": fast integral pole (ifac > 1), like the closed-loop poles of the best PID
+pp_tests_c = struct( ...
+  'id',    {'K01' , 'K02' , 'K03' , 'K04' , 'K05' , 'K06' }, ...
+  'wn',    {36.48 , 37.89 , 39.19 , 40.31 , 23.44 , 31.61 }, ...
+  'zeta',  {0.9   , 0.8   , 0.7   , 0.6   , 0.8   , 0.7   }, ...
+  'ifac',  {0.25  , 0.25  , 0.25  , 0.25  , 2.0   , 1.0   }, ...
+  'p_obs', {220   , 220   , 220   , 220   , 220   , 220   }, ...
+  'desc',  {'complex pair zeta 0.9, ifac 0.25', 'complex pair zeta 0.8, ifac 0.25', ...
+            'complex pair zeta 0.7, ifac 0.25', 'complex pair zeta 0.6, ifac 0.25', ...
+            'PID shape: zeta 0.8, fast integral ifac 2.0', 'PID shape: zeta 0.7, integral ifac 1.0'});
+
+pp_all = [pp_tests, pp_tests_c];
+fprintf('Tests: %s\n', strjoin({pp_all.id}, ' '));
 
 %% 2. Choose the test (the only line to change), design it and set the label
-pp_id = ['T16'];
-
-pp_all = [pp_tests, pp_tests_c];         % real poles and complex pair
+pp_id  = 'T16';
 pp_cur = pp_all(strcmp({pp_all.id}, pp_id));
-assert(numel(pp_cur) == 1, 'Test %s is not (or twice) in pp_tests / pp_tests_c.', pp_id);
-% pp_des is read by pole_place.m: its fields replace the Settings of pole_place.
-% NaN of the test -> values of pp_fix; wn NaN -> re-solved for the wc of step 2
-[pp_des, pp_u] = pp_test_design(pp_cur, pp_fix);
-pp_used.(pp_cur.id) = pp_u;
-pole_place                                % write down the table: PM, Ms, wc, chatter, poles
+assert(numel(pp_cur) == 1, 'Test %s is not in the list of section 1.', pp_id);
+pole_place                                % designs pp_cur: gains and requirement table
 
 ff_on = 1; fc_on = 1; d_amp_3165 = 0; d_amp_3166 = 0;  T_ff = 0.0045;
 run_label = pp_cur.id;                    % file name and key of T (T.T00, T.T01, ...)
 fprintf('\n>> %s: %s (wn %g, zeta %g, ifac %g, p_obs %g). Next: build.\n', ...
-        pp_cur.id, pp_cur.desc, pp_u.wn, pp_u.zeta, pp_u.ifac, pp_u.p_obs);
+        pp_cur.id, pp_cur.desc, pp_cur.wn, pp_cur.zeta, pp_cur.ifac, pp_cur.p_obs);
 %% ROBOT
 % 3. ROBOT: build (after every section 2)
 qc_build_model(pp_mdl)
@@ -86,55 +100,29 @@ qc_build_model(pp_mdl)
 % 4. ROBOT: robot at home -> connect, then start
 qc_connect_model(pp_mdl)
 
-% 4a. 
+% 4a. ROBOT: start the model
 qc_start_model(pp_mdl)
 
 %% 5. Save the run (simulation: run_and_save runs the model first; robot: after the stop, ~50 s)
 T.(matlab.lang.makeValidName(run_label)) = run_and_save(pp_mdl);
 disp(T)
 
-%% S. SIMULATION ONLY: every real-pole test of section 1, one after the other (~15 s each)
+%% S. SIMULATION ONLY: every T test of section 1, one after the other (~15 s each)
 % Same switches as the robot runs: ff_on 1, fc_on 1, lead T_ff 4.5 ms, no disturbance.
 assert(strcmp(pp_mode, 'sim'), 'Section S is for pp_mode = ''sim''.');
 for pp_k = 1:numel(pp_tests)
     pp_cur = pp_tests(pp_k);
-    [pp_des, pp_u] = pp_test_design(pp_cur, pp_fix);     % explicit values: no re-solve
-    pp_used.(pp_cur.id) = pp_u;
-    pole_place                            % clears everything but T, fl, pp_* ...
+    pole_place                            % designs pp_cur (clears everything but T, fl, pp_* ...)
     ff_on = 1; fc_on = 1; d_amp_3165 = 0; d_amp_3166 = 0;  T_ff = 0.0045;
     run_label = pp_cur.id;
     T.(run_label) = run_and_save(pp_mdl);    % simulates and saves in data/sim
 end
 disp(T)
 
-%% 1C. COMPLEX PAIR (simulation only): run after section S
-% zeta < 1: the two poles of the pair are complex, -zeta*wn +- j*wn*sqrt(1 - zeta^2).
-% wn = NaN: re-solved (pp_test_design) so that the crossover is the one of step 2 (pp_fix.wn
-% 28 with zeta0 1.5, ifac0 0.25, wc ~ 38 rad/s): only the shape of the poles changes.
-%   K01-K04  zeta 0.9 / 0.8 / 0.7 / 0.6 with ifac 0.25 (continuation of step 3, slow integral)
-%   K05-K06  "PID shape": complex pair + FAST integral pole (ifac > 1, lambda > zeta*wn),
-%            as the closed-loop poles of the best PID (pair zeta 0.82 + real pole -35.5)
-pp_tests_c = struct( ...
-  'id',    {'K01', 'K02', 'K03', 'K04', 'K05', 'K06'}, ...
-  'wn',    {NaN  , NaN  , NaN  , NaN  , NaN  , NaN  }, ...
-  'zeta',  {0.9  , 0.8  , 0.7  , 0.6  , 0.8  , 0.7  }, ...
-  'ifac',  {0.25 , 0.25 , 0.25 , 0.25 , 2.0  , 1.0  }, ...
-  'p_obs', {220  , 220  , 220  , 220  , 220  , 220  }, ...
-  'desc',  {'complex pair zeta 0.9, ifac 0.25', 'complex pair zeta 0.8, ifac 0.25', ...
-            'complex pair zeta 0.7, ifac 0.25', 'complex pair zeta 0.6, ifac 0.25', ...
-            'PID shape: zeta 0.8, fast integral ifac 2.0', 'PID shape: zeta 0.7, integral ifac 1.0'});
-fprintf('Complex tests: %s\n', strjoin({pp_tests_c.id}, ' '));
-
-%% SC. SIMULATION ONLY: every complex test of 1C (same switches as section S)
+%% SC. SIMULATION ONLY: every K test of section 1 (complex pair), same switches as section S
 assert(strcmp(pp_mode, 'sim'), 'Section SC is for pp_mode = ''sim''.');
 for pp_k = 1:numel(pp_tests_c)
     pp_cur = pp_tests_c(pp_k);
-    try
-        [pp_des, pp_u] = pp_test_design(pp_cur, pp_fix);   % wn re-solved for the same wc
-    catch pp_err
-        fprintf('%s skipped: %s\n', pp_cur.id, pp_err.message);  continue
-    end
-    pp_used.(pp_cur.id) = pp_u;
     pole_place
     ff_on = 1; fc_on = 1; d_amp_3165 = 0; d_amp_3166 = 0;  T_ff = 0.0045;
     run_label = pp_cur.id;
@@ -142,12 +130,11 @@ for pp_k = 1:numel(pp_tests_c)
 end
 disp(T)
 
-%% 6a. KPIs of every step, model and robot, saved on disk (Errors, Margins, table, ranking)
-% For every step and source: utils/pp_analyze_step.m -> data/<sim|lab>/pole_placement/
-% analysis_runs_stats_<date>_<time>/ (Errors.png, Margins.png, analysis.txt with the table,
-% the contour RMS per speed level and the ranking). Step 1 also saves Voltages_zoom.png
-% (ringing of the observer, runs T03 T07 T05). One step takes ~1 min per source.
-pp_all   = [pp_tests, pp_tests_c];
+%% 6a. KPIs of every step, model and robot, saved on disk
+% pp_tune_analyze.m (step mode) takes the newest run of every test of a step and saves, in
+% data/<sim|lab>/pole_placement/analysis_runs_stats_<date>_<time>/: Errors.png, Margins.png and
+% analysis.txt (table, contour RMS per speed level, ranking). 'obs_zoom' also saves
+% Voltages_zoom.png (ringing of the observer). About 1 min per step and source.
 pp_traj  = genera_traiettoria('prova_finale', 'verifica', false);
 pp_steps = { ...  % name        runs                                          x axis   sources
     'step1_obs',  {'T01','T02','T03','T04','T06','T07','T05'},                'pobs',  {'sim','lab'}
@@ -162,9 +149,13 @@ for pp_k = 1:size(pp_steps, 1)
         pp_zoom = [];
         if strcmp(pp_steps{pp_k, 1}, 'obs_zoom'), pp_zoom = 'auto'; end
         try
-            pp_o = pp_analyze_step(pp_all, pp_steps{pp_k, 2}, pp_steps{pp_k, 3}, ...
-                                   pp_steps{pp_k, 4}{pp_s}, pp_traj, pp_zoom);
-            pp_out(end+1, :) = {pp_steps{pp_k, 1}, pp_steps{pp_k, 4}{pp_s}, pp_o}; %#ok<SAGROW>
+            % settings of pp_tune_analyze.m: the tests and runs of the step, x axis, source
+            % (it leaves the folder of the results in pp_out_dir)
+            an_over = struct('step_tests', pp_all, 'step_ids', {pp_steps{pp_k, 2}}, ...
+                             'x_param', pp_steps{pp_k, 3}, 'step_src', pp_steps{pp_k, 4}{pp_s}, ...
+                             'step_traj', pp_traj, 'step_zoom', pp_zoom);
+            pp_tune_analyze
+            pp_out(end+1, :) = {pp_steps{pp_k, 1}, pp_steps{pp_k, 4}{pp_s}, pp_out_dir}; %#ok<SAGROW>
         catch pp_err
             fprintf('%s (%s) not done: %s\n', pp_steps{pp_k, 1}, pp_steps{pp_k, 4}{pp_s}, pp_err.message);
         end
