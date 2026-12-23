@@ -3810,11 +3810,11 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_211.xml
   <P Name="Location">[-1, -7, 1756, 1050]</P>
   <P Name="ZoomFactor">125</P>
   <Block BlockType="Inport" Name="phi" SID="212">
-    <P Name="Position">[-25, -357, 5, -343]</P>
+    <P Name="Position">[0, 173, 30, 187]</P>
     <P Name="ZOrder">100000</P>
   </Block>
   <Block BlockType="Inport" Name="3165_out" SID="213">
-    <P Name="Position">[-25, -202, 5, -188]</P>
+    <P Name="Position">[0, 528, 30, 542]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Port">2</P>
     <PortProperties>
@@ -3826,7 +3826,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_211.xml
   </Block>
   <Block BlockType="Sum" Name="Add2" SID="310">
     <PortCounts in="5" out="1"/>
-    <P Name="Position">[630, -374, 655, -326]</P>
+    <P Name="Position">[560, 130, 590, 230]</P>
     <P Name="ZOrder">100000</P>
     <P Name="IconShape">rectangular</P>
     <P Name="Inputs">-++--</P>
@@ -3838,34 +3838,34 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_211.xml
   </Block>
   <Block BlockType="Sum" Name="Add3" SID="311">
     <PortCounts in="3" out="1"/>
-    <P Name="Position">[120, -356, 150, -324]</P>
+    <P Name="Position">[110, 170, 140, 230]</P>
     <P Name="ZOrder">100000</P>
     <P Name="IconShape">rectangular</P>
     <P Name="Inputs">+-+</P>
   </Block>
   <Block BlockType="From" Name="From ddphi_ff" SID="387">
-    <P Name="Position">[195, -410, 265, -390]</P>
+    <P Name="Position">[150, 113, 235, 137]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ShowName">off</P>
     <P Name="GotoTag">ddphi_ff</P>
     <P Name="TagVisibility">global</P>
   </Block>
   <Block BlockType="From" Name="From dphi_ff" SID="383">
-    <P Name="Position">[195, -545, 265, -525]</P>
+    <P Name="Position">[150, -37, 235, -13]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ShowName">off</P>
     <P Name="GotoTag">dphi_ff</P>
     <P Name="TagVisibility">global</P>
   </Block>
   <Block BlockType="From" Name="From dphi_ff1" SID="384">
-    <P Name="Position">[195, -480, 265, -460]</P>
+    <P Name="Position">[150, 38, 235, 62]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ShowName">off</P>
     <P Name="GotoTag">dphi_ff</P>
     <P Name="TagVisibility">global</P>
   </Block>
   <Block BlockType="From" Name="From5" SID="314">
-    <P Name="Position">[135, -189, 175, -161]</P>
+    <P Name="Position">[130, 396, 185, 424]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">dphi</P>
     <P Name="TagVisibility">global</P>
@@ -3876,43 +3876,43 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_211.xml
     </PortProperties>
   </Block>
   <Block BlockType="Gain" Name="Gain fc_on" SID="372">
-    <P Name="Position">[490, -550, 520, -520]</P>
+    <P Name="Position">[450, -40, 480, -10]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">fc_on</P>
   </Block>
   <Block BlockType="Gain" Name="Gain10" SID="319">
-    <P Name="Position">[210, -190, 240, -160]</P>
+    <P Name="Position">[215, 395, 245, 425]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">180/pi</P>
   </Block>
   <Block BlockType="Gain" Name="Gain11" SID="320">
-    <P Name="Position">[135, -225, 230, -195]</P>
+    <P Name="Position">[150, 345, 245, 375]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">beta_3165</P>
   </Block>
   <Block BlockType="Gain" Name="Gain12" SID="321">
-    <P Name="Position">[350, -213, 420, -167]</P>
+    <P Name="Position">[395, 362, 465, 408]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">Kx_3165</P>
     <P Name="Multiplication">Matrix(K*u)</P>
   </Block>
   <Block BlockType="Gain" Name="Gain5" SID="315">
-    <P Name="Position">[330, -485, 360, -455]</P>
+    <P Name="Position">[335, 35, 365, 65]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">ff_on*(-(1/k_3165_load))</P>
   </Block>
   <Block BlockType="Gain" Name="Gain6" SID="316">
-    <P Name="Position">[330, -415, 360, -385]</P>
+    <P Name="Position">[335, 110, 365, 140]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">ff_on*(-(1/k_3165_load)*tau_3165_load)</P>
   </Block>
   <Block BlockType="Gain" Name="Gain7" SID="317">
-    <P Name="Position">[315, -363, 375, -317]</P>
+    <P Name="Position">[380, 177, 445, 223]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">Ki_3165</P>
   </Block>
   <Block BlockType="Gain" Name="Gain9" SID="318">
-    <P Name="Position">[620, -273, 700, -217]</P>
+    <P Name="Position">[570, 272, 650, 328]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockMirror">on</P>
     <P Name="NameLocation">top</P>
@@ -3920,7 +3920,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_211.xml
   </Block>
   <Block BlockType="Integrator" Name="Integrator1" SID="322">
     <PortCounts in="1" out="1"/>
-    <P Name="Position">[235, -355, 265, -325]</P>
+    <P Name="Position">[290, 185, 320, 215]</P>
     <P Name="ZOrder">100000</P>
     <PortProperties>
       <Port Type="out" Index="1">
@@ -3930,7 +3930,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_211.xml
   </Block>
   <Block BlockType="SubSystem" Name="MATLAB Function" SID="323">
     <PortCounts in="1" out="1"/>
-    <P Name="Position">[325, -566, 460, -504]</P>
+    <P Name="Position">[290, -50, 410, 0]</P>
     <P Name="ZOrder">100000</P>
     <P Name="LibrarySourceProduct" Ref="bdmxdata:LibrarySourceProduct_323"/>
     <P Name="ErrorFcn">Stateflow.Translate.translate</P>
@@ -3947,7 +3947,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_211.xml
   </Block>
   <Block BlockType="Mux" Name="Mux2" SID="324">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[770, -174, 775, -136]</P>
+    <P Name="Position">[690, 445, 695, 505]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockMirror">on</P>
     <P Name="NameLocation">top</P>
@@ -3956,21 +3956,21 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_211.xml
   </Block>
   <Block BlockType="Mux" Name="Mux3" SID="325">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[260, -227, 265, -158]</P>
+    <P Name="Position">[290, 335, 295, 435]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Inputs">2</P>
     <P Name="DisplayOption">bar</P>
   </Block>
   <Block BlockType="Sum" Name="REMOVE FF" SID="326">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[840, -175, 860, -155]</P>
+    <P Name="Position">[815, 450, 835, 470]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockMirror">on</P>
     <P Name="NameLocation">right</P>
     <P Name="Inputs">+|+</P>
   </Block>
   <Block BlockType="Saturate" Name="Saturation2" SID="327">
-    <P Name="Position">[750, -365, 780, -335]</P>
+    <P Name="Position">[690, 165, 720, 195]</P>
     <P Name="ZOrder">100000</P>
     <P Name="UpperLimit">6</P>
     <P Name="LowerLimit">-6</P>
@@ -3982,7 +3982,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_211.xml
   </Block>
   <Block BlockType="Scope" Name="Scope1" SID="328">
     <PortCounts in="1"/>
-    <P Name="Position">[900, -421, 930, -389]</P>
+    <P Name="Position">[880, 89, 910, 121]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ScopeSpecificationString">Simulink.scopes.TimeScopeBlockCfg(&apos;CurrentConfiguration&apos;, extmgr.ConfigurationSet(extmgr.Configuration(&apos;Core&apos;,&apos;General UI&apos;,true),extmgr.Configuration(&apos;Core&apos;,&apos;Source UI&apos;,true),extmgr.Configuration(&apos;Sources&apos;,&apos;WiredSimulink&apos;,true,&apos;DataLoggingVariableName&apos;,&apos;ScopeData1&apos;),extmgr.Configuration(&apos;Visuals&apos;,&apos;Time Domain&apos;,true,&apos;SerializedDisplays&apos;,{struct(&apos;MinYLimReal&apos;,&apos;-7.5&apos;,&apos;MaxYLimReal&apos;,&apos;7.5&apos;,&apos;YLabelReal&apos;,&apos;&apos;,&apos;MinYLimMag&apos;,&apos;0.00000&apos;,&apos;MaxYLimMag&apos;,&apos;7.5&apos;,&apos;LegendVisibility&apos;,&apos;off&apos;,&apos;XGrid&apos;,true,&apos;YGrid&apos;,true,&apos;PlotMagPhase&apos;,false,&apos;AxesColor&apos;,[0 0 0],&apos;AxesTickColor&apos;,[0.686274509803922 0.686274509803922 0.686274509803922],&apos;ColorOrder&apos;,[1 0.909803921568627 0.392156862745098;0.149019607843137 0.549019607843137 0.866666666666667;0.96078431372549 0.466666666666667 0.16078431372549;0.286274509803922 0.858823529411765 0.250980392156863;0.752941176470588 0.36078431372549 0.984313725490196;0.423529411764706 0.956862745098039 1;0.949019607843137 0.403921568627451 0.772549019607843],&apos;Title&apos;,&apos;%&lt;SignalLabel&gt;&apos;,&apos;LinePropertiesCache&apos;,{{}},&apos;UserDefinedChannelNames&apos;,{{}},&apos;NumLines&apos;,1,&apos;LineNames&apos;,{{&apos;u_sat&apos;}},&apos;ShowContent&apos;,true,&apos;Placement&apos;,1)},&apos;DisplayPropertyDefaults&apos;,struct(&apos;MinYLimReal&apos;,&apos;-7.5&apos;,&apos;MaxYLimReal&apos;,&apos;7.5&apos;,&apos;YLabelReal&apos;,&apos;&apos;,&apos;MinYLimMag&apos;,&apos;0.00000&apos;,&apos;MaxYLimMag&apos;,&apos;7.5&apos;,&apos;LegendVisibility&apos;,&apos;off&apos;,&apos;XGrid&apos;,true,&apos;YGrid&apos;,true,&apos;PlotMagPhase&apos;,false,&apos;AxesColor&apos;,[0 0 0],&apos;AxesTickColor&apos;,[0.686274509803922 0.686274509803922 0.686274509803922],&apos;ColorOrder&apos;,[0.0745098039215686 0.623529411764706 1;1 0.411764705882353 0.16078431372549;1 1 0.0666666666666667;0.717647058823529 0.274509803921569 1;0.392156862745098 0.831372549019608 0.0745098039215686;0.0588235294117647 1 1;1 0.0745098039215686 0.650980392156863])),extmgr.Configuration(&apos;Tools&apos;,&apos;Plot Navigation&apos;,true),extmgr.Configuration(&apos;Tools&apos;,&apos;Measurements&apos;,true,&apos;Version&apos;,&apos;2024b&apos;)),&apos;Version&apos;,&apos;2024b&apos;,&apos;Position&apos;,[1 49 1755.42857142857 977.714285714286])</P>
     <P Name="NumInputPorts">1</P>
@@ -3990,7 +3990,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_211.xml
   </Block>
   <Block BlockType="StateSpace" Name="State-Space1" SID="329">
     <PortCounts in="1" out="1"/>
-    <P Name="Position">[630, -182, 705, -128]</P>
+    <P Name="Position">[560, 448, 635, 502]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockMirror">on</P>
     <P Name="NameLocation">top</P>
@@ -4002,7 +4002,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_211.xml
   </Block>
   <Block BlockType="Sum" Name="Sum1" SID="330">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[750, -275, 770, -255]</P>
+    <P Name="Position">[695, 240, 715, 260]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockRotation">270</P>
     <P Name="BlockMirror">on</P>
@@ -4011,13 +4011,13 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_211.xml
   </Block>
   <Block BlockType="Sum" Name="Sum2" SID="331">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[285, -200, 305, -180]</P>
+    <P Name="Position">[335, 375, 355, 395]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Inputs">|-+</P>
   </Block>
   <Block BlockType="ToWorkspace" Name="To Workspace1" SID="332">
     <PortCounts in="1"/>
-    <P Name="Position">[785, -415, 855, -390]</P>
+    <P Name="Position">[745, 95, 815, 120]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockRotation">270</P>
     <P Name="NameLocation">right</P>
@@ -4029,7 +4029,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_211.xml
   </Block>
   <Block BlockType="ToWorkspace" Name="To Workspace2" SID="333">
     <PortCounts in="1"/>
-    <P Name="Position">[680, -415, 750, -390]</P>
+    <P Name="Position">[600, 95, 670, 120]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockRotation">270</P>
     <P Name="NameLocation">right</P>
@@ -4040,222 +4040,227 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_211.xml
     <P Name="SampleTime">0.002</P>
   </Block>
   <Block BlockType="Outport" Name="Out1" SID="234">
-    <P Name="Position">[945, -357, 975, -343]</P>
+    <P Name="Position">[960, 173, 990, 187]</P>
     <P Name="ZOrder">100000</P>
   </Block>
   <Line>
-    <P Name="ZOrder">59</P>
-    <P Name="Src">311#out:1</P>
-    <P Name="Dst">322#in:1</P>
-  </Line>
-  <Line>
     <P Name="Name">3165_out</P>
-    <P Name="ZOrder">112</P>
+    <P Name="ZOrder">245</P>
+    <P Name="Labels">[1, 0]</P>
     <P Name="Src">213#out:1</P>
-    <P Name="Points">[84, 0]</P>
+    <P Name="Points">[27, 0]</P>
     <Branch>
-      <P Name="ZOrder">113</P>
-      <P Name="Labels">[2, 1]</P>
-      <P Name="Points">[0, 84; 705, 0; 0, -34]</P>
+      <P Name="ZOrder">244</P>
+      <P Name="Points">[673, 0; 0, -45]</P>
       <P Name="Dst">324#in:2</P>
     </Branch>
     <Branch>
-      <P Name="ZOrder">60</P>
-      <P Name="Points">[0, -145]</P>
+      <P Name="ZOrder">246</P>
+      <P Name="Points">[0, -335]</P>
       <P Name="Dst">311#in:2</P>
     </Branch>
   </Line>
   <Line>
-    <P Name="ZOrder">63</P>
-    <P Name="Src">320#out:1</P>
-    <P Name="Dst">325#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">64</P>
-    <P Name="Src">316#out:1</P>
-    <P Name="Points">[72, 0; 0, 50]</P>
-    <P Name="Dst">310#in:3</P>
-  </Line>
-  <Line>
-    <P Name="Name">u_sat</P>
-    <P Name="ZOrder">73</P>
-    <P Name="Src">327#out:1</P>
-    <P Name="Points">[12, 0]</P>
-    <Branch>
-      <P Name="ZOrder">72</P>
-      <P Name="Points">[0, 85]</P>
-      <P Name="Dst">330#in:2</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">71</P>
-      <P Name="Labels">[1, 1]</P>
-      <P Name="Points">[23, 0]</P>
-      <Branch>
-        <P Name="ZOrder">70</P>
-        <P Name="Dst">332#in:1</P>
-      </Branch>
-      <Branch>
-        <P Name="ZOrder">69</P>
-        <P Name="Points">[30, 0]</P>
-        <Branch>
-          <P Name="ZOrder">68</P>
-          <P Name="Points">[17, 0]</P>
-          <Branch>
-            <P Name="ZOrder">108</P>
-            <P Name="Points">[0, -55]</P>
-            <P Name="Dst">328#in:1</P>
-          </Branch>
-          <Branch>
-            <P Name="ZOrder">105</P>
-            <P Name="Dst">234#in:1</P>
-          </Branch>
-        </Branch>
-        <Branch>
-          <P Name="ZOrder">65</P>
-          <P Name="Dst">326#in:1</P>
-        </Branch>
-      </Branch>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">77</P>
-    <P Name="Src">315#out:1</P>
-    <P Name="Points">[133, 0; 0, 110]</P>
-    <P Name="Dst">310#in:2</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">78</P>
-    <P Name="Src">321#out:1</P>
-    <P Name="Points">[73, 0; 0, -140]</P>
-    <P Name="Dst">310#in:5</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">79</P>
-    <P Name="Src">331#out:1</P>
-    <P Name="Dst">321#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">110</P>
-    <P Name="Src">212#out:1</P>
-    <P Name="Points">[73, 0]</P>
-    <Branch>
-      <P Name="ZOrder">198</P>
-      <P Name="Points">[0, 140]</P>
-      <P Name="Dst">320#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">111</P>
-      <P Name="Dst">311#in:1</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">86</P>
-    <P Name="Src">319#out:1</P>
-    <P Name="Dst">325#in:2</P>
-  </Line>
-  <Line>
     <P Name="Name">u</P>
-    <P Name="ZOrder">91</P>
-    <P Name="Labels">[1, 1]</P>
+    <P Name="ZOrder">250</P>
+    <P Name="Labels">[1, 0]</P>
     <P Name="Src">310#out:1</P>
-    <P Name="Points">[55, 0]</P>
+    <P Name="Points">[40, 0]</P>
     <Branch>
-      <P Name="ZOrder">87</P>
+      <P Name="ZOrder">248</P>
+      <P Name="Points">[25, 0]</P>
+      <Branch>
+        <P Name="ZOrder">247</P>
+        <P Name="Dst">327#in:1</P>
+      </Branch>
+      <Branch>
+        <P Name="ZOrder">249</P>
+        <P Name="Points">[0, 70]</P>
+        <P Name="Dst">330#in:1</P>
+      </Branch>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">251</P>
       <P Name="Dst">333#in:1</P>
     </Branch>
-    <Branch>
-      <P Name="ZOrder">90</P>
-      <P Name="Dst">327#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">89</P>
-      <P Name="Points">[0, 85]</P>
-      <P Name="Dst">330#in:1</P>
-    </Branch>
   </Line>
   <Line>
-    <P Name="ZOrder">92</P>
-    <P Name="Src">325#out:1</P>
-    <P Name="Dst">331#in:1</P>
+    <P Name="ZOrder">252</P>
+    <P Name="Src">311#out:1</P>
+    <P Name="Dst">322#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">96</P>
-    <P Name="Src">324#out:1</P>
-    <P Name="Dst">329#in:1</P>
+    <P Name="ZOrder">253</P>
+    <P Name="Src">387#out:1</P>
+    <P Name="Dst">316#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">97</P>
-    <P Name="Src">330#out:1</P>
-    <P Name="Points">[0, 5]</P>
-    <P Name="Dst">318#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">98</P>
-    <P Name="Src">329#out:1</P>
-    <P Name="Points">[-330, 0]</P>
-    <P Name="Dst">331#in:2</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">99</P>
-    <P Name="Src">314#out:1</P>
-    <P Name="Dst">319#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">100</P>
-    <P Name="Src">318#out:1</P>
-    <P Name="Points">[-510, 0]</P>
-    <P Name="Dst">311#in:3</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">101</P>
-    <P Name="Src">326#out:1</P>
-    <P Name="Dst">324#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">102</P>
-    <P Name="Src">317#out:1</P>
-    <P Name="Dst">310#in:4</P>
-  </Line>
-  <Line>
-    <P Name="Name">ei</P>
-    <P Name="ZOrder">103</P>
-    <P Name="Labels">[1, 1]</P>
-    <P Name="Src">322#out:1</P>
-    <P Name="Dst">317#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">226</P>
-    <P Name="Src">323#out:1</P>
-    <P Name="Dst">372#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">228</P>
-    <P Name="Src">372#out:1</P>
-    <P Name="Points">[45, 0; 0, 165]</P>
-    <Branch>
-      <P Name="ZOrder">227</P>
-      <P Name="Points">[0, 275; 280, 0]</P>
-      <P Name="Dst">326#in:2</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">229</P>
-      <P Name="Dst">310#in:1</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">231</P>
-    <P Name="Src">383#out:1</P>
-    <P Name="Dst">323#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">232</P>
+    <P Name="ZOrder">254</P>
     <P Name="Src">384#out:1</P>
     <P Name="Dst">315#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">233</P>
-    <P Name="Src">387#out:1</P>
-    <P Name="Dst">316#in:1</P>
+    <P Name="ZOrder">255</P>
+    <P Name="Src">383#out:1</P>
+    <P Name="Dst">323#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">256</P>
+    <P Name="Src">314#out:1</P>
+    <P Name="Dst">319#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">258</P>
+    <P Name="Src">372#out:1</P>
+    <P Name="Points">[45, 0]</P>
+    <Branch>
+      <P Name="ZOrder">257</P>
+      <P Name="Points">[405, 0; 0, 530; -110, 0]</P>
+      <P Name="Dst">326#in:2</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">259</P>
+      <P Name="Points">[0, 165]</P>
+      <P Name="Dst">310#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">260</P>
+    <P Name="Src">319#out:1</P>
+    <P Name="Dst">325#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">261</P>
+    <P Name="Src">320#out:1</P>
+    <P Name="Dst">325#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">262</P>
+    <P Name="Src">321#out:1</P>
+    <P Name="Points">[40, 0; 0, -165]</P>
+    <P Name="Dst">310#in:5</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">263</P>
+    <P Name="Src">315#out:1</P>
+    <P Name="Points">[140, 0; 0, 110]</P>
+    <P Name="Dst">310#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">264</P>
+    <P Name="Src">316#out:1</P>
+    <P Name="Points">[120, 0; 0, 55]</P>
+    <P Name="Dst">310#in:3</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">265</P>
+    <P Name="Src">317#out:1</P>
+    <P Name="Dst">310#in:4</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">266</P>
+    <P Name="Src">318#out:1</P>
+    <P Name="Points">[-485, 0; 0, -80]</P>
+    <P Name="Dst">311#in:3</P>
+  </Line>
+  <Line>
+    <P Name="Name">ei</P>
+    <P Name="ZOrder">267</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">322#out:1</P>
+    <P Name="Dst">317#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">268</P>
+    <P Name="Src">323#out:1</P>
+    <P Name="Dst">372#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">269</P>
+    <P Name="Src">324#out:1</P>
+    <P Name="Dst">329#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">270</P>
+    <P Name="Src">325#out:1</P>
+    <P Name="Dst">331#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">271</P>
+    <P Name="Src">326#out:1</P>
+    <P Name="Dst">324#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">u_sat</P>
+    <P Name="ZOrder">279</P>
+    <P Name="Labels">[1, 0]</P>
+    <P Name="Src">327#out:1</P>
+    <P Name="Points">[15, 0]</P>
+    <Branch>
+      <P Name="ZOrder">277</P>
+      <P Name="Points">[40, 0]</P>
+      <Branch>
+        <P Name="ZOrder">275</P>
+        <P Name="Points">[45, 0]</P>
+        <Branch>
+          <P Name="ZOrder">273</P>
+          <P Name="Points">[35, 0]</P>
+          <Branch>
+            <P Name="ZOrder">272</P>
+            <P Name="Dst">234#in:1</P>
+          </Branch>
+          <Branch>
+            <P Name="ZOrder">274</P>
+            <P Name="Points">[0, -75]</P>
+            <P Name="Dst">328#in:1</P>
+          </Branch>
+        </Branch>
+        <Branch>
+          <P Name="ZOrder">276</P>
+          <P Name="Dst">326#in:1</P>
+        </Branch>
+      </Branch>
+      <Branch>
+        <P Name="ZOrder">278</P>
+        <P Name="Dst">332#in:1</P>
+      </Branch>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">280</P>
+      <P Name="Points">[0, 70]</P>
+      <P Name="Dst">330#in:2</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">281</P>
+    <P Name="Src">329#out:1</P>
+    <P Name="Points">[-210, 0]</P>
+    <P Name="Dst">331#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">282</P>
+    <P Name="Src">330#out:1</P>
+    <P Name="Points">[0, 35]</P>
+    <P Name="Dst">318#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">283</P>
+    <P Name="Src">331#out:1</P>
+    <P Name="Dst">321#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">285</P>
+    <P Name="Src">212#out:1</P>
+    <P Name="Points">[10, 0]</P>
+    <Branch>
+      <P Name="ZOrder">284</P>
+      <P Name="Dst">311#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">286</P>
+      <P Name="Points">[0, 180]</P>
+      <P Name="Dst">320#in:1</P>
+    </Branch>
   </Line>
 </System>
 
@@ -4265,11 +4270,11 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_235.xml
   <P Name="Location">[-1, -7, 1756, 1050]</P>
   <P Name="ZoomFactor">78</P>
   <Block BlockType="Inport" Name="theta" SID="236">
-    <P Name="Position">[25, 23, 55, 37]</P>
+    <P Name="Position">[0, 173, 30, 187]</P>
     <P Name="ZOrder">100000</P>
   </Block>
   <Block BlockType="Inport" Name="3166_out" SID="237">
-    <P Name="Position">[25, 208, 55, 222]</P>
+    <P Name="Position">[0, 528, 30, 542]</P>
     <P Name="ZOrder">100000</P>
     <P Name="NameLocation">top</P>
     <P Name="Port">2</P>
@@ -4282,7 +4287,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_235.xml
   </Block>
   <Block BlockType="Sum" Name="Add" SID="336">
     <PortCounts in="5" out="1"/>
-    <P Name="Position">[470, 9, 500, 51]</P>
+    <P Name="Position">[560, 130, 590, 230]</P>
     <P Name="ZOrder">100000</P>
     <P Name="IconShape">rectangular</P>
     <P Name="Inputs">-++--</P>
@@ -4294,34 +4299,34 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_235.xml
   </Block>
   <Block BlockType="Sum" Name="Add1" SID="337">
     <PortCounts in="3" out="1"/>
-    <P Name="Position">[145, 24, 175, 56]</P>
+    <P Name="Position">[110, 170, 140, 230]</P>
     <P Name="ZOrder">100000</P>
     <P Name="IconShape">rectangular</P>
     <P Name="Inputs">+-+</P>
   </Block>
   <Block BlockType="From" Name="From ddtheta_ff" SID="388">
-    <P Name="Position">[155, -20, 225, 0]</P>
+    <P Name="Position">[150, 113, 235, 137]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ShowName">off</P>
     <P Name="GotoTag">ddtheta_ff</P>
     <P Name="TagVisibility">global</P>
   </Block>
   <Block BlockType="From" Name="From dtheta_ff" SID="385">
-    <P Name="Position">[155, -110, 225, -90]</P>
+    <P Name="Position">[150, -37, 235, -13]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ShowName">off</P>
     <P Name="GotoTag">dtheta_ff</P>
     <P Name="TagVisibility">global</P>
   </Block>
   <Block BlockType="From" Name="From dtheta_ff1" SID="386">
-    <P Name="Position">[155, -50, 225, -30]</P>
+    <P Name="Position">[150, 38, 235, 62]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ShowName">off</P>
     <P Name="GotoTag">dtheta_ff</P>
     <P Name="TagVisibility">global</P>
   </Block>
   <Block BlockType="From" Name="From3" SID="340">
-    <P Name="Position">[150, 206, 190, 234]</P>
+    <P Name="Position">[130, 396, 185, 424]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">dtheta</P>
     <P Name="TagVisibility">global</P>
@@ -4332,40 +4337,40 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_235.xml
     </PortProperties>
   </Block>
   <Block BlockType="Gain" Name="Gain" SID="341">
-    <P Name="Position">[290, -55, 320, -25]</P>
+    <P Name="Position">[335, 35, 365, 65]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">ff_on*(-(1/k_3166_load))</P>
   </Block>
   <Block BlockType="Gain" Name="Gain fc_on" SID="373">
-    <P Name="Position">[455, -120, 485, -90]</P>
+    <P Name="Position">[450, -40, 480, -10]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">fc_on</P>
   </Block>
   <Block BlockType="Gain" Name="Gain1" SID="342">
-    <P Name="Position">[290, -25, 320, 5]</P>
+    <P Name="Position">[335, 110, 365, 140]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">ff_on*(-(1/k_3166_load)*tau_3166_load)</P>
   </Block>
   <Block BlockType="Gain" Name="Gain2" SID="343">
-    <P Name="Position">[215, 205, 245, 235]</P>
+    <P Name="Position">[215, 395, 245, 425]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">180/pi</P>
   </Block>
   <Block BlockType="Gain" Name="Gain3" SID="344">
-    <P Name="Position">[470, 117, 540, 173]</P>
+    <P Name="Position">[570, 272, 650, 328]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockMirror">on</P>
     <P Name="NameLocation">top</P>
     <P Name="Gain">Kaw_3166</P>
   </Block>
   <Block BlockType="Gain" Name="Gain4" SID="345">
-    <P Name="Position">[150, 170, 250, 200]</P>
+    <P Name="Position">[150, 345, 245, 375]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">beta_3166</P>
   </Block>
   <Block BlockType="Integrator" Name="Integrator" SID="346">
     <PortCounts in="1" out="1"/>
-    <P Name="Position">[265, 25, 295, 55]</P>
+    <P Name="Position">[290, 185, 320, 215]</P>
     <P Name="ZOrder">100000</P>
     <PortProperties>
       <Port Type="out" Index="1">
@@ -4375,7 +4380,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_235.xml
   </Block>
   <Block BlockType="SubSystem" Name="MATLAB Function1" SID="347">
     <PortCounts in="1" out="1"/>
-    <P Name="Position">[290, -131, 425, -69]</P>
+    <P Name="Position">[290, -50, 410, 0]</P>
     <P Name="ZOrder">100000</P>
     <P Name="LibrarySourceProduct" Ref="bdmxdata:LibrarySourceProduct_347"/>
     <P Name="ErrorFcn">Stateflow.Translate.translate</P>
@@ -4392,7 +4397,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_235.xml
   </Block>
   <Block BlockType="Mux" Name="Mux" SID="348">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[610, 231, 615, 269]</P>
+    <P Name="Position">[690, 445, 695, 505]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockMirror">on</P>
     <P Name="NameLocation">top</P>
@@ -4401,21 +4406,21 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_235.xml
   </Block>
   <Block BlockType="Mux" Name="Mux1" SID="349">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[270, 168, 275, 237]</P>
+    <P Name="Position">[290, 335, 295, 435]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Inputs">2</P>
     <P Name="DisplayOption">bar</P>
   </Block>
   <Block BlockType="Sum" Name="REMOVE FF" SID="350">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[650, 230, 670, 250]</P>
+    <P Name="Position">[815, 450, 835, 470]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockMirror">on</P>
     <P Name="NameLocation">top</P>
     <P Name="Inputs">+|+</P>
   </Block>
   <Block BlockType="Saturate" Name="Saturation1" SID="351">
-    <P Name="Position">[575, 15, 605, 45]</P>
+    <P Name="Position">[690, 165, 720, 195]</P>
     <P Name="ZOrder">100000</P>
     <P Name="UpperLimit">6</P>
     <P Name="LowerLimit">-6</P>
@@ -4427,7 +4432,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_235.xml
   </Block>
   <Block BlockType="StateSpace" Name="State-Space" SID="352">
     <PortCounts in="1" out="1"/>
-    <P Name="Position">[470, 223, 545, 277]</P>
+    <P Name="Position">[560, 448, 635, 502]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockMirror">on</P>
     <P Name="NameLocation">top</P>
@@ -4439,7 +4444,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_235.xml
   </Block>
   <Block BlockType="Sum" Name="Sum" SID="353">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[585, 115, 605, 135]</P>
+    <P Name="Position">[695, 240, 715, 260]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockRotation">270</P>
     <P Name="BlockMirror">on</P>
@@ -4448,13 +4453,13 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_235.xml
   </Block>
   <Block BlockType="Sum" Name="Sum4" SID="354">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[295, 195, 315, 215]</P>
+    <P Name="Position">[335, 375, 355, 395]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Inputs">|-+</P>
   </Block>
   <Block BlockType="ToWorkspace" Name="To Workspace8" SID="355">
     <PortCounts in="1"/>
-    <P Name="Position">[520, -30, 590, -5]</P>
+    <P Name="Position">[600, 95, 670, 120]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockRotation">270</P>
     <P Name="NameLocation">right</P>
@@ -4466,7 +4471,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_235.xml
   </Block>
   <Block BlockType="ToWorkspace" Name="To Workspace9" SID="356">
     <PortCounts in="1"/>
-    <P Name="Position">[625, -30, 695, -5]</P>
+    <P Name="Position">[745, 95, 815, 120]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockRotation">270</P>
     <P Name="NameLocation">right</P>
@@ -4477,228 +4482,229 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_235.xml
     <P Name="SampleTime">0.002</P>
   </Block>
   <Block BlockType="Gain" Name="integrator_gain" SID="358">
-    <P Name="Position">[345, 17, 405, 63]</P>
+    <P Name="Position">[380, 177, 445, 223]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">Ki_3166</P>
   </Block>
   <Block BlockType="Gain" Name="state_gain" SID="359">
-    <P Name="Position">[360, 182, 430, 228]</P>
+    <P Name="Position">[395, 362, 465, 408]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">Kx_3166</P>
     <P Name="Multiplication">Matrix(K*u)</P>
   </Block>
   <Block BlockType="Outport" Name="Out1" SID="257">
-    <P Name="Position">[720, 23, 750, 37]</P>
+    <P Name="Position">[960, 173, 990, 187]</P>
     <P Name="ZOrder">100000</P>
   </Block>
   <Line>
-    <P Name="ZOrder">42</P>
+    <P Name="Name">3166_out</P>
+    <P Name="ZOrder">163</P>
+    <P Name="Labels">[1, 0]</P>
+    <P Name="Src">237#out:1</P>
+    <P Name="Points">[27, 0]</P>
+    <Branch>
+      <P Name="ZOrder">162</P>
+      <P Name="Points">[673, 0; 0, -45]</P>
+      <P Name="Dst">348#in:2</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">164</P>
+      <P Name="Points">[0, -335]</P>
+      <P Name="Dst">337#in:2</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">165</P>
     <P Name="Src">337#out:1</P>
     <P Name="Dst">346#in:1</P>
   </Line>
   <Line>
     <P Name="Name">u</P>
-    <P Name="ZOrder">47</P>
-    <P Name="Labels">[1, 1]</P>
+    <P Name="ZOrder">169</P>
+    <P Name="Labels">[1, 0]</P>
     <P Name="Src">336#out:1</P>
-    <P Name="Points">[50, 0]</P>
+    <P Name="Points">[40, 0]</P>
     <Branch>
-      <P Name="ZOrder">46</P>
-      <P Name="Points">[0, 15; 1, 0]</P>
+      <P Name="ZOrder">167</P>
+      <P Name="Points">[25, 0]</P>
       <Branch>
-        <P Name="ZOrder">45</P>
-        <P Name="Points">[0, -15]</P>
+        <P Name="ZOrder">166</P>
         <P Name="Dst">351#in:1</P>
       </Branch>
       <Branch>
-        <P Name="ZOrder">44</P>
-        <P Name="Labels">[1, 0]</P>
-        <P Name="Points">[0, 80]</P>
+        <P Name="ZOrder">168</P>
+        <P Name="Points">[0, 70]</P>
         <P Name="Dst">353#in:1</P>
       </Branch>
     </Branch>
     <Branch>
-      <P Name="ZOrder">43</P>
+      <P Name="ZOrder">170</P>
       <P Name="Dst">355#in:1</P>
     </Branch>
   </Line>
   <Line>
-    <P Name="Name">3166_out</P>
-    <P Name="ZOrder">85</P>
-    <P Name="Src">237#out:1</P>
-    <P Name="Points">[45, 0]</P>
-    <Branch>
-      <P Name="ZOrder">49</P>
-      <P Name="Points">[0, -175]</P>
-      <P Name="Dst">337#in:2</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">48</P>
-      <P Name="Labels">[2, 1]</P>
-      <P Name="Points">[0, 86; 534, 0; 0, -41]</P>
-      <P Name="Dst">348#in:2</P>
-    </Branch>
+    <P Name="ZOrder">171</P>
+    <P Name="Src">388#out:1</P>
+    <P Name="Dst">342#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">51</P>
-    <P Name="Src">352#out:1</P>
-    <P Name="Points">[-160, 0]</P>
-    <P Name="Dst">354#in:2</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">52</P>
-    <P Name="Src">359#out:1</P>
-    <P Name="Points">[2, 0; 0, -155]</P>
-    <P Name="Dst">336#in:5</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">53</P>
-    <P Name="Src">358#out:1</P>
-    <P Name="Dst">336#in:4</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">54</P>
-    <P Name="Src">343#out:1</P>
-    <P Name="Dst">349#in:2</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">55</P>
-    <P Name="Src">348#out:1</P>
-    <P Name="Dst">352#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">56</P>
-    <P Name="Src">340#out:1</P>
-    <P Name="Dst">343#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">57</P>
-    <P Name="Src">341#out:1</P>
-    <P Name="Points">[104, 0; 0, 60]</P>
-    <P Name="Dst">336#in:2</P>
-  </Line>
-  <Line>
-    <P Name="Name">u_sat</P>
-    <P Name="ZOrder">63</P>
-    <P Name="Src">351#out:1</P>
-    <P Name="Points">[15, 0]</P>
-    <Branch>
-      <P Name="ZOrder">62</P>
-      <P Name="Labels">[1, 0]</P>
-      <P Name="Points">[0, 95]</P>
-      <P Name="Dst">353#in:2</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">61</P>
-      <P Name="Labels">[1, 1]</P>
-      <P Name="Points">[35, 0]</P>
-      <Branch>
-        <P Name="ZOrder">90</P>
-        <P Name="Dst">257#in:1</P>
-      </Branch>
-      <Branch>
-        <P Name="ZOrder">89</P>
-        <P Name="Dst">350#in:1</P>
-      </Branch>
-      <Branch>
-        <P Name="ZOrder">58</P>
-        <P Name="Dst">356#in:1</P>
-      </Branch>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">64</P>
-    <P Name="Src">350#out:1</P>
-    <P Name="Dst">348#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">68</P>
-    <P Name="Src">342#out:1</P>
-    <P Name="Points">[94, 0; 0, 40]</P>
-    <P Name="Dst">336#in:3</P>
-  </Line>
-  <Line>
-    <P Name="Name">ei</P>
-    <P Name="ZOrder">69</P>
-    <P Name="Labels">[1, 1]</P>
-    <P Name="Src">346#out:1</P>
-    <P Name="Dst">358#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">71</P>
-    <P Name="Src">345#out:1</P>
-    <P Name="Dst">349#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">72</P>
-    <P Name="Src">344#out:1</P>
-    <P Name="Points">[-335, 0]</P>
-    <P Name="Dst">337#in:3</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">79</P>
-    <P Name="Src">354#out:1</P>
-    <P Name="Dst">359#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">80</P>
-    <P Name="Src">349#out:1</P>
-    <P Name="Dst">354#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">81</P>
-    <P Name="Src">353#out:1</P>
-    <P Name="Points">[0, 5]</P>
-    <P Name="Dst">344#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">86</P>
-    <P Name="Src">236#out:1</P>
-    <P Name="Points">[28, 0]</P>
-    <Branch>
-      <P Name="ZOrder">88</P>
-      <P Name="Points">[0, 155]</P>
-      <P Name="Dst">345#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">87</P>
-      <P Name="Dst">337#in:1</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">145</P>
-    <P Name="Src">347#out:1</P>
-    <P Name="Dst">373#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">147</P>
-    <P Name="Src">373#out:1</P>
-    <P Name="Points">[0, 0]</P>
-    <Branch>
-      <P Name="ZOrder">146</P>
-      <P Name="Points">[130, 0; 0, 220; 20, 0; 0, 150]</P>
-      <P Name="Dst">350#in:2</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">148</P>
-      <P Name="Points">[0, 110; -35, 0]</P>
-      <P Name="Dst">336#in:1</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">150</P>
-    <P Name="Src">385#out:1</P>
-    <P Name="Dst">347#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">151</P>
+    <P Name="ZOrder">172</P>
     <P Name="Src">386#out:1</P>
     <P Name="Dst">341#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">152</P>
-    <P Name="Src">388#out:1</P>
-    <P Name="Dst">342#in:1</P>
+    <P Name="ZOrder">173</P>
+    <P Name="Src">385#out:1</P>
+    <P Name="Dst">347#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">174</P>
+    <P Name="Src">340#out:1</P>
+    <P Name="Dst">343#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">176</P>
+    <P Name="Src">373#out:1</P>
+    <P Name="Points">[45, 0]</P>
+    <Branch>
+      <P Name="ZOrder">175</P>
+      <P Name="Points">[405, 0; 0, 530; -110, 0]</P>
+      <P Name="Dst">350#in:2</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">177</P>
+      <P Name="Points">[0, 165]</P>
+      <P Name="Dst">336#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">178</P>
+    <P Name="Src">342#out:1</P>
+    <P Name="Points">[120, 0; 0, 55]</P>
+    <P Name="Dst">336#in:3</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">179</P>
+    <P Name="Src">343#out:1</P>
+    <P Name="Dst">349#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">180</P>
+    <P Name="Src">344#out:1</P>
+    <P Name="Points">[-485, 0; 0, -80]</P>
+    <P Name="Dst">337#in:3</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">181</P>
+    <P Name="Src">345#out:1</P>
+    <P Name="Dst">349#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">182</P>
+    <P Name="Src">341#out:1</P>
+    <P Name="Points">[140, 0; 0, 110]</P>
+    <P Name="Dst">336#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Name">ei</P>
+    <P Name="ZOrder">183</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">346#out:1</P>
+    <P Name="Dst">358#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">184</P>
+    <P Name="Src">347#out:1</P>
+    <P Name="Dst">373#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">185</P>
+    <P Name="Src">349#out:1</P>
+    <P Name="Dst">354#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">186</P>
+    <P Name="Src">348#out:1</P>
+    <P Name="Dst">352#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">187</P>
+    <P Name="Src">350#out:1</P>
+    <P Name="Dst">348#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">u_sat</P>
+    <P Name="ZOrder">193</P>
+    <P Name="Labels">[1, 0]</P>
+    <P Name="Src">351#out:1</P>
+    <P Name="Points">[15, 0]</P>
+    <Branch>
+      <P Name="ZOrder">191</P>
+      <P Name="Points">[40, 0]</P>
+      <Branch>
+        <P Name="ZOrder">189</P>
+        <P Name="Points">[45, 0]</P>
+        <Branch>
+          <P Name="ZOrder">188</P>
+          <P Name="Dst">257#in:1</P>
+        </Branch>
+        <Branch>
+          <P Name="ZOrder">190</P>
+          <P Name="Dst">350#in:1</P>
+        </Branch>
+      </Branch>
+      <Branch>
+        <P Name="ZOrder">192</P>
+        <P Name="Dst">356#in:1</P>
+      </Branch>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">194</P>
+      <P Name="Points">[0, 70]</P>
+      <P Name="Dst">353#in:2</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">195</P>
+    <P Name="Src">352#out:1</P>
+    <P Name="Points">[-210, 0]</P>
+    <P Name="Dst">354#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">196</P>
+    <P Name="Src">354#out:1</P>
+    <P Name="Dst">359#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">197</P>
+    <P Name="Src">353#out:1</P>
+    <P Name="Points">[0, 35]</P>
+    <P Name="Dst">344#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">198</P>
+    <P Name="Src">358#out:1</P>
+    <P Name="Dst">336#in:4</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">199</P>
+    <P Name="Src">359#out:1</P>
+    <P Name="Points">[40, 0; 0, -165]</P>
+    <P Name="Dst">336#in:5</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">201</P>
+    <P Name="Src">236#out:1</P>
+    <P Name="Points">[10, 0]</P>
+    <Branch>
+      <P Name="ZOrder">200</P>
+      <P Name="Dst">337#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">202</P>
+      <P Name="Points">[0, 180]</P>
+      <P Name="Dst">345#in:1</P>
+    </Branch>
   </Line>
 </System>
 
@@ -5352,7 +5358,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
   <P Name="SIDHighWatermark">388</P>
   <Block BlockType="Scope" Name="3165" SID="1">
     <PortCounts in="3"/>
-    <P Name="Position">[2740, 250, 2825, 340]</P>
+    <P Name="Position">[3385, 80, 3475, 260]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ScopeSpecificationString">Simulink.scopes.TimeScopeBlockCfg(&apos;CurrentConfiguration&apos;, extmgr.ConfigurationSet(extmgr.Configuration(&apos;Core&apos;,&apos;General UI&apos;,true),extmgr.Configuration(&apos;Core&apos;,&apos;Source UI&apos;,true),extmgr.Configuration(&apos;Sources&apos;,&apos;WiredSimulink&apos;,true,&apos;DataLoggingVariableName&apos;,&apos;ScopeData1&apos;),extmgr.Configuration(&apos;Visuals&apos;,&apos;Time Domain&apos;,true,&apos;SerializedDisplays&apos;,{struct(&apos;MinYLimReal&apos;,&apos;-27.46159&apos;,&apos;MaxYLimReal&apos;,&apos;34.45898&apos;,&apos;YLabelReal&apos;,&apos;&apos;,&apos;MinYLimMag&apos;,&apos;0.00000&apos;,&apos;MaxYLimMag&apos;,&apos;34.45898&apos;,&apos;LegendVisibility&apos;,&apos;On&apos;,&apos;XGrid&apos;,true,&apos;YGrid&apos;,true,&apos;PlotMagPhase&apos;,false,&apos;AxesColor&apos;,[0 0 0],&apos;AxesTickColor&apos;,[0.686274509803922 0.686274509803922 0.686274509803922],&apos;ColorOrder&apos;,[1 0.909803921568627 0.392156862745098;0.149019607843137 0.549019607843137 0.866666666666667;0.96078431372549 0.466666666666667 0.16078431372549;0.286274509803922 0.858823529411765 0.250980392156863;0.752941176470588 0.36078431372549 0.984313725490196;0.423529411764706 0.956862745098039 1;0.949019607843137 0.403921568627451 0.772549019607843],&apos;Title&apos;,&apos;%&lt;SignalLabel&gt;&apos;,&apos;LinePropertiesCache&apos;,{{}},&apos;UserDefinedChannelNames&apos;,{{}},&apos;NumLines&apos;,3,&apos;LineNames&apos;,{{&apos;real_measure&apos;,&apos;input&apos;,&apos;sim_measure&apos;}},&apos;ShowContent&apos;,true,&apos;Placement&apos;,1)},&apos;DisplayPropertyDefaults&apos;,struct(&apos;MinYLimReal&apos;,&apos;-27.46159&apos;,&apos;MaxYLimReal&apos;,&apos;34.45898&apos;,&apos;YLabelReal&apos;,&apos;&apos;,&apos;MinYLimMag&apos;,&apos;0.00000&apos;,&apos;MaxYLimMag&apos;,&apos;34.45898&apos;,&apos;LegendVisibility&apos;,&apos;On&apos;,&apos;XGrid&apos;,true,&apos;YGrid&apos;,true,&apos;PlotMagPhase&apos;,false,&apos;AxesColor&apos;,[0 0 0],&apos;AxesTickColor&apos;,[0.686274509803922 0.686274509803922 0.686274509803922],&apos;ColorOrder&apos;,[0.0745098039215686 0.623529411764706 1;1 0.411764705882353 0.16078431372549;1 1 0.0666666666666667;0.717647058823529 0.274509803921569 1;0.392156862745098 0.831372549019608 0.0745098039215686;0.0588235294117647 1 1;1 0.0745098039215686 0.650980392156863])),extmgr.Configuration(&apos;Tools&apos;,&apos;Plot Navigation&apos;,true,&apos;OnceAtStop&apos;,false,&apos;PreviousAutoscale&apos;,&apos;XY&apos;),extmgr.Configuration(&apos;Tools&apos;,&apos;Measurements&apos;,true,&apos;Version&apos;,&apos;2024b&apos;)),&apos;Version&apos;,&apos;2024b&apos;,&apos;Position&apos;,[1 41 1920 963])</P>
     <P Name="NumInputPorts">3</P>
@@ -5360,7 +5366,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
   </Block>
   <Block BlockType="Scope" Name="3166" SID="2">
     <PortCounts in="3"/>
-    <P Name="Position">[2740, 495, 2825, 585]</P>
+    <P Name="Position">[3385, 330, 3475, 510]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ScopeSpecificationString">Simulink.scopes.TimeScopeBlockCfg(&apos;CurrentConfiguration&apos;, extmgr.ConfigurationSet(extmgr.Configuration(&apos;Core&apos;,&apos;General UI&apos;,true),extmgr.Configuration(&apos;Core&apos;,&apos;Source UI&apos;,true),extmgr.Configuration(&apos;Sources&apos;,&apos;WiredSimulink&apos;,true,&apos;DataLoggingVariableName&apos;,&apos;ScopeData2&apos;),extmgr.Configuration(&apos;Visuals&apos;,&apos;Time Domain&apos;,true,&apos;SerializedDisplays&apos;,{struct(&apos;MinYLimReal&apos;,&apos;-1.28349&apos;,&apos;MaxYLimReal&apos;,&apos;11.5514&apos;,&apos;YLabelReal&apos;,&apos;&apos;,&apos;MinYLimMag&apos;,&apos;0.00000&apos;,&apos;MaxYLimMag&apos;,&apos;11.5514&apos;,&apos;LegendVisibility&apos;,&apos;off&apos;,&apos;XGrid&apos;,true,&apos;YGrid&apos;,true,&apos;PlotMagPhase&apos;,false,&apos;AxesColor&apos;,[0 0 0],&apos;AxesTickColor&apos;,[0.686274509803922 0.686274509803922 0.686274509803922],&apos;ColorOrder&apos;,[1 0.909803921568627 0.392156862745098;0.149019607843137 0.549019607843137 0.866666666666667;0.96078431372549 0.466666666666667 0.16078431372549;0.286274509803922 0.858823529411765 0.250980392156863;0.752941176470588 0.36078431372549 0.984313725490196;0.423529411764706 0.956862745098039 1;0.949019607843137 0.403921568627451 0.772549019607843],&apos;Title&apos;,&apos;%&lt;SignalLabel&gt;&apos;,&apos;LinePropertiesCache&apos;,{{}},&apos;UserDefinedChannelNames&apos;,{{}},&apos;NumLines&apos;,3,&apos;LineNames&apos;,{{&apos;real_measure&apos;,&apos;input&apos;,&apos;sim_measure&apos;}},&apos;ShowContent&apos;,true,&apos;Placement&apos;,1)},&apos;DisplayPropertyDefaults&apos;,struct(&apos;MinYLimReal&apos;,&apos;-1.28349&apos;,&apos;MaxYLimReal&apos;,&apos;11.5514&apos;,&apos;YLabelReal&apos;,&apos;&apos;,&apos;MinYLimMag&apos;,&apos;0.00000&apos;,&apos;MaxYLimMag&apos;,&apos;11.5514&apos;,&apos;LegendVisibility&apos;,&apos;off&apos;,&apos;XGrid&apos;,true,&apos;YGrid&apos;,true,&apos;PlotMagPhase&apos;,false,&apos;AxesColor&apos;,[0 0 0],&apos;AxesTickColor&apos;,[0.686274509803922 0.686274509803922 0.686274509803922],&apos;ColorOrder&apos;,[0.0745098039215686 0.623529411764706 1;1 0.411764705882353 0.16078431372549;1 1 0.0666666666666667;0.717647058823529 0.274509803921569 1;0.392156862745098 0.831372549019608 0.0745098039215686;0.0588235294117647 1 1;1 0.0745098039215686 0.650980392156863])),extmgr.Configuration(&apos;Tools&apos;,&apos;Plot Navigation&apos;,true,&apos;OnceAtStop&apos;,false,&apos;PreviousAutoscale&apos;,&apos;XY&apos;),extmgr.Configuration(&apos;Tools&apos;,&apos;Measurements&apos;,true,&apos;Version&apos;,&apos;2024b&apos;)),&apos;Version&apos;,&apos;2024b&apos;)</P>
     <P Name="NumInputPorts">3</P>
@@ -5368,19 +5374,19 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
   </Block>
   <Block BlockType="Demux" Name="Demux ff lead" SID="375">
     <PortCounts in="1" out="6"/>
-    <P Name="Position">[185, 643, 190, 722]</P>
+    <P Name="Position">[290, 537, 295, 808]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Outputs">6</P>
   </Block>
   <Block BlockType="Demux" Name="Demux traj" SID="371">
     <PortCounts in="1" out="6"/>
-    <P Name="Position">[185, 408, 190, 487]</P>
+    <P Name="Position">[290, 167, 295, 438]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Outputs">6</P>
   </Block>
   <Block BlockType="SubSystem" Name="Direct Kinematics" SID="28">
     <PortCounts in="2" out="2"/>
-    <P Name="Position">[3185, 379, 3275, 466]</P>
+    <P Name="Position">[3915, 210, 4015, 370]</P>
     <P Name="ZOrder">100000</P>
     <P Name="LibrarySourceProduct" Ref="bdmxdata:LibrarySourceProduct_28"/>
     <P Name="ErrorFcn">Stateflow.Translate.translate</P>
@@ -5403,7 +5409,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
   </Block>
   <Block BlockType="Reference" Name="Encoders" SID="29">
     <PortCounts out="2"/>
-    <P Name="Position">[2025, 449, 2110, 511]</P>
+    <P Name="Position">[2535, 215, 2620, 475]</P>
     <P Name="ZOrder">100000</P>
     <P Name="AttributesFormatString">(%&lt;object_name&gt;)</P>
     <P Name="LibraryVersion">1.2336</P>
@@ -5427,17 +5433,17 @@ Timebase</P>
     </InstanceData>
   </Block>
   <Block BlockType="From" Name="From" SID="30">
-    <P Name="Position">[1995, 298, 2120, 332]</P>
+    <P Name="Position">[2275, 71, 2425, 99]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">Control3166</P>
   </Block>
   <Block BlockType="From" Name="From1" SID="31">
-    <P Name="Position">[1710, 485, 1855, 515]</P>
+    <P Name="Position">[1975, 395, 2125, 425]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">Control3166</P>
   </Block>
   <Block BlockType="From" Name="From10" SID="32">
-    <P Name="Position">[2490, 311, 2630, 339]</P>
+    <P Name="Position">[3085, 215, 3235, 245]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">SimMeasure3165</P>
     <PortProperties>
@@ -5448,7 +5454,7 @@ Timebase</P>
     </PortProperties>
   </Block>
   <Block BlockType="From" Name="From11" SID="33">
-    <P Name="Position">[2495, 496, 2635, 524]</P>
+    <P Name="Position">[3085, 345, 3235, 375]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">Measure3166</P>
     <PortProperties>
@@ -5458,7 +5464,7 @@ Timebase</P>
     </PortProperties>
   </Block>
   <Block BlockType="From" Name="From12" SID="34">
-    <P Name="Position">[2495, 526, 2635, 554]</P>
+    <P Name="Position">[3085, 405, 3235, 435]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">Input3166</P>
     <PortProperties>
@@ -5468,28 +5474,28 @@ Timebase</P>
     </PortProperties>
   </Block>
   <Block BlockType="From" Name="From13" SID="35">
-    <P Name="Position">[700, 896, 790, 924]</P>
+    <P Name="Position">[1130, 1035, 1270, 1065]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">Input3165</P>
     <P Name="TagVisibility">global</P>
   </Block>
   <Block BlockType="From" Name="From14" SID="36">
-    <P Name="Position">[705, 1101, 795, 1129]</P>
+    <P Name="Position">[1130, 1285, 1270, 1315]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">Input3166</P>
   </Block>
   <Block BlockType="From" Name="From17" SID="37">
-    <P Name="Position">[2910, 386, 3020, 414]</P>
+    <P Name="Position">[3585, 235, 3695, 265]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">Measure3165</P>
   </Block>
   <Block BlockType="From" Name="From18" SID="38">
-    <P Name="Position">[2910, 431, 3020, 459]</P>
+    <P Name="Position">[3585, 315, 3695, 345]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">Measure3166</P>
   </Block>
   <Block BlockType="From" Name="From2" SID="39">
-    <P Name="Position">[2490, 251, 2630, 279]</P>
+    <P Name="Position">[3085, 95, 3235, 125]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">Measure3165</P>
     <PortProperties>
@@ -5499,32 +5505,32 @@ Timebase</P>
     </PortProperties>
   </Block>
   <Block BlockType="From" Name="From3" SID="40">
-    <P Name="Position">[940, 318, 1035, 352]</P>
+    <P Name="Position">[1130, 225, 1240, 255]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">Measure3165</P>
   </Block>
   <Block BlockType="From" Name="From4" SID="41">
-    <P Name="Position">[940, 263, 1035, 297]</P>
+    <P Name="Position">[1130, 165, 1240, 195]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">phi</P>
   </Block>
   <Block BlockType="From" Name="From5" SID="42">
-    <P Name="Position">[940, 513, 1035, 547]</P>
+    <P Name="Position">[1130, 465, 1240, 495]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">Measure3166</P>
   </Block>
   <Block BlockType="From" Name="From6" SID="43">
-    <P Name="Position">[940, 458, 1035, 492]</P>
+    <P Name="Position">[1130, 405, 1240, 435]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">theta</P>
   </Block>
   <Block BlockType="From" Name="From7" SID="44">
-    <P Name="Position">[1710, 445, 1855, 475]</P>
+    <P Name="Position">[1975, 265, 2125, 295]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">Control3165</P>
   </Block>
   <Block BlockType="From" Name="From8" SID="45">
-    <P Name="Position">[2495, 556, 2635, 584]</P>
+    <P Name="Position">[3085, 465, 3235, 495]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">SimMeasure3166</P>
     <PortProperties>
@@ -5535,7 +5541,7 @@ Timebase</P>
     </PortProperties>
   </Block>
   <Block BlockType="From" Name="From9" SID="46">
-    <P Name="Position">[2490, 281, 2630, 309]</P>
+    <P Name="Position">[3085, 155, 3235, 185]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">Input3165</P>
     <P Name="TagVisibility">global</P>
@@ -5546,17 +5552,17 @@ Timebase</P>
     </PortProperties>
   </Block>
   <Block BlockType="Gain" Name="Gain" SID="47">
-    <P Name="Position">[2175, 415, 2250, 465]</P>
+    <P Name="Position">[2695, 255, 2770, 305]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">360/4096</P>
   </Block>
   <Block BlockType="Gain" Name="Gain1" SID="48">
-    <P Name="Position">[2180, 480, 2245, 540]</P>
+    <P Name="Position">[2695, 385, 2770, 435]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">360/4096</P>
   </Block>
   <Block BlockType="Gain" Name="Gain2" SID="49">
-    <P Name="Position">[1555, 879, 1640, 941]</P>
+    <P Name="Position">[2080, 1019, 2165, 1081]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">-360/(2*pi)</P>
     <PortProperties>
@@ -5566,7 +5572,7 @@ Timebase</P>
     </PortProperties>
   </Block>
   <Block BlockType="Gain" Name="Gain3" SID="50">
-    <P Name="Position">[1585, 1084, 1670, 1146]</P>
+    <P Name="Position">[2080, 1269, 2165, 1331]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">-360/(2*pi)</P>
     <PortProperties>
@@ -5576,7 +5582,7 @@ Timebase</P>
     </PortProperties>
   </Block>
   <Block BlockType="Gain" Name="Gain4" SID="270">
-    <P Name="Position">[550, 365, 580, 395]</P>
+    <P Name="Position">[600, 175, 630, 205]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">360/(2*pi)</P>
     <PortProperties>
@@ -5586,7 +5592,7 @@ Timebase</P>
     </PortProperties>
   </Block>
   <Block BlockType="Gain" Name="Gain5" SID="271">
-    <P Name="Position">[550, 395, 580, 425]</P>
+    <P Name="Position">[600, 220, 630, 250]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">360/(2*pi)</P>
     <PortProperties>
@@ -5596,110 +5602,110 @@ Timebase</P>
     </PortProperties>
   </Block>
   <Block BlockType="Gain" Name="Gain6" SID="53">
-    <P Name="Position">[3090, 385, 3120, 415]</P>
+    <P Name="Position">[3815, 235, 3845, 265]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">(2*pi)/360</P>
   </Block>
   <Block BlockType="Gain" Name="Gain7" SID="54">
-    <P Name="Position">[3090, 430, 3120, 460]</P>
+    <P Name="Position">[3815, 315, 3845, 345]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Gain">(2*pi)/360</P>
   </Block>
   <Block BlockType="Goto" Name="Goto" SID="55">
-    <P Name="Position">[1495, 295, 1640, 325]</P>
+    <P Name="Position">[1710, 195, 1855, 225]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">Control3165</P>
   </Block>
   <Block BlockType="Goto" Name="Goto ddphi_ff" SID="379">
-    <P Name="Position">[500, 730, 540, 760]</P>
+    <P Name="Position">[600, 727, 700, 753]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ShowName">off</P>
     <P Name="GotoTag">ddphi_ff</P>
     <P Name="TagVisibility">global</P>
   </Block>
   <Block BlockType="Goto" Name="Goto ddtheta_ff" SID="380">
-    <P Name="Position">[500, 765, 540, 795]</P>
+    <P Name="Position">[600, 772, 700, 798]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ShowName">off</P>
     <P Name="GotoTag">ddtheta_ff</P>
     <P Name="TagVisibility">global</P>
   </Block>
   <Block BlockType="Goto" Name="Goto dphi_ff" SID="377">
-    <P Name="Position">[500, 660, 540, 690]</P>
+    <P Name="Position">[600, 637, 700, 663]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ShowName">off</P>
     <P Name="GotoTag">dphi_ff</P>
     <P Name="TagVisibility">global</P>
   </Block>
   <Block BlockType="Goto" Name="Goto dtheta_ff" SID="378">
-    <P Name="Position">[500, 695, 540, 725]</P>
+    <P Name="Position">[600, 682, 700, 708]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ShowName">off</P>
     <P Name="GotoTag">dtheta_ff</P>
     <P Name="TagVisibility">global</P>
   </Block>
   <Block BlockType="Goto" Name="Goto1" SID="56">
-    <P Name="Position">[2285, 425, 2385, 455]</P>
+    <P Name="Position">[2855, 265, 2965, 295]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">Measure3165</P>
   </Block>
   <Block BlockType="Goto" Name="Goto16" SID="272">
-    <P Name="Position">[500, 425, 540, 455]</P>
+    <P Name="Position">[600, 267, 700, 293]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">dphi</P>
     <P Name="TagVisibility">global</P>
   </Block>
   <Block BlockType="Goto" Name="Goto17" SID="273">
-    <P Name="Position">[500, 460, 540, 490]</P>
+    <P Name="Position">[600, 312, 700, 338]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">dtheta</P>
     <P Name="TagVisibility">global</P>
   </Block>
   <Block BlockType="Goto" Name="Goto18" SID="274">
-    <P Name="Position">[780, 337, 860, 373]</P>
+    <P Name="Position">[910, 113, 1000, 147]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">phi</P>
   </Block>
   <Block BlockType="Goto" Name="Goto19" SID="275">
-    <P Name="Position">[780, 437, 860, 473]</P>
+    <P Name="Position">[910, 278, 1000, 312]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">theta</P>
   </Block>
   <Block BlockType="Goto" Name="Goto2" SID="59">
-    <P Name="Position">[2285, 495, 2385, 525]</P>
+    <P Name="Position">[2855, 395, 2965, 425]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">Measure3166</P>
   </Block>
   <Block BlockType="Goto" Name="Goto20" SID="276">
-    <P Name="Position">[500, 495, 540, 525]</P>
+    <P Name="Position">[600, 357, 700, 383]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">ddphi</P>
     <P Name="TagVisibility">global</P>
   </Block>
   <Block BlockType="Goto" Name="Goto21" SID="277">
-    <P Name="Position">[500, 530, 540, 560]</P>
+    <P Name="Position">[600, 402, 700, 428]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">ddtheta</P>
     <P Name="TagVisibility">global</P>
   </Block>
   <Block BlockType="Goto" Name="Goto4" SID="61">
-    <P Name="Position">[1495, 490, 1640, 520]</P>
+    <P Name="Position">[1710, 435, 1855, 465]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">Control3166</P>
   </Block>
   <Block BlockType="Goto" Name="Goto6" SID="63">
-    <P Name="Position">[1800, 895, 1925, 925]</P>
+    <P Name="Position">[2290, 1035, 2430, 1065]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">SimMeasure3165</P>
   </Block>
   <Block BlockType="Goto" Name="Goto7" SID="64">
-    <P Name="Position">[1780, 1100, 1905, 1130]</P>
+    <P Name="Position">[2290, 1285, 2430, 1315]</P>
     <P Name="ZOrder">100000</P>
     <P Name="GotoTag">SimMeasure3166</P>
   </Block>
   <Block BlockType="Reference" Name="HIL Initialize" SID="67">
     <PortCounts/>
-    <P Name="Position">[1830, 319, 1914, 394]</P>
+    <P Name="Position">[2005, 62, 2090, 138]</P>
     <P Name="ZOrder">100000</P>
     <P Name="AttributesFormatString">%&lt;object_name&gt; (%&lt;board_type&gt;-%&lt;board_number&gt;)</P>
     <P Name="LibraryVersion">1.2336</P>
@@ -5794,7 +5800,7 @@ Timebase</P>
   </Block>
   <Block BlockType="SubSystem" Name="IK ff lead" SID="376">
     <PortCounts in="6" out="6"/>
-    <P Name="Position">[385, 640, 470, 725]</P>
+    <P Name="Position">[410, 537, 520, 808]</P>
     <P Name="ZOrder">100000</P>
     <P Name="LibrarySourceProduct" Ref="bdmxdata:LibrarySourceProduct_376"/>
     <P Name="ErrorFcn">Stateflow.Translate.translate</P>
@@ -5829,7 +5835,7 @@ Timebase</P>
   </Block>
   <Block BlockType="Integrator" Name="Integrator" SID="68">
     <PortCounts in="1" out="1"/>
-    <P Name="Position">[1445, 1100, 1475, 1130]</P>
+    <P Name="Position">[1950, 1285, 1980, 1315]</P>
     <P Name="ZOrder">100000</P>
     <PortProperties>
       <Port Type="out" Index="1">
@@ -5839,7 +5845,7 @@ Timebase</P>
   </Block>
   <Block BlockType="Integrator" Name="Integrator1" SID="69">
     <PortCounts in="1" out="1"/>
-    <P Name="Position">[1415, 895, 1445, 925]</P>
+    <P Name="Position">[1950, 1035, 1980, 1065]</P>
     <P Name="ZOrder">100000</P>
     <PortProperties>
       <Port Type="out" Index="1">
@@ -5848,31 +5854,31 @@ Timebase</P>
     </PortProperties>
   </Block>
   <Block BlockType="ManualSwitch" Name="Manual Switch" SID="302">
-    <P Name="Position">[1382, 340, 1398, 360]</P>
+    <P Name="Position">[1622, 270, 1638, 290]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockRotation">270</P>
     <P Name="NameLocation">right</P>
     <P Name="CurrentSetting">0</P>
   </Block>
   <Block BlockType="ManualSwitch" Name="Manual Switch1" SID="306">
-    <P Name="Position">[1382, 535, 1398, 555]</P>
+    <P Name="Position">[1622, 510, 1638, 530]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockRotation">270</P>
     <P Name="NameLocation">right</P>
     <P Name="CurrentSetting">0</P>
   </Block>
   <Block BlockType="ManualSwitch" Name="Manual Switch5" SID="281">
-    <P Name="Position">[710, 437, 740, 473]</P>
+    <P Name="Position">[820, 267, 850, 318]</P>
     <P Name="ZOrder">100000</P>
   </Block>
   <Block BlockType="ManualSwitch" Name="Manual Switch6" SID="282">
-    <P Name="Position">[710, 337, 740, 373]</P>
+    <P Name="Position">[820, 102, 850, 153]</P>
     <P Name="ZOrder">100000</P>
     <P Name="CurrentSetting">0</P>
   </Block>
   <Block BlockType="Reference" Name="Motors Commands" SID="73">
     <PortCounts in="2"/>
-    <P Name="Position">[1910, 441, 1995, 519]</P>
+    <P Name="Position">[2365, 215, 2450, 475]</P>
     <P Name="ZOrder">100000</P>
     <P Name="AttributesFormatString">(%&lt;object_name&gt;)</P>
     <P Name="LibraryVersion">1.2336</P>
@@ -5892,14 +5898,14 @@ Timebase</P>
   </Block>
   <Block BlockType="Mux" Name="Mux" SID="74">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[2185, 306, 2190, 344]</P>
+    <P Name="Position">[2500, 70, 2505, 130]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Inputs">2</P>
     <P Name="DisplayOption">bar</P>
   </Block>
   <Block BlockType="Reference" Name="PID Controller2" SID="75">
     <PortCounts in="1" out="1"/>
-    <P Name="Position">[895, 892, 935, 928]</P>
+    <P Name="Position">[1410, 1032, 1450, 1068]</P>
     <P Name="ZOrder">100000</P>
     <P Name="LibrarySourceBlock">simulink/Continuous/PID Controller</P>
     <P Name="LibraryVersion">9.15</P>
@@ -6109,7 +6115,7 @@ Timebase</P>
   </Block>
   <Block BlockType="Reference" Name="PID Controller3" SID="76">
     <PortCounts in="1" out="1"/>
-    <P Name="Position">[900, 1097, 940, 1133]</P>
+    <P Name="Position">[1410, 1282, 1450, 1318]</P>
     <P Name="ZOrder">100000</P>
     <P Name="LibrarySourceBlock">simulink/Continuous/PID Controller</P>
     <P Name="LibraryVersion">9.15</P>
@@ -6318,20 +6324,20 @@ Timebase</P>
     </InstanceData>
   </Block>
   <Block BlockType="Saturate" Name="Saturation" SID="77">
-    <P Name="Position">[970, 895, 1000, 925]</P>
+    <P Name="Position">[1510, 1035, 1540, 1065]</P>
     <P Name="ZOrder">100000</P>
     <P Name="UpperLimit">6</P>
     <P Name="LowerLimit">-6</P>
   </Block>
   <Block BlockType="Saturate" Name="Saturation2" SID="78">
-    <P Name="Position">[975, 1100, 1005, 1130]</P>
+    <P Name="Position">[1510, 1285, 1540, 1315]</P>
     <P Name="ZOrder">100000</P>
     <P Name="UpperLimit">6</P>
     <P Name="LowerLimit">-6</P>
   </Block>
   <Block BlockType="Scope" Name="Scope" SID="79">
     <PortCounts in="1"/>
-    <P Name="Position">[3330, 299, 3360, 331]</P>
+    <P Name="Position">[4155, 164, 4185, 196]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ScopeSpecificationString">Simulink.scopes.TimeScopeBlockCfg(&apos;CurrentConfiguration&apos;, extmgr.ConfigurationSet(extmgr.Configuration(&apos;Core&apos;,&apos;General UI&apos;,true),extmgr.Configuration(&apos;Core&apos;,&apos;Source UI&apos;,true),extmgr.Configuration(&apos;Sources&apos;,&apos;WiredSimulink&apos;,true,&apos;DataLoggingVariableName&apos;,&apos;ScopeData3&apos;),extmgr.Configuration(&apos;Visuals&apos;,&apos;Time Domain&apos;,true,&apos;SerializedDisplays&apos;,{struct(&apos;MinYLimReal&apos;,&apos;0.06863&apos;,&apos;MaxYLimReal&apos;,&apos;0.18517&apos;,&apos;YLabelReal&apos;,&apos;&apos;,&apos;MinYLimMag&apos;,&apos;0.06863&apos;,&apos;MaxYLimMag&apos;,&apos;0.18517&apos;,&apos;LegendVisibility&apos;,&apos;off&apos;,&apos;XGrid&apos;,true,&apos;YGrid&apos;,true,&apos;PlotMagPhase&apos;,false,&apos;AxesColor&apos;,[0 0 0],&apos;AxesTickColor&apos;,[0.686274509803922 0.686274509803922 0.686274509803922],&apos;ColorOrder&apos;,[1 0.909803921568627 0.392156862745098;0.149019607843137 0.549019607843137 0.866666666666667;0.96078431372549 0.466666666666667 0.16078431372549;0.286274509803922 0.858823529411765 0.250980392156863;0.752941176470588 0.36078431372549 0.984313725490196;0.423529411764706 0.956862745098039 1;0.949019607843137 0.403921568627451 0.772549019607843],&apos;Title&apos;,&apos;%&lt;SignalLabel&gt;&apos;,&apos;LinePropertiesCache&apos;,{{}},&apos;UserDefinedChannelNames&apos;,{{}},&apos;NumLines&apos;,1,&apos;LineNames&apos;,{{&apos;x&apos;}},&apos;ShowContent&apos;,true,&apos;Placement&apos;,1)},&apos;DisplayPropertyDefaults&apos;,struct(&apos;MinYLimReal&apos;,&apos;0.06863&apos;,&apos;MaxYLimReal&apos;,&apos;0.18517&apos;,&apos;YLabelReal&apos;,&apos;&apos;,&apos;MinYLimMag&apos;,&apos;0.06863&apos;,&apos;MaxYLimMag&apos;,&apos;0.18517&apos;,&apos;LegendVisibility&apos;,&apos;off&apos;,&apos;XGrid&apos;,true,&apos;YGrid&apos;,true,&apos;PlotMagPhase&apos;,false,&apos;AxesColor&apos;,[0 0 0],&apos;AxesTickColor&apos;,[0.686274509803922 0.686274509803922 0.686274509803922],&apos;ColorOrder&apos;,[0.0745098039215686 0.623529411764706 1;1 0.411764705882353 0.16078431372549;1 1 0.0666666666666667;0.717647058823529 0.274509803921569 1;0.392156862745098 0.831372549019608 0.0745098039215686;0.0588235294117647 1 1;1 0.0745098039215686 0.650980392156863])),extmgr.Configuration(&apos;Tools&apos;,&apos;Plot Navigation&apos;,true),extmgr.Configuration(&apos;Tools&apos;,&apos;Measurements&apos;,true,&apos;Version&apos;,&apos;2024b&apos;)),&apos;Version&apos;,&apos;2024b&apos;)</P>
     <P Name="NumInputPorts">1</P>
@@ -6339,7 +6345,7 @@ Timebase</P>
   </Block>
   <Block BlockType="Scope" Name="Scope1" SID="80">
     <PortCounts in="1"/>
-    <P Name="Position">[3330, 514, 3360, 546]</P>
+    <P Name="Position">[4155, 384, 4185, 416]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ScopeSpecificationString">Simulink.scopes.TimeScopeBlockCfg(&apos;CurrentConfiguration&apos;, extmgr.ConfigurationSet(extmgr.Configuration(&apos;Core&apos;,&apos;General UI&apos;,true),extmgr.Configuration(&apos;Core&apos;,&apos;Source UI&apos;,true),extmgr.Configuration(&apos;Sources&apos;,&apos;WiredSimulink&apos;,true,&apos;DataLoggingVariableName&apos;,&apos;ScopeData4&apos;),extmgr.Configuration(&apos;Visuals&apos;,&apos;Time Domain&apos;,true,&apos;SerializedDisplays&apos;,{struct(&apos;MinYLimReal&apos;,&apos;0.06823&apos;,&apos;MaxYLimReal&apos;,&apos;0.18501&apos;,&apos;YLabelReal&apos;,&apos;&apos;,&apos;MinYLimMag&apos;,&apos;0.06823&apos;,&apos;MaxYLimMag&apos;,&apos;0.18501&apos;,&apos;LegendVisibility&apos;,&apos;off&apos;,&apos;XGrid&apos;,true,&apos;YGrid&apos;,true,&apos;PlotMagPhase&apos;,false,&apos;AxesColor&apos;,[0 0 0],&apos;AxesTickColor&apos;,[0.686274509803922 0.686274509803922 0.686274509803922],&apos;ColorOrder&apos;,[1 0.909803921568627 0.392156862745098;0.149019607843137 0.549019607843137 0.866666666666667;0.96078431372549 0.466666666666667 0.16078431372549;0.286274509803922 0.858823529411765 0.250980392156863;0.752941176470588 0.36078431372549 0.984313725490196;0.423529411764706 0.956862745098039 1;0.949019607843137 0.403921568627451 0.772549019607843],&apos;Title&apos;,&apos;%&lt;SignalLabel&gt;&apos;,&apos;LinePropertiesCache&apos;,{{}},&apos;UserDefinedChannelNames&apos;,{{}},&apos;NumLines&apos;,1,&apos;LineNames&apos;,{{&apos;y&apos;}},&apos;ShowContent&apos;,true,&apos;Placement&apos;,1)},&apos;DisplayPropertyDefaults&apos;,struct(&apos;MinYLimReal&apos;,&apos;0.06823&apos;,&apos;MaxYLimReal&apos;,&apos;0.18501&apos;,&apos;YLabelReal&apos;,&apos;&apos;,&apos;MinYLimMag&apos;,&apos;0.06823&apos;,&apos;MaxYLimMag&apos;,&apos;0.18501&apos;,&apos;LegendVisibility&apos;,&apos;off&apos;,&apos;XGrid&apos;,true,&apos;YGrid&apos;,true,&apos;PlotMagPhase&apos;,false,&apos;AxesColor&apos;,[0 0 0],&apos;AxesTickColor&apos;,[0.686274509803922 0.686274509803922 0.686274509803922],&apos;ColorOrder&apos;,[0.0745098039215686 0.623529411764706 1;1 0.411764705882353 0.16078431372549;1 1 0.0666666666666667;0.717647058823529 0.274509803921569 1;0.392156862745098 0.831372549019608 0.0745098039215686;0.0588235294117647 1 1;1 0.0745098039215686 0.650980392156863])),extmgr.Configuration(&apos;Tools&apos;,&apos;Plot Navigation&apos;,true),extmgr.Configuration(&apos;Tools&apos;,&apos;Measurements&apos;,true,&apos;Version&apos;,&apos;2024b&apos;)),&apos;Version&apos;,&apos;2024b&apos;)</P>
     <P Name="NumInputPorts">1</P>
@@ -6347,7 +6353,7 @@ Timebase</P>
   </Block>
   <Block BlockType="Scope" Name="Scope4" SID="81">
     <PortCounts in="1"/>
-    <P Name="Position">[1065, 804, 1095, 836]</P>
+    <P Name="Position">[1630, 959, 1660, 991]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ScopeSpecificationString">Simulink.scopes.TimeScopeBlockCfg(&apos;CurrentConfiguration&apos;, extmgr.ConfigurationSet(extmgr.Configuration(&apos;Core&apos;,&apos;General UI&apos;,true),extmgr.Configuration(&apos;Core&apos;,&apos;Source UI&apos;,true),extmgr.Configuration(&apos;Sources&apos;,&apos;WiredSimulink&apos;,true,&apos;DataLoggingVariableName&apos;,&apos;ScopeData5&apos;),extmgr.Configuration(&apos;Visuals&apos;,&apos;Time Domain&apos;,true,&apos;SerializedDisplays&apos;,{struct(&apos;MinYLimReal&apos;,&apos;-1.61857&apos;,&apos;MaxYLimReal&apos;,&apos;6.84651&apos;,&apos;YLabelReal&apos;,&apos;&apos;,&apos;MinYLimMag&apos;,&apos;0.00000&apos;,&apos;MaxYLimMag&apos;,&apos;6.84651&apos;,&apos;LegendVisibility&apos;,&apos;off&apos;,&apos;XGrid&apos;,true,&apos;YGrid&apos;,true,&apos;PlotMagPhase&apos;,false,&apos;AxesColor&apos;,[0 0 0],&apos;AxesTickColor&apos;,[0.686274509803922 0.686274509803922 0.686274509803922],&apos;ColorOrder&apos;,[1 0.909803921568627 0.392156862745098;0.149019607843137 0.549019607843137 0.866666666666667;0.96078431372549 0.466666666666667 0.16078431372549;0.286274509803922 0.858823529411765 0.250980392156863;0.752941176470588 0.36078431372549 0.984313725490196;0.423529411764706 0.956862745098039 1;0.949019607843137 0.403921568627451 0.772549019607843],&apos;Title&apos;,&apos;%&lt;SignalLabel&gt;&apos;,&apos;LinePropertiesCache&apos;,{{}},&apos;UserDefinedChannelNames&apos;,{{}},&apos;NumLines&apos;,1,&apos;LineNames&apos;,{{&apos;Saturation&apos;}},&apos;ShowContent&apos;,true,&apos;Placement&apos;,1)},&apos;DisplayPropertyDefaults&apos;,struct(&apos;MinYLimReal&apos;,&apos;-1.61857&apos;,&apos;MaxYLimReal&apos;,&apos;6.84651&apos;,&apos;YLabelReal&apos;,&apos;&apos;,&apos;MinYLimMag&apos;,&apos;0.00000&apos;,&apos;MaxYLimMag&apos;,&apos;6.84651&apos;,&apos;LegendVisibility&apos;,&apos;off&apos;,&apos;XGrid&apos;,true,&apos;YGrid&apos;,true,&apos;PlotMagPhase&apos;,false,&apos;AxesColor&apos;,[0 0 0],&apos;AxesTickColor&apos;,[0.686274509803922 0.686274509803922 0.686274509803922],&apos;ColorOrder&apos;,[0.0745098039215686 0.623529411764706 1;1 0.411764705882353 0.16078431372549;1 1 0.0666666666666667;0.717647058823529 0.274509803921569 1;0.392156862745098 0.831372549019608 0.0745098039215686;0.0588235294117647 1 1;1 0.0745098039215686 0.650980392156863])),extmgr.Configuration(&apos;Tools&apos;,&apos;Plot Navigation&apos;,true,&apos;OnceAtStop&apos;,false,&apos;PreviousAutoscale&apos;,&apos;XY&apos;),extmgr.Configuration(&apos;Tools&apos;,&apos;Measurements&apos;,true,&apos;Version&apos;,&apos;2024b&apos;)),&apos;Version&apos;,&apos;2024b&apos;)</P>
     <P Name="NumInputPorts">1</P>
@@ -6355,14 +6361,14 @@ Timebase</P>
   </Block>
   <Block BlockType="Scope" Name="Scope5" SID="82">
     <PortCounts in="1"/>
-    <P Name="Position">[1070, 1034, 1100, 1066]</P>
+    <P Name="Position">[1630, 1209, 1660, 1241]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ScopeSpecificationString">Simulink.scopes.TimeScopeBlockCfg(&apos;CurrentConfiguration&apos;, extmgr.ConfigurationSet(extmgr.Configuration(&apos;Core&apos;,&apos;General UI&apos;,true),extmgr.Configuration(&apos;Core&apos;,&apos;Source UI&apos;,true),extmgr.Configuration(&apos;Sources&apos;,&apos;WiredSimulink&apos;,true),extmgr.Configuration(&apos;Visuals&apos;,&apos;Time Domain&apos;,true,&apos;SerializedDisplays&apos;,{struct(&apos;MinYLimReal&apos;,&apos;-6.75263&apos;,&apos;MaxYLimReal&apos;,&apos;0.77369&apos;,&apos;YLabelReal&apos;,&apos;&apos;,&apos;MinYLimMag&apos;,&apos;0.00000&apos;,&apos;MaxYLimMag&apos;,&apos;6.75263&apos;,&apos;LegendVisibility&apos;,&apos;off&apos;,&apos;XGrid&apos;,true,&apos;YGrid&apos;,true,&apos;PlotMagPhase&apos;,false,&apos;AxesColor&apos;,[0 0 0],&apos;AxesTickColor&apos;,[0.686274509803922 0.686274509803922 0.686274509803922],&apos;ColorOrder&apos;,[1 0.909803921568627 0.392156862745098;0.149019607843137 0.549019607843137 0.866666666666667;0.96078431372549 0.466666666666667 0.16078431372549;0.286274509803922 0.858823529411765 0.250980392156863;0.752941176470588 0.36078431372549 0.984313725490196;0.423529411764706 0.956862745098039 1;0.949019607843137 0.403921568627451 0.772549019607843],&apos;Title&apos;,&apos;%&lt;SignalLabel&gt;&apos;,&apos;LinePropertiesCache&apos;,{{}},&apos;UserDefinedChannelNames&apos;,{{}},&apos;NumLines&apos;,1,&apos;LineNames&apos;,{{&apos;Saturation1&apos;}},&apos;ShowContent&apos;,true,&apos;Placement&apos;,1)},&apos;DisplayPropertyDefaults&apos;,struct(&apos;MinYLimReal&apos;,&apos;-6.75263&apos;,&apos;MaxYLimReal&apos;,&apos;0.77369&apos;,&apos;YLabelReal&apos;,&apos;&apos;,&apos;MinYLimMag&apos;,&apos;0.00000&apos;,&apos;MaxYLimMag&apos;,&apos;6.75263&apos;,&apos;LegendVisibility&apos;,&apos;off&apos;,&apos;XGrid&apos;,true,&apos;YGrid&apos;,true,&apos;PlotMagPhase&apos;,false,&apos;AxesColor&apos;,[0 0 0],&apos;AxesTickColor&apos;,[0.686274509803922 0.686274509803922 0.686274509803922],&apos;ColorOrder&apos;,[0.0745098039215686 0.623529411764706 1;1 0.411764705882353 0.16078431372549;1 1 0.0666666666666667;0.717647058823529 0.274509803921569 1;0.392156862745098 0.831372549019608 0.0745098039215686;0.0588235294117647 1 1;1 0.0745098039215686 0.650980392156863])),extmgr.Configuration(&apos;Tools&apos;,&apos;Plot Navigation&apos;,true,&apos;OnceAtStop&apos;,false,&apos;PreviousAutoscale&apos;,&apos;XY&apos;),extmgr.Configuration(&apos;Tools&apos;,&apos;Measurements&apos;,true,&apos;Version&apos;,&apos;2024b&apos;)),&apos;Version&apos;,&apos;2024b&apos;)</P>
     <P Name="NumInputPorts">1</P>
     <P Name="Floating">off</P>
   </Block>
   <Block BlockType="Step" Name="Step" SID="303">
-    <P Name="Position">[1370, 375, 1400, 405]</P>
+    <P Name="Position">[1610, 325, 1640, 355]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockRotation">270</P>
     <P Name="NameLocation">right</P>
@@ -6371,7 +6377,7 @@ Timebase</P>
     <P Name="SampleTime">0</P>
   </Block>
   <Block BlockType="Step" Name="Step1" SID="307">
-    <P Name="Position">[1370, 570, 1400, 600]</P>
+    <P Name="Position">[1610, 565, 1640, 595]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockRotation">270</P>
     <P Name="NameLocation">right</P>
@@ -6380,54 +6386,54 @@ Timebase</P>
     <P Name="SampleTime">0</P>
   </Block>
   <Block BlockType="Step" Name="Step4" SID="289">
-    <P Name="Position">[575, 450, 605, 480]</P>
+    <P Name="Position">[730, 290, 760, 320]</P>
     <P Name="ZOrder">100000</P>
     <P Name="After">10</P>
     <P Name="SampleTime">0</P>
   </Block>
   <Block BlockType="Step" Name="Step5" SID="290">
-    <P Name="Position">[575, 330, 605, 360]</P>
+    <P Name="Position">[730, 100, 760, 130]</P>
     <P Name="ZOrder">100000</P>
     <P Name="After">10</P>
     <P Name="SampleTime">0</P>
   </Block>
   <Block BlockType="Sum" Name="Sum" SID="304">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[1380, 300, 1400, 320]</P>
+    <P Name="Position">[1620, 200, 1640, 220]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Inputs">|++</P>
   </Block>
   <Block BlockType="Sum" Name="Sum1" SID="308">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[1380, 495, 1400, 515]</P>
+    <P Name="Position">[1620, 440, 1640, 460]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Inputs">|++</P>
   </Block>
   <Block BlockType="Sum" Name="Sum2" SID="86">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[840, 900, 860, 920]</P>
+    <P Name="Position">[1330, 1040, 1350, 1060]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Inputs">|+-</P>
   </Block>
   <Block BlockType="Sum" Name="Sum3" SID="87">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[830, 1105, 850, 1125]</P>
+    <P Name="Position">[1330, 1290, 1350, 1310]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Inputs">|+-</P>
   </Block>
   <Block BlockType="Terminator" Name="Term ff lead 1" SID="381">
-    <P Name="Position">[600, 638, 615, 652]</P>
+    <P Name="Position">[600, 553, 615, 567]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ShowName">off</P>
   </Block>
   <Block BlockType="Terminator" Name="Term ff lead 2" SID="382">
-    <P Name="Position">[600, 653, 615, 667]</P>
+    <P Name="Position">[600, 598, 615, 612]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ShowName">off</P>
   </Block>
   <Block BlockType="Reference" Name="To Host File" SID="88">
     <PortCounts in="1"/>
-    <P Name="Position">[2255, 287, 2335, 363]</P>
+    <P Name="Position">[2535, 62, 2620, 138]</P>
     <P Name="ZOrder">100000</P>
     <P Name="AttributesFormatString">%&lt;final_file_name&gt;</P>
     <P Name="LibraryVersion">1.2336</P>
@@ -6451,7 +6457,7 @@ Timebase</P>
   </Block>
   <Block BlockType="ToWorkspace" Name="To Workspace" SID="89">
     <PortCounts in="1"/>
-    <P Name="Position">[3385, 385, 3475, 415]</P>
+    <P Name="Position">[4155, 235, 4245, 265]</P>
     <P Name="ZOrder">100000</P>
     <P Name="VariableName">xc_real</P>
     <P Name="MaxDataPoints">inf</P>
@@ -6460,7 +6466,7 @@ Timebase</P>
   </Block>
   <Block BlockType="ToWorkspace" Name="To Workspace1" SID="90">
     <PortCounts in="1"/>
-    <P Name="Position">[3385, 430, 3475, 460]</P>
+    <P Name="Position">[4155, 315, 4245, 345]</P>
     <P Name="ZOrder">100000</P>
     <P Name="VariableName">yc_real</P>
     <P Name="MaxDataPoints">inf</P>
@@ -6469,7 +6475,7 @@ Timebase</P>
   </Block>
   <Block BlockType="ToWorkspace" Name="To Workspace10" SID="263">
     <PortCounts in="1"/>
-    <P Name="Position">[3010, 480, 3080, 505]</P>
+    <P Name="Position">[3715, 390, 3795, 415]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockRotation">270</P>
     <P Name="BlockMirror">on</P>
@@ -6481,7 +6487,7 @@ Timebase</P>
   </Block>
   <Block BlockType="ToWorkspace" Name="To Workspace2" SID="91">
     <PortCounts in="1"/>
-    <P Name="Position">[1800, 840, 1890, 870]</P>
+    <P Name="Position">[2290, 960, 2380, 990]</P>
     <P Name="ZOrder">100000</P>
     <P Name="VariableName">simout</P>
     <P Name="MaxDataPoints">inf</P>
@@ -6491,7 +6497,7 @@ Timebase</P>
   </Block>
   <Block BlockType="ToWorkspace" Name="To Workspace3" SID="305">
     <PortCounts in="1"/>
-    <P Name="Position">[1310, 335, 1350, 345]</P>
+    <P Name="Position">[1525, 231, 1585, 249]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockMirror">on</P>
     <P Name="NameLocation">top</P>
@@ -6503,7 +6509,7 @@ Timebase</P>
   </Block>
   <Block BlockType="ToWorkspace" Name="To Workspace4" SID="309">
     <PortCounts in="1"/>
-    <P Name="Position">[1310, 530, 1350, 540]</P>
+    <P Name="Position">[1525, 471, 1585, 489]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockMirror">on</P>
     <P Name="NameLocation">top</P>
@@ -6515,7 +6521,7 @@ Timebase</P>
   </Block>
   <Block BlockType="ToWorkspace" Name="To Workspace5" SID="291">
     <PortCounts in="1"/>
-    <P Name="Position">[390, 290, 480, 320]</P>
+    <P Name="Position">[410, 110, 510, 140]</P>
     <P Name="ZOrder">100000</P>
     <P Name="VariableName">xc_des</P>
     <P Name="MaxDataPoints">inf</P>
@@ -6524,7 +6530,7 @@ Timebase</P>
   </Block>
   <Block BlockType="ToWorkspace" Name="To Workspace6" SID="292">
     <PortCounts in="1"/>
-    <P Name="Position">[390, 330, 480, 360]</P>
+    <P Name="Position">[410, 65, 510, 95]</P>
     <P Name="ZOrder">100000</P>
     <P Name="VariableName">yc_des</P>
     <P Name="MaxDataPoints">inf</P>
@@ -6533,7 +6539,7 @@ Timebase</P>
   </Block>
   <Block BlockType="ToWorkspace" Name="To Workspace7" SID="260">
     <PortCounts in="1"/>
-    <P Name="Position">[1040, 225, 1110, 250]</P>
+    <P Name="Position">[1260, 105, 1340, 130]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockRotation">270</P>
     <P Name="NameLocation">right</P>
@@ -6544,7 +6550,7 @@ Timebase</P>
   </Block>
   <Block BlockType="ToWorkspace" Name="To Workspace8" SID="261">
     <PortCounts in="1"/>
-    <P Name="Position">[1040, 420, 1110, 445]</P>
+    <P Name="Position">[1260, 345, 1340, 370]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockRotation">270</P>
     <P Name="NameLocation">right</P>
@@ -6555,7 +6561,7 @@ Timebase</P>
   </Block>
   <Block BlockType="ToWorkspace" Name="To Workspace9" SID="262">
     <PortCounts in="1"/>
-    <P Name="Position">[3010, 335, 3080, 360]</P>
+    <P Name="Position">[3715, 170, 3795, 195]</P>
     <P Name="ZOrder">100000</P>
     <P Name="BlockRotation">270</P>
     <P Name="NameLocation">right</P>
@@ -6565,20 +6571,20 @@ Timebase</P>
     <P Name="SampleTime">0.002</P>
   </Block>
   <Block BlockType="TransferFcn" Name="Transfer Fcn" SID="94">
-    <P Name="Position">[1100, 1077, 1335, 1153]</P>
+    <P Name="Position">[1630, 1262, 1865, 1338]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Numerator">[k_3166_load]</P>
     <P Name="Denominator">[tau_3166_load 1]</P>
   </Block>
   <Block BlockType="TransferFcn" Name="Transfer Fcn1" SID="95">
-    <P Name="Position">[1070, 872, 1305, 948]</P>
+    <P Name="Position">[1630, 1012, 1865, 1088]</P>
     <P Name="ZOrder">100000</P>
     <P Name="Numerator">[k_3165_load]</P>
     <P Name="Denominator">[tau_3165_load 1]</P>
   </Block>
   <Block BlockType="SubSystem" Name="inverse kinematics" SID="294">
     <PortCounts in="6" out="6"/>
-    <P Name="Position">[385, 405, 470, 490]</P>
+    <P Name="Position">[410, 167, 520, 438]</P>
     <P Name="ZOrder">100000</P>
     <P Name="LibrarySourceProduct" Ref="bdmxdata:LibrarySourceProduct_294"/>
     <P Name="ErrorFcn">Stateflow.Translate.translate</P>
@@ -6613,7 +6619,7 @@ Timebase</P>
   </Block>
   <Block BlockType="SubSystem" Name="pp + luenberg 3165" SID="211">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[1130, 252, 1260, 363]</P>
+    <P Name="Position">[1360, 150, 1490, 270]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ContentPreviewEnabled">on</P>
     <PortProperties>
@@ -6625,7 +6631,7 @@ Timebase</P>
   </Block>
   <Block BlockType="SubSystem" Name="pp + luenberg 3166" SID="235">
     <PortCounts in="2" out="1"/>
-    <P Name="Position">[1130, 451, 1260, 564]</P>
+    <P Name="Position">[1360, 390, 1490, 510]</P>
     <P Name="ZOrder">100000</P>
     <P Name="ContentPreviewEnabled">on</P>
     <PortProperties>
@@ -6636,588 +6642,570 @@ Timebase</P>
     <System Ref="system_235"/>
   </Block>
   <Block BlockType="FromWorkspace" Name="traj ff lead" SID="374">
-    <P Name="Position">[-5, 665, 75, 695]</P>
+    <P Name="Position">[20, 660, 240, 690]</P>
     <P Name="ZOrder">100000</P>
     <P Name="VariableName">[traj_ref(:,1) - T_ff, traj_ref(:,2:end)]</P>
     <P Name="SampleTime">0.002</P>
     <P Name="OutputAfterFinalValue">Holding final value</P>
   </Block>
   <Block BlockType="FromWorkspace" Name="traj_ref" SID="370">
-    <P Name="Position">[-5, 430, 75, 460]</P>
+    <P Name="Position">[160, 290, 240, 320]</P>
     <P Name="ZOrder">100000</P>
     <P Name="VariableName">traj_ref</P>
     <P Name="SampleTime">0.002</P>
     <P Name="OutputAfterFinalValue">Holding final value</P>
   </Block>
   <Line>
-    <P Name="ZOrder">2</P>
-    <P Name="Src">29#out:1</P>
-    <P Name="Points">[38, 0; 0, -25]</P>
-    <P Name="Dst">47#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">3</P>
-    <P Name="Src">31#out:1</P>
-    <P Name="Dst">73#in:2</P>
-  </Line>
-  <Line>
-    <P Name="Name">y</P>
-    <P Name="ZOrder">6</P>
-    <P Name="Labels">[0, 0]</P>
-    <P Name="Src">28#out:2</P>
-    <P Name="Points">[37, 0]</P>
-    <Branch>
-      <P Name="ZOrder">5</P>
-      <P Name="Points">[0, 85]</P>
-      <P Name="Dst">80#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">4</P>
-      <P Name="Dst">90#in:1</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">7</P>
-    <P Name="Src">53#out:1</P>
-    <P Name="Dst">28#in:1</P>
-  </Line>
-  <Line>
-    <P Name="Name">real_measure</P>
-    <P Name="ZOrder">9</P>
-    <P Name="Labels">[1, 1]</P>
-    <P Name="Src">33#out:1</P>
-    <P Name="Dst">2#in:1</P>
-  </Line>
-  <Line>
-    <P Name="Name">sim_measure</P>
-    <P Name="ZOrder">10</P>
-    <P Name="Labels">[1, 1]</P>
-    <P Name="Src">32#out:1</P>
-    <P Name="Dst">1#in:3</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">11</P>
-    <P Name="Src">76#out:1</P>
-    <P Name="Dst">78#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">15</P>
-    <P Name="Src">54#out:1</P>
-    <P Name="Dst">28#in:2</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">227</P>
-    <P Name="Src">41#out:1</P>
-    <P Name="Points">[35, 0]</P>
-    <Branch>
-      <P Name="ZOrder">233</P>
-      <P Name="Dst">211#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">232</P>
-      <P Name="Dst">260#in:1</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">18</P>
-    <P Name="Src">35#out:1</P>
-    <P Name="Dst">86#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">20</P>
-    <P Name="Src">87#out:1</P>
-    <P Name="Dst">76#in:1</P>
-  </Line>
-  <Line>
-    <P Name="Name">angle [degree]</P>
-    <P Name="ZOrder">21</P>
-    <P Name="Labels">[0, 0]</P>
-    <P Name="Src">69#out:1</P>
-    <P Name="Dst">49#in:1</P>
-  </Line>
-  <Line>
-    <P Name="Name">sim_measure</P>
-    <P Name="ZOrder">22</P>
-    <P Name="Labels">[1, 1]</P>
-    <P Name="Src">45#out:1</P>
-    <P Name="Dst">2#in:3</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">24</P>
-    <P Name="Src">94#out:1</P>
-    <P Name="Dst">68#in:1</P>
-  </Line>
-  <Line>
-    <P Name="Name">angle [degree]</P>
-    <P Name="ZOrder">27</P>
-    <P Name="Labels">[0, 0]</P>
-    <P Name="Src">50#out:1</P>
-    <P Name="Points">[50, 0]</P>
-    <Branch>
-      <P Name="ZOrder">26</P>
-      <P Name="Labels">[1, 1]</P>
-      <P Name="Dst">64#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">25</P>
-      <P Name="Labels">[2, 0]</P>
-      <P Name="Points">[0, 73; -885, 0]</P>
-      <P Name="Dst">87#in:2</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">28</P>
-    <P Name="Src">86#out:1</P>
-    <P Name="Dst">75#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">30</P>
-    <P Name="Src">44#out:1</P>
-    <P Name="Dst">73#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">31</P>
-    <P Name="Src">37#out:1</P>
-    <P Name="Points">[20, 0]</P>
-    <Branch>
-      <P Name="ZOrder">239</P>
-      <P Name="Dst">53#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">238</P>
-      <P Name="Dst">262#in:1</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="Name">angle [degree]</P>
-    <P Name="ZOrder">32</P>
-    <P Name="Labels">[0, 0]</P>
-    <P Name="Src">68#out:1</P>
-    <P Name="Dst">50#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">33</P>
-    <P Name="Src">38#out:1</P>
-    <P Name="Points">[20, 0]</P>
-    <Branch>
-      <P Name="ZOrder">241</P>
-      <P Name="Dst">263#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">240</P>
-      <P Name="Dst">54#in:1</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">38</P>
-    <P Name="Src">48#out:1</P>
-    <P Name="Dst">59#in:1</P>
-  </Line>
-  <Line>
-    <P Name="Name">input</P>
-    <P Name="ZOrder">39</P>
-    <P Name="Labels">[1, 1]</P>
-    <P Name="Src">34#out:1</P>
-    <P Name="Dst">2#in:2</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">40</P>
-    <P Name="Src">30#out:1</P>
-    <P Name="Dst">74#in:1</P>
-  </Line>
-  <Line>
-    <P Name="Name">input</P>
-    <P Name="ZOrder">41</P>
-    <P Name="Labels">[1, 1]</P>
-    <P Name="Src">46#out:1</P>
-    <P Name="Dst">1#in:2</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">45</P>
-    <P Name="Src">47#out:1</P>
-    <P Name="Dst">56#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">226</P>
-    <P Name="Src">40#out:1</P>
-    <P Name="Dst">211#in:2</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">53</P>
-    <P Name="Src">78#out:1</P>
-    <P Name="Points">[27, 0]</P>
-    <Branch>
-      <P Name="ZOrder">52</P>
-      <P Name="Points">[0, -65]</P>
-      <P Name="Dst">82#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">51</P>
-      <P Name="Dst">94#in:1</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">57</P>
-    <P Name="Src">29#out:2</P>
-    <P Name="Points">[38, 0; 0, 15]</P>
-    <P Name="Dst">48#in:1</P>
-  </Line>
-  <Line>
-    <P Name="Name">model_output</P>
-    <P Name="ZOrder">60</P>
-    <P Name="Labels">[0, 0]</P>
-    <P Name="Src">49#out:1</P>
-    <P Name="Points">[70, 0]</P>
-    <Branch>
-      <P Name="ZOrder">59</P>
-      <P Name="Dst">63#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">58</P>
-      <P Name="Points">[0, 62; -865, 0]</P>
-      <P Name="Dst">86#in:2</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">61</P>
-    <P Name="Src">36#out:1</P>
-    <P Name="Dst">87#in:1</P>
-  </Line>
-  <Line>
-    <P Name="Name">x</P>
-    <P Name="ZOrder">64</P>
-    <P Name="Src">28#out:1</P>
-    <P Name="Points">[34, 0]</P>
-    <Branch>
-      <P Name="ZOrder">63</P>
-      <P Name="Dst">89#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">62</P>
-      <P Name="Labels">[1, 0]</P>
-      <P Name="Points">[0, -85]</P>
-      <P Name="Dst">79#in:1</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">228</P>
-    <P Name="Src">42#out:1</P>
-    <P Name="Points">[43, 0; 0, 5]</P>
-    <P Name="Dst">235#in:2</P>
-  </Line>
-  <Line>
-    <P Name="Name">real_measure</P>
-    <P Name="ZOrder">66</P>
-    <P Name="Labels">[1, 1]</P>
-    <P Name="Src">39#out:1</P>
-    <P Name="Dst">1#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">67</P>
-    <P Name="Src">75#out:1</P>
-    <P Name="Dst">77#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">72</P>
-    <P Name="Src">77#out:1</P>
-    <P Name="Points">[19, 0]</P>
-    <Branch>
-      <P Name="ZOrder">71</P>
-      <P Name="Points">[0, -90]</P>
-      <P Name="Dst">81#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">70</P>
-      <P Name="Dst">95#in:1</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">230</P>
-    <P Name="Src">43#out:1</P>
-    <P Name="Points">[35, 0]</P>
-    <Branch>
-      <P Name="ZOrder">443</P>
-      <P Name="Dst">261#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">236</P>
-      <P Name="Points">[0, 5]</P>
-      <P Name="Dst">235#in:1</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">74</P>
-    <P Name="Src">95#out:1</P>
-    <P Name="Dst">69#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">75</P>
-    <P Name="Src">74#out:1</P>
-    <P Name="Dst">88#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">337</P>
-    <P Name="Src">282#out:1</P>
-    <P Name="Dst">274#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">343</P>
-    <P Name="Src">281#out:1</P>
-    <P Name="Dst">275#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">345</P>
-    <P Name="Src">289#out:1</P>
-    <P Name="Dst">281#in:2</P>
-  </Line>
-  <Line>
-    <P Name="Name">rad</P>
-    <P Name="ZOrder">347</P>
-    <P Name="Labels">[3, 1]</P>
-    <P Name="Src">294#out:1</P>
-    <P Name="Points">[11, 0; 0, -30]</P>
-    <P Name="Dst">270#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">354</P>
-    <P Name="Src">294#out:3</P>
-    <P Name="Dst">272#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">355</P>
-    <P Name="Src">290#out:1</P>
-    <P Name="Dst">282#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">357</P>
-    <P Name="Src">294#out:6</P>
-    <P Name="Points">[10, 0]</P>
-    <P Name="Dst">277#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">361</P>
-    <P Name="Src">294#out:5</P>
-    <P Name="Points">[10, 0]</P>
-    <P Name="Dst">276#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">376</P>
-    <P Name="Src">294#out:4</P>
-    <P Name="Points">[10, 0]</P>
-    <P Name="Dst">273#in:1</P>
-  </Line>
-  <Line>
-    <P Name="Name">deg</P>
-    <P Name="ZOrder">389</P>
-    <P Name="Labels">[0, 0]</P>
-    <P Name="Src">271#out:1</P>
-    <P Name="Points">[97, 0; 0, 35]</P>
-    <P Name="Dst">281#in:1</P>
-  </Line>
-  <Line>
-    <P Name="Name">rad</P>
-    <P Name="ZOrder">381</P>
-    <P Name="Labels">[3, 1]</P>
-    <P Name="Src">294#out:2</P>
-    <P Name="Points">[23, 0; 0, -15]</P>
-    <P Name="Dst">271#in:1</P>
-  </Line>
-  <Line>
-    <P Name="Name">deg</P>
-    <P Name="ZOrder">390</P>
-    <P Name="Labels">[0, 0]</P>
-    <P Name="Src">270#out:1</P>
-    <P Name="Points">[97, 0; 0, -15]</P>
-    <P Name="Dst">282#in:2</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">413</P>
-    <P Name="Src">211#out:1</P>
-    <P Name="Dst">304#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">410</P>
-    <P Name="Src">302#out:1</P>
-    <P Name="Points">[0, 0]</P>
-    <Branch>
-      <P Name="ZOrder">414</P>
-      <P Name="Points">[0, 5]</P>
-      <P Name="Dst">305#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">409</P>
-      <P Name="Dst">304#in:2</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">411</P>
-    <P Name="Src">303#out:1</P>
-    <P Name="Dst">302#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">415</P>
-    <P Name="Src">304#out:1</P>
-    <P Name="Dst">55#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">416</P>
-    <P Name="Src">307#out:1</P>
-    <P Name="Dst">306#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">419</P>
-    <P Name="Src">306#out:1</P>
-    <P Name="Points">[0, 0]</P>
-    <Branch>
-      <P Name="ZOrder">418</P>
-      <P Name="Points">[0, 5]</P>
-      <P Name="Dst">309#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">417</P>
-      <P Name="Dst">308#in:2</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">423</P>
-    <P Name="Src">308#out:1</P>
-    <P Name="Dst">61#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">422</P>
-    <P Name="Src">235#out:1</P>
-    <P Name="Points">[55, 0; 0, -5]</P>
-    <P Name="Dst">308#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">483</P>
-    <P Name="Src">370#out:1</P>
-    <P Name="Dst">371#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">485</P>
-    <P Name="Src">371#out:1</P>
-    <P Name="Points">[90, 0]</P>
-    <Branch>
-      <P Name="ZOrder">484</P>
-      <P Name="Dst">294#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">486</P>
-      <P Name="Points">[0, -105]</P>
-      <P Name="Dst">291#in:1</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">488</P>
-    <P Name="Src">371#out:2</P>
-    <P Name="Points">[90, 0]</P>
-    <Branch>
-      <P Name="ZOrder">487</P>
-      <P Name="Points">[0, -80]</P>
-      <P Name="Dst">292#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">489</P>
-      <P Name="Dst">294#in:2</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">490</P>
-    <P Name="Src">371#out:3</P>
-    <P Name="Dst">294#in:3</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">491</P>
-    <P Name="Src">371#out:4</P>
-    <P Name="Dst">294#in:4</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">492</P>
-    <P Name="Src">371#out:5</P>
-    <P Name="Dst">294#in:5</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">493</P>
-    <P Name="Src">371#out:6</P>
-    <P Name="Dst">294#in:6</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">494</P>
-    <P Name="Src">374#out:1</P>
-    <P Name="Points">[45, 0; 0, 5]</P>
-    <P Name="Dst">375#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">495</P>
+    <P Name="ZOrder">522</P>
     <P Name="Src">375#out:1</P>
     <P Name="Dst">376#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">496</P>
+    <P Name="ZOrder">523</P>
     <P Name="Src">375#out:2</P>
     <P Name="Dst">376#in:2</P>
   </Line>
   <Line>
-    <P Name="ZOrder">497</P>
+    <P Name="ZOrder">524</P>
     <P Name="Src">375#out:3</P>
     <P Name="Dst">376#in:3</P>
   </Line>
   <Line>
-    <P Name="ZOrder">498</P>
+    <P Name="ZOrder">525</P>
     <P Name="Src">375#out:4</P>
     <P Name="Dst">376#in:4</P>
   </Line>
   <Line>
-    <P Name="ZOrder">499</P>
+    <P Name="ZOrder">526</P>
     <P Name="Src">375#out:5</P>
     <P Name="Dst">376#in:5</P>
   </Line>
   <Line>
-    <P Name="ZOrder">500</P>
+    <P Name="ZOrder">527</P>
     <P Name="Src">375#out:6</P>
     <P Name="Dst">376#in:6</P>
   </Line>
   <Line>
-    <P Name="ZOrder">501</P>
-    <P Name="Src">376#out:3</P>
-    <P Name="Dst">377#in:1</P>
+    <P Name="ZOrder">529</P>
+    <P Name="Src">371#out:1</P>
+    <P Name="Points">[75, 0]</P>
+    <Branch>
+      <P Name="ZOrder">528</P>
+      <P Name="Dst">294#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">530</P>
+      <P Name="Points">[0, -65]</P>
+      <P Name="Dst">291#in:1</P>
+    </Branch>
   </Line>
   <Line>
-    <P Name="ZOrder">502</P>
-    <P Name="Src">376#out:4</P>
-    <P Name="Points">[5, 0; 0, 20]</P>
-    <P Name="Dst">378#in:1</P>
+    <P Name="ZOrder">532</P>
+    <P Name="Src">371#out:2</P>
+    <P Name="Points">[45, 0]</P>
+    <Branch>
+      <P Name="ZOrder">531</P>
+      <P Name="Dst">294#in:2</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">533</P>
+      <P Name="Points">[0, -155]</P>
+      <P Name="Dst">292#in:1</P>
+    </Branch>
   </Line>
   <Line>
-    <P Name="ZOrder">503</P>
-    <P Name="Src">376#out:5</P>
-    <P Name="Points">[5, 0; 0, 40]</P>
-    <P Name="Dst">379#in:1</P>
+    <P Name="ZOrder">534</P>
+    <P Name="Src">371#out:3</P>
+    <P Name="Dst">294#in:3</P>
   </Line>
   <Line>
-    <P Name="ZOrder">504</P>
-    <P Name="Src">376#out:6</P>
-    <P Name="Points">[0, 15; -5, 0; 0, 45]</P>
-    <P Name="Dst">380#in:1</P>
+    <P Name="ZOrder">535</P>
+    <P Name="Src">371#out:4</P>
+    <P Name="Dst">294#in:4</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">536</P>
+    <P Name="Src">371#out:5</P>
+    <P Name="Dst">294#in:5</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">537</P>
+    <P Name="Src">371#out:6</P>
+    <P Name="Dst">294#in:6</P>
+  </Line>
+  <Line>
+    <P Name="Name">x</P>
+    <P Name="ZOrder">539</P>
+    <P Name="Labels">[1, 0]</P>
+    <P Name="Src">28#out:1</P>
+    <P Name="Points">[65, 0]</P>
+    <Branch>
+      <P Name="ZOrder">538</P>
+      <P Name="Dst">89#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">540</P>
+      <P Name="Points">[0, -70]</P>
+      <P Name="Dst">79#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="Name">y</P>
+    <P Name="ZOrder">542</P>
+    <P Name="Labels">[1, 0]</P>
+    <P Name="Src">28#out:2</P>
+    <P Name="Points">[65, 0]</P>
+    <Branch>
+      <P Name="ZOrder">541</P>
+      <P Name="Dst">90#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">543</P>
+      <P Name="Points">[0, 70]</P>
+      <P Name="Dst">80#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">544</P>
+    <P Name="Src">29#out:1</P>
+    <P Name="Dst">47#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">545</P>
+    <P Name="Src">29#out:2</P>
+    <P Name="Dst">48#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">sim_measure</P>
+    <P Name="ZOrder">546</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">32#out:1</P>
+    <P Name="Dst">1#in:3</P>
+  </Line>
+  <Line>
+    <P Name="Name">real_measure</P>
+    <P Name="ZOrder">547</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">33#out:1</P>
+    <P Name="Dst">2#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">input</P>
+    <P Name="ZOrder">548</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">34#out:1</P>
+    <P Name="Dst">2#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">549</P>
+    <P Name="Src">35#out:1</P>
+    <P Name="Dst">86#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">550</P>
+    <P Name="Src">36#out:1</P>
+    <P Name="Dst">87#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">552</P>
+    <P Name="Src">37#out:1</P>
+    <P Name="Points">[55, 0]</P>
+    <Branch>
+      <P Name="ZOrder">551</P>
+      <P Name="Dst">53#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">553</P>
+      <P Name="Dst">262#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">555</P>
+    <P Name="Src">38#out:1</P>
+    <P Name="Points">[55, 0]</P>
+    <Branch>
+      <P Name="ZOrder">554</P>
+      <P Name="Dst">54#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">556</P>
+      <P Name="Dst">263#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">557</P>
+    <P Name="Src">31#out:1</P>
+    <P Name="Dst">73#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Name">real_measure</P>
+    <P Name="ZOrder">558</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">39#out:1</P>
+    <P Name="Dst">1#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">559</P>
+    <P Name="Src">40#out:1</P>
+    <P Name="Dst">211#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">561</P>
+    <P Name="Src">41#out:1</P>
+    <P Name="Points">[55, 0]</P>
+    <Branch>
+      <P Name="ZOrder">560</P>
+      <P Name="Dst">211#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">562</P>
+      <P Name="Dst">260#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">563</P>
+    <P Name="Src">42#out:1</P>
+    <P Name="Dst">235#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">565</P>
+    <P Name="Src">43#out:1</P>
+    <P Name="Points">[55, 0]</P>
+    <Branch>
+      <P Name="ZOrder">564</P>
+      <P Name="Dst">235#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">566</P>
+      <P Name="Dst">261#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">567</P>
+    <P Name="Src">44#out:1</P>
+    <P Name="Dst">73#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">sim_measure</P>
+    <P Name="ZOrder">568</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">45#out:1</P>
+    <P Name="Dst">2#in:3</P>
+  </Line>
+  <Line>
+    <P Name="Name">input</P>
+    <P Name="ZOrder">569</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">46#out:1</P>
+    <P Name="Dst">1#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">570</P>
+    <P Name="Src">30#out:1</P>
+    <P Name="Dst">74#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">571</P>
+    <P Name="Src">48#out:1</P>
+    <P Name="Dst">59#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">model_output</P>
+    <P Name="ZOrder">573</P>
+    <P Name="Labels">[1, 0]</P>
+    <P Name="Src">49#out:1</P>
+    <P Name="Points">[70, 0]</P>
+    <Branch>
+      <P Name="ZOrder">572</P>
+      <P Name="Dst">63#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">574</P>
+      <P Name="Points">[0, 80; -900, 0]</P>
+      <P Name="Dst">86#in:2</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="Name">angle [degree]</P>
+    <P Name="ZOrder">576</P>
+    <P Name="Labels">[1, 0]</P>
+    <P Name="Src">50#out:1</P>
+    <P Name="Points">[70, 0]</P>
+    <Branch>
+      <P Name="ZOrder">575</P>
+      <P Name="Dst">64#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">577</P>
+      <P Name="Points">[0, 80; -900, 0]</P>
+      <P Name="Dst">87#in:2</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="Name">deg</P>
+    <P Name="ZOrder">578</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">270#out:1</P>
+    <P Name="Points">[155, 0; 0, -50]</P>
+    <P Name="Dst">282#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Name">deg</P>
+    <P Name="ZOrder">579</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">271#out:1</P>
+    <P Name="Points">[155, 0; 0, 45]</P>
+    <P Name="Dst">281#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">580</P>
+    <P Name="Src">53#out:1</P>
+    <P Name="Dst">28#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">581</P>
+    <P Name="Src">54#out:1</P>
+    <P Name="Dst">28#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">582</P>
+    <P Name="Src">47#out:1</P>
+    <P Name="Dst">56#in:1</P>
   </Line>
   <Line>
     <P Name="Name">rad</P>
-    <P Name="ZOrder">505</P>
+    <P Name="ZOrder">583</P>
     <P Name="Labels">[0, 0]</P>
     <P Name="Src">376#out:1</P>
     <P Name="Dst">381#in:1</P>
   </Line>
   <Line>
     <P Name="Name">rad</P>
-    <P Name="ZOrder">506</P>
+    <P Name="ZOrder">584</P>
     <P Name="Labels">[0, 0]</P>
     <P Name="Src">376#out:2</P>
     <P Name="Dst">382#in:1</P>
   </Line>
+  <Line>
+    <P Name="ZOrder">585</P>
+    <P Name="Src">376#out:3</P>
+    <P Name="Dst">377#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">586</P>
+    <P Name="Src">376#out:4</P>
+    <P Name="Dst">378#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">587</P>
+    <P Name="Src">376#out:5</P>
+    <P Name="Dst">379#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">588</P>
+    <P Name="Src">376#out:6</P>
+    <P Name="Dst">380#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">angle [degree]</P>
+    <P Name="ZOrder">589</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">69#out:1</P>
+    <P Name="Dst">49#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">angle [degree]</P>
+    <P Name="ZOrder">590</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">68#out:1</P>
+    <P Name="Dst">50#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">592</P>
+    <P Name="Src">306#out:1</P>
+    <P Name="Points">[0, -25]</P>
+    <Branch>
+      <P Name="ZOrder">591</P>
+      <P Name="Dst">308#in:2</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">593</P>
+      <P Name="Dst">309#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">594</P>
+    <P Name="Src">281#out:1</P>
+    <P Name="Dst">275#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">595</P>
+    <P Name="Src">282#out:1</P>
+    <P Name="Dst">274#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">597</P>
+    <P Name="Src">302#out:1</P>
+    <P Name="Points">[0, -25]</P>
+    <Branch>
+      <P Name="ZOrder">596</P>
+      <P Name="Dst">304#in:2</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">598</P>
+      <P Name="Dst">305#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">599</P>
+    <P Name="Src">74#out:1</P>
+    <P Name="Dst">88#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">600</P>
+    <P Name="Src">75#out:1</P>
+    <P Name="Dst">77#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">601</P>
+    <P Name="Src">76#out:1</P>
+    <P Name="Dst">78#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">603</P>
+    <P Name="Src">78#out:1</P>
+    <P Name="Points">[40, 0]</P>
+    <Branch>
+      <P Name="ZOrder">602</P>
+      <P Name="Dst">94#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">604</P>
+      <P Name="Points">[0, -75]</P>
+      <P Name="Dst">82#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">606</P>
+    <P Name="Src">77#out:1</P>
+    <P Name="Points">[40, 0]</P>
+    <Branch>
+      <P Name="ZOrder">605</P>
+      <P Name="Dst">95#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">607</P>
+      <P Name="Points">[0, -75]</P>
+      <P Name="Dst">81#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">608</P>
+    <P Name="Src">307#out:1</P>
+    <P Name="Dst">306#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">609</P>
+    <P Name="Src">289#out:1</P>
+    <P Name="Dst">281#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">610</P>
+    <P Name="Src">290#out:1</P>
+    <P Name="Dst">282#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">611</P>
+    <P Name="Src">303#out:1</P>
+    <P Name="Dst">302#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">612</P>
+    <P Name="Src">308#out:1</P>
+    <P Name="Dst">61#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">613</P>
+    <P Name="Src">86#out:1</P>
+    <P Name="Dst">75#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">614</P>
+    <P Name="Src">87#out:1</P>
+    <P Name="Dst">76#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">615</P>
+    <P Name="Src">304#out:1</P>
+    <P Name="Dst">55#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">616</P>
+    <P Name="Src">95#out:1</P>
+    <P Name="Dst">69#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">617</P>
+    <P Name="Src">94#out:1</P>
+    <P Name="Dst">68#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">rad</P>
+    <P Name="ZOrder">618</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">294#out:1</P>
+    <P Name="Dst">270#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">rad</P>
+    <P Name="ZOrder">619</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">294#out:2</P>
+    <P Name="Dst">271#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">620</P>
+    <P Name="Src">294#out:3</P>
+    <P Name="Dst">272#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">621</P>
+    <P Name="Src">294#out:4</P>
+    <P Name="Dst">273#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">622</P>
+    <P Name="Src">294#out:5</P>
+    <P Name="Dst">276#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">623</P>
+    <P Name="Src">294#out:6</P>
+    <P Name="Dst">277#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">624</P>
+    <P Name="Src">211#out:1</P>
+    <P Name="Dst">304#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">625</P>
+    <P Name="Src">235#out:1</P>
+    <P Name="Dst">308#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">626</P>
+    <P Name="Src">374#out:1</P>
+    <P Name="Dst">375#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">627</P>
+    <P Name="Src">370#out:1</P>
+    <P Name="Dst">371#in:1</P>
+  </Line>
   <Annotation SID="97">
     <P Name="Name">MOTORE 3165 LOAD</P>
-    <P Name="Position">[847, 848, 982, 863]</P>
+    <P Name="Position">[1330, 965, 1465, 980]</P>
     <P Name="InternalMargins">[0, 0, 0, 0]</P>
     <P Name="FixedHeight">on</P>
     <P Name="FixedWidth">on</P>
@@ -7226,7 +7214,7 @@ Timebase</P>
   <Annotation SID="98">
     <P Name="Name">PLOTTING
 </P>
-    <P Name="Position">[2466, 233, 2846, 617]</P>
+    <P Name="Position">[3055, 30, 3505, 560]</P>
     <P Name="InternalMargins">[0, 0, 0, 0]</P>
     <P Name="FixedHeight">on</P>
     <P Name="FixedWidth">on</P>
@@ -7239,7 +7227,7 @@ Timebase</P>
   </Annotation>
   <Annotation SID="99">
     <P Name="Name">CONTROLLER</P>
-    <P Name="Position">[902, 209, 1677, 633]</P>
+    <P Name="Position">[1100, 30, 1885, 640]</P>
     <P Name="InternalMargins">[0, 0, 0, 0]</P>
     <P Name="FixedHeight">on</P>
     <P Name="FixedWidth">on</P>
@@ -7252,7 +7240,7 @@ Timebase</P>
   </Annotation>
   <Annotation SID="100">
     <P Name="Name">MOTORE 3166 LOAD</P>
-    <P Name="Position">[827, 1063, 962, 1078]</P>
+    <P Name="Position">[1330, 1215, 1465, 1230]</P>
     <P Name="InternalMargins">[0, 0, 0, 0]</P>
     <P Name="FixedHeight">on</P>
     <P Name="FixedWidth">on</P>
@@ -7260,7 +7248,7 @@ Timebase</P>
   </Annotation>
   <Annotation SID="101">
     <P Name="Name">SIMULATION</P>
-    <P Name="Position">[588, 775, 2012, 1275]</P>
+    <P Name="Position">[1100, 910, 2460, 1420]</P>
     <P Name="InternalMargins">[0, 0, 0, 0]</P>
     <P Name="FixedHeight">on</P>
     <P Name="FixedWidth">on</P>
@@ -7273,7 +7261,7 @@ Timebase</P>
   </Annotation>
   <Annotation SID="102">
     <P Name="Name">SYSTEM</P>
-    <P Name="Position">[1694, 276, 2439, 566]</P>
+    <P Name="Position">[1945, 30, 2995, 580]</P>
     <P Name="InternalMargins">[0, 0, 0, 0]</P>
     <P Name="FixedHeight">on</P>
     <P Name="FixedWidth">on</P>
@@ -7287,7 +7275,7 @@ Timebase</P>
   <Annotation SID="298">
     <P Name="Name">INPUT SELECTION
 </P>
-    <P Name="Position">[89, 274, 879, 569]</P>
+    <P Name="Position">[0, 30, 1040, 850]</P>
     <P Name="InternalMargins">[0, 0, 0, 0]</P>
     <P Name="FixedHeight">on</P>
     <P Name="FixedWidth">on</P>
