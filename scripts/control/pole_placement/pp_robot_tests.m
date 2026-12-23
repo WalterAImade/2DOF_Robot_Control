@@ -16,9 +16,9 @@
 %
 % SIMULATION: sections 0, 1, then S (T tests), SC (K tests), 6a (KPIs of every step), 6b.
 % ROBOT: pp_mode = 'robot', sections 0, 1, then for every test 2, 3, 4, 4a, 5.
-% REMOVE FF: the robot runs of 14 Dec had the sum "REMOVE FF" of the observer input set to
-% '+|-' (wrong: the friction compensation is counted twice instead of removed). For model
-% runs comparable with them, set the same sum in Model_pp_obs.
+% REMOVE FF: in the robot runs of 14 Dec the sum "REMOVE FF" of the observer input of motor 3165
+% was '+|-' (wrong: the friction compensation is counted twice instead of removed), 3166 was right.
+% For model runs comparable with them, set the same sum in Model_pp_obs (motor 3165).
 
 %% 0. Start of the session (once)
 pp_mode = 'sim';                          % 'sim' = Model_pp_obs, 'robot' = CNC_pp_obs
